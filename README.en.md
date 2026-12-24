@@ -6,6 +6,16 @@ Eksen is a Turkish-language desktop CAD/CAM application built on FreeCAD. Sketch
 
 **Personal and internal business use is free.** You may sell your own designs and manufactured parts. Selling Eksen, redistributing it or offering it as a service requires [prior written permission](#license).
 
+## Screenshots
+
+**Part design** · Bearing plate dimensions, feature tree and plate settings. Click any screenshot to enlarge it.
+
+[![Eksen showing a 144 × 96 × 16 mm bearing plate with four pockets and five holes](docs/screenshots/part.png)](docs/screenshots/part.png)
+
+| Assembly | Technical drawing | CAM |
+| :---: | :---: | :---: |
+| [![Flange with a circular pattern of eight pins](docs/screenshots/assembly.png)](docs/screenshots/assembly.png) | [![Four dimensioned views of a mounting plate](docs/screenshots/drawing.png)](docs/screenshots/drawing.png) | [![Face milling toolpath over aluminum stock](docs/screenshots/cam.png)](docs/screenshots/cam.png) |
+
 ## Quick start
 
 1. Install [FreeCAD](https://www.freecad.org/downloads.php) with Python, Part, Sketcher and CAM. The tested configuration is Windows 11 x64 with FreeCAD 26.3.0.

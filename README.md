@@ -8,6 +8,16 @@ Arayüz, bilgisayarında çalışan Python sunucusuna bağlanır. Sunucu yalnız
 
 **Kişisel ve şirket içi kullanım ücretsizdir.** Eksen ile tasarladığın parçaları ve çizimleri satabilirsin. Yazılımı başkalarına dağıtmak, satmak veya hizmet olarak sunmak için [önceden yazılı izin](#lisans) gerekir.
 
+## Ekran görüntüleri
+
+**Parça tasarımı** · Yatak plakasının ölçüleri, model ağacı ve plaka ayarları. Görüntüleri büyütmek için üzerlerine tıkla.
+
+[![Eksen’de 144 × 96 × 16 mm yatak plakası, dört cep ve beş delik](docs/screenshots/part.png)](docs/screenshots/part.png)
+
+| Montaj | Teknik resim | CAM |
+| :---: | :---: | :---: |
+| [![Flanş ve dairesel dizilmiş sekiz pim](docs/screenshots/assembly.png)](docs/screenshots/assembly.png) | [![Bağlantı plakasının dört görünüşü ve ölçüleri](docs/screenshots/drawing.png)](docs/screenshots/drawing.png) | [![Alüminyum kütük üzerinde alın frezeleme takım yolu](docs/screenshots/cam.png)](docs/screenshots/cam.png) |
+
 ## İlk çalıştırma
 
 Windows 11 x64 üzerinde FreeCAD 26.3.0 ile test edildi.
