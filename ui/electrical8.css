@@ -1,0 +1,49 @@
+#modal:has(#electrical8){width:min(1380px,98vw);max-height:96vh}
+#electrical8{display:flex;flex-direction:column;height:min(800px,86vh);font-size:12px;color:#274760;background:white}
+#electrical8 [hidden]{display:none!important}
+#electrical8 button{font-weight:500;color:#194565;border:1px solid #c9d8e3;padding:0 9px;border-radius:5px;background:white;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;line-height:1.25;font-size:12px}
+#electrical8 button:hover{background:#e0f0fb;border-color:#9fc8e1}
+#electrical8 button.primary{background:#166d9a;color:white;border-color:#166d9a}
+#electrical8 p{line-height:1.55;font-size:12px;color:#537385;margin:10px 0}
+#electrical8 h3{font-size:12px;color:#1e4b6c;margin:15px 0 8px}
+#electrical8 h3:first-child{margin-top:1px}
+#electrical8 .e8nav,#electrical8 .e8foot,#e8tools,#electrical8 .e8actions,#electrical8 .e8row{display:flex;align-items:center;gap:6px}
+#electrical8 .e8nav{padding:7px 12px;border-bottom:1px solid #cfdeea;overflow:auto;flex:none}
+#electrical8 .e8nav button{border:none;padding:0 14px;white-space:nowrap}
+#electrical8 button.active,#electrical8 button.sel{color:#0e557b;background:#dcedf8;font-weight:650}
+#electrical8 .e8nav span,#e8status,#electrical8 .e8row span{flex:1}
+#e8stats{font-weight:500;color:#55718b;white-space:nowrap}
+#electrical8 .e8main{flex:1;min-height:0;display:grid;grid-template-columns:210px minmax(0,1fr) 265px;border-bottom:1px solid #ccdae5}
+#electrical8 aside{background:#f7f9fc;display:block;min-width:0;overflow:auto;padding:13px;color:#213f5a}
+#e8left{border-right:1px solid #ccdae5}
+#e8right{border-left:1px solid #ccdae5}
+#electrical8 .e8center{display:flex;flex-direction:column;min-width:0;min-height:0}
+#e8stage{overflow:auto;flex:1;min-height:90px;position:relative;display:flex;align-items:center;justify-content:center;color:#33668a}
+#e8stage:has(.e8terminal),#e8stage.mode-check{display:block}
+#e8stage .e8terminal{display:block;width:100%;height:auto;min-width:550px}
+#e8stage svg.e8sheet{width:100%;height:100%;user-select:none;touch-action:none}
+#e8stage.mode-panel,#e8stage.mode-board{padding:20px}
+#e8stage.mode-panel .e8sheet,#e8stage.mode-board .e8sheet{overflow:visible}
+#e8route{width:100%;height:100%;position:absolute;inset:0;cursor:grab}
+#e8tools{padding:7px 10px;flex:none;flex-wrap:wrap;border-bottom:1px solid #d8e5ef}
+#e8tools .e8field{width:auto;margin-right:auto;min-width:111px}
+#e8caption{padding:10px;border-top:1px solid #d8e5ef;font-size:11.5px;color:#57718b;line-height:1.45}
+#electrical8 .e8foot{padding:8px 12px;flex:none}
+#electrical8 .e8palette,#electrical8 .e8fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#electrical8 .e8palette button{flex-direction:column;min-height:54px;gap:2px;font-size:11.5px}
+#electrical8 .e8field{display:flex;flex-direction:column;gap:5px;color:#355873;font-size:11.5px}
+#electrical8 .e8field.wide{grid-column:1/-1}
+#electrical8 .e8field :is(input,select,textarea){min-width:0;max-width:100%;width:100%;background:white;border-radius:4px;border:1px solid #c4d4e0;color:#163957;font-size:12px;padding:5px 6px;min-height:30px}
+#electrical8 .e8actions{margin:12px 0;flex-wrap:wrap}
+#electrical8 .e8list{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;max-height:260px;overflow:auto}
+#electrical8 .e8list button{justify-content:flex-start;text-align:left;overflow-wrap:anywhere;padding:6px 8px}
+#electrical8 .e8list button i{display:inline-block;flex-shrink:0;width:7px;height:7px;border-radius:50%}
+#electrical8 .e8row{padding:5px 8px;border:1px solid #d6e2eb;border-radius:5px;background:white;margin:5px 0}
+#electrical8 .e8warn,#electrical8 .e8bad{color:#a14518}
+#electrical8 .e8bad{font-weight:550}
+#electrical8 .e8report{padding:15px}
+#electrical8 table{font-variant-numeric:tabular-nums;font-size:12px;border-collapse:collapse;text-align:left;width:100%}
+#electrical8 th,#electrical8 td{padding:7px 10px;border-bottom:1px solid #dce6ef;white-space:nowrap}
+#electrical8 th{color:#254766;background:#f0f6fb;font-weight:600}
+@media(max-width:1000px){#electrical8 .e8main{grid-template-columns:155px minmax(0,1fr) 209px}#electrical8 aside{padding:8px}#electrical8 .e8palette button{padding:0 2px}#electrical8 .e8nav button{padding:0 7px}}
+@media(max-width:760px){#electrical8 .e8main{overflow:auto;display:grid;grid-template-columns:42% 58%;grid-template-rows:360px auto}#electrical8 .e8center{grid-column:1/-1;grid-row:1}#electrical8 aside{overflow:visible}#e8stats{display:none}#electrical8 .e8foot{flex-wrap:wrap}#e8status{flex-basis:100%}}

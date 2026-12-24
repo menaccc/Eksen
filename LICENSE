@@ -1,0 +1,74 @@
+Eksen CAD/CAM Use License 1.0
+
+Copyright (c) 2026 Eksen contributors. All rights reserved except as granted below.
+
+1. Scope
+
+This license covers the original Eksen software and documentation supplied
+with it, including source code and compiled versions ("Eksen"). The project
+owner is the maintainer of https://github.com/menaccc/Eksen (@menaccc).
+"You" means the individual or organization exercising these rights.
+
+2. Free personal and business use
+
+You may download, study, compile, install, run and make necessary internal
+copies of Eksen without charge for personal, educational and internal
+business purposes. You may adapt it privately for those purposes. You may
+allow people working on your behalf to use it within your organization
+solely for your own projects and business operations, including client work.
+Keep this license and the copyright notices in copies of Eksen.
+
+3. Your work and commercial output
+
+You may charge for design, engineering and manufacturing work performed
+with Eksen. You may use, share and sell your own drawings, models, plans,
+toolpaths, CNC programs, reports and physical products without paying a
+royalty to the project owner. The project owner claims no rights in your
+work merely because you used Eksen to produce it. You remain responsible
+for rights in any third-party materials used in your work.
+
+If a normal export embeds Eksen viewer code, you may distribute that code
+as part of the exported document to let recipients view your work. This
+permission does not extend to distributing the viewer as a separate product.
+
+4. Activities requiring prior written permission
+
+Unless the project owner has given you separate written permission, you
+may not do any of the following with Eksen, a modified or rebranded version,
+or a substantial part of its code, whether for payment or free of charge.
+
+- Sell, resell, rent, sublicense, publish or otherwise redistribute it to
+  third parties, on its own or bundled with another product or service.
+- Offer it to third parties as hosted software, a web application, an API,
+  a remote workspace or any other service providing access to its software
+  functionality.
+
+For example, you may design a part for a customer and sell them the part
+or drawing. You need permission to give the customer access to Eksen as
+an online CAD tool or to supply them with a copy of Eksen. You may direct
+anyone to the official repository to obtain their own copy.
+
+The hosting platform's terms still apply to viewing and forking this public
+repository on GitHub. Those platform permissions do not grant additional
+rights to sell Eksen or operate it as a service.
+
+5. Permission requests and voluntary support
+
+Request separate permission from @menaccc through the official repository.
+A request, a donation or a sponsorship does not itself grant permission.
+Any commercial terms for additional rights must be agreed separately.
+
+6. Third-party material and applicable law
+
+Third-party software and fonts retain their own licenses. See
+THIRD_PARTY_NOTICES.md. This license does not restrict rights granted by
+those licenses or rights that cannot be excluded under applicable law.
+
+7. Warranty and liability
+
+Eksen is supplied as is, without warranties, including warranties of
+merchantability, fitness for a particular purpose and non-infringement,
+to the extent allowed by applicable law. You are responsible for checking
+designs, setups and machine programs before use. To the extent permitted
+by applicable law, the authors and copyright holders are not liable for
+damages arising from the use of Eksen.

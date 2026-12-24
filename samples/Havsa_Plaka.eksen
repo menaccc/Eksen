@@ -1,0 +1,375 @@
+{
+  "version": 7,
+  "name": "Havşalı plaka",
+  "model": {
+    "stock": {
+      "type": "rect",
+      "t": 12.0,
+      "w": 90.0,
+      "h": 60.0,
+      "r": 4.0
+    },
+    "features": [],
+    "operations": [
+      {
+        "kind": "extrude",
+        "mode": "cut",
+        "profile": {
+          "type": "circle",
+          "x": -20.0,
+          "y": 0.0,
+          "r": 3.0
+        },
+        "z": 0.0,
+        "length": 12.0,
+        "angle": 360.0,
+        "axis": "y",
+        "plane": {
+          "id": 2,
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "u": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "v": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "end": "through",
+        "finishCount": 0
+      },
+      {
+        "kind": "extrude",
+        "mode": "cut",
+        "profile": {
+          "type": "circle",
+          "x": -20.0,
+          "y": 0.0,
+          "r": 5.0
+        },
+        "z": 0.0,
+        "length": 6.0,
+        "angle": 360.0,
+        "axis": "y",
+        "plane": {
+          "id": 2,
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "u": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "v": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "end": "blind",
+        "finishCount": 0
+      },
+      {
+        "kind": "extrude",
+        "mode": "cut",
+        "profile": {
+          "type": "circle",
+          "x": -20.0,
+          "y": 0.0,
+          "r": 7.0
+        },
+        "z": 0.0,
+        "length": 3.0,
+        "angle": 360.0,
+        "axis": "y",
+        "plane": {
+          "id": 2,
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "u": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "v": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "end": "blind",
+        "finishCount": 0
+      },
+      {
+        "kind": "extrude",
+        "mode": "cut",
+        "profile": {
+          "type": "circle",
+          "x": 20.0,
+          "y": 0.0,
+          "r": 3.0
+        },
+        "z": 0.0,
+        "length": 12.0,
+        "angle": 360.0,
+        "axis": "y",
+        "plane": {
+          "id": 2,
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "u": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "v": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "end": "through",
+        "finishCount": 0
+      },
+      {
+        "kind": "revolve",
+        "mode": "cut",
+        "profile": {
+          "type": "polygon",
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              6.0,
+              0.0
+            ],
+            [
+              3.0,
+              3.0
+            ],
+            [
+              0.0,
+              3.0
+            ]
+          ]
+        },
+        "z": 0.0,
+        "length": 1.0,
+        "angle": 360.0,
+        "axis": "y",
+        "plane": {
+          "id": 0,
+          "origin": [
+            20.0,
+            0.0,
+            0.0
+          ],
+          "u": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "v": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "finishCount": 0
+      },
+      {
+        "kind": "extrude",
+        "mode": "cut",
+        "profile": {
+          "type": "circle",
+          "x": 0.0,
+          "y": 0.0,
+          "r": 3.0
+        },
+        "z": 0.0,
+        "length": 12.0,
+        "angle": 360.0,
+        "axis": "y",
+        "plane": {
+          "id": 2,
+          "origin": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "u": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "v": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "end": "through",
+        "finishCount": 0
+      }
+    ]
+  },
+  "cam": {
+    "op": "drill",
+    "tool": 6,
+    "feed": 400,
+    "rpm": 5000,
+    "safe": 5,
+    "plunge": 100,
+    "stepdown": 2,
+    "target": "matched",
+    "stepover": 40,
+    "allowance": 0,
+    "skin": 0.5
+  },
+  "jobs": {
+    "geometry": {
+      "stock": {
+        "type": "rect",
+        "t": 12.0,
+        "w": 90.0,
+        "h": 60.0,
+        "r": 4.0
+      },
+      "features": [
+        {
+          "id": "@face0",
+          "type": "hole",
+          "through": true,
+          "depth": 12.0,
+          "x": -20.0,
+          "y": 0.0,
+          "d": 6.0,
+          "steps": [
+            {
+              "d": 14.0,
+              "depth": 3.0
+            },
+            {
+              "d": 10.0,
+              "depth": 6.0
+            }
+          ]
+        },
+        {
+          "id": "@face1",
+          "type": "hole",
+          "through": true,
+          "depth": 12.0,
+          "x": 0.0,
+          "y": 0.0,
+          "d": 6.0
+        },
+        {
+          "id": "@face2",
+          "type": "hole",
+          "through": true,
+          "depth": 12.0,
+          "x": 20.0,
+          "y": 0.0,
+          "d": 6.0,
+          "sink": {
+            "d": 12.0,
+            "depth": 3.0,
+            "angle": 90.0
+          }
+        }
+      ]
+    },
+    "rows": [
+      {
+        "op": "drill",
+        "tool": 6,
+        "feed": 400,
+        "rpm": 5000,
+        "safe": 5,
+        "plunge": 100,
+        "stepdown": 2,
+        "target": "matched",
+        "stepover": 40,
+        "allowance": 0,
+        "skin": 0.5
+      },
+      {
+        "op": "seat",
+        "tool": 6,
+        "feed": 400,
+        "rpm": 5000,
+        "safe": 5,
+        "plunge": 100,
+        "stepdown": 2,
+        "target": "all",
+        "stepover": 40,
+        "allowance": 0,
+        "skin": 0.5
+      },
+      {
+        "op": "sink",
+        "tool": 14,
+        "feed": 400,
+        "rpm": 5000,
+        "safe": 5,
+        "plunge": 100,
+        "stepdown": 2,
+        "target": "all",
+        "stepover": 40,
+        "allowance": 0,
+        "angle": 90,
+        "nose": 2,
+        "skin": 0.5
+      }
+    ]
+  }
+}

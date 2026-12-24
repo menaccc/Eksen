@@ -1,0 +1,23 @@
+"""Sketch editor and native constraints in 0.10."""
+status = {
+    'ARI-045': ('Var', 'Eskiz → V. Profil veya tekil kenar, doğru, yay, köşe, merkez ve yardımcı öğe filtresi seç. Tıkla, pencere çiz, kementle seç ya da seçimi tersine çevir. Tekil seçimler ölçüm içindir.'),
+    'ESK-028': ('Kısmi', 'Eskiz → Kenar → Önceki kenara teğet yay. Önceki doğrunun veya yayın bitiş teğetini kullanır. Sonraki düzenlemelerde teğetlik kısıt olarak korunmaz.'),
+    'ESK-037': ('Var', 'Eskiz → Diğer → Merkezden yay kanalı veya Merkezden uzun yay kanalı. Merkezi, ilk uç merkezini, son yönü ve kanal kenarını seç. Kendine değen uçlar reddedilir.'),
+    'KST-001': ('Kısmi', 'Çizim → İlişkiler → Akıllı ölçü. Doğrudan kenar uzunluğu, daire çapı veya iki nokta arasındaki uzaklığı seç. Diğer türler listeden seçilir. Çözücü düz çokgen ve daire destekler.'),
+    'KST-010': ('Kısmi', 'Eskiz → V → Kenarlar. Seçilen çizgi, yay, daire, kanal ve elips parçalarının toplamını gör. Elips uzunluğu sayısal hesaplanır. Geometriyi süren bir ölçü oluşturmaz.'),
+    'KST-026': ('Var', 'Çizim → İlişkiler → A, B ve C doğrularının kesişiminde. A bir köşe veya daire merkezidir. B ve C kenarlarının uzantıları paralel olmamalı.'),
+    'KST-029': ('Var', 'Çizim → İlişkiler → C doğrusuna simetrik. İki köşe veya merkez ve bir eksen kenarı seç. Orijin, X ve Y simetrileri de bulunur.'),
+    'KST-030': ('Var', 'Çizim → İlişkiler → Öğeyi sabitle. Doğrunun uçlarını veya dairenin merkezi ile yarıçapını mevcut ilişkileri koruyarak sabitle. Noktayı sabitle yalnız konumu kilitler.'),
+    'KST-031': ('Var', 'Çizim → İlişkiler → Noktayı veya öğeyi serbest bırak. Kaldırılacak X, Y ve varsa boyut ölçülerini gözden geçirip onayla. Diğer ilişkiler korunur.'),
+    'KST-032': ('Kısmi', 'Eskiz → Düzenle → Boşluk ve çakışma denetimi → Birleştir. İki serbest yardımcı çizgi ucunu ortak orta noktaya taşı. Aralarında kalıcı ilişki kurulmaz.'),
+    'KST-048': ('Var', 'Çizim → İlişkiler → Eksik tanımı bul. Çözücünün kalan serbestlikler için önerdiği X, Y ve yarıçap ölçülerini incele. Noktalar turuncu gösterilir. Öneriye tıklayarak ekle.'),
+    'KST-051': ('Kısmi', 'Çizim → İlişkiler. Çakışma durumunda çözücünün işaretlediği satırı çıkarıp yeniden çöz veya sürücü ölçüsünü referansa dönüştür. Çoklu çelişkiler için sonuç garanti edilmez.'),
+    'KST-052': ('Var', 'Eskiz → Düzenle → Boşluk ve çakışma denetimi. Eşiği girip Tara ile yardımcı çizgilerin birbirine yakın serbest uçlarını bul. Sonuca tıklayıp konuma git veya uçları birleştir.'),
+    'KST-053': ('Var', 'Eskiz → Düzenle → Boşluk ve çakışma denetimi. Doğrular, yardımcı çizgiler, yaylar, daireler, yuvarlatılmış köşeler, düz kanallar ve elipslerin ortak kenarlarını bul. İlk 100 çifti gösterir.'),
+    'KST-054': ('Kısmi', 'Çizim → İlişkiler. Çakışan ölçü için referans ölçüsü önerisini seç. Çözücü değeri modelden okur. Çözüm başarısızsa önceki satırlar korunur.'),
+    'DUZ-007': ('Kısmi', 'Eskiz → T. Yardımcı çizgiyi iki kesişim arasında kırp. Kesiciler düz kenarlar, yaylar, daire, elips, düz kanal, yuvarlatılmış köşe ve yardımcı çizgiler.'),
+    'DUZ-009': ('Kısmi', 'Eskiz → Kenar veya Düzenle → Yardımcı öğeleri düzenle → mm’de böl. Doğru, yay, yardımcı ve merkez çizgilerinde başlangıçtan uzaklığı gir.'),
+    'DUZ-010': ('Var', 'Eskiz → Düzenle → Eşit aralıklı noktalar. Açık yolun ara noktalarını veya kapalı profilin çevresini bölüm sayısına göre işaretle. Kapalı çevrimde başlangıç uzaklığı değiştirilebilir. En çok 64 yardımcı öğe.'),
+    'DUZ-011': ('Kısmi', 'Eşit böl ile doğru, yay veya yardımcı çizgiyi böl. Düzenle → Yaylara ve doğrulara ayır ile daireyi 3–128 eşit yaya dönüştür. Elips için eşit aralıklı noktalar kullan.'),
+    'DUZ-032': ('Kısmi', 'Eskiz → Düzenle → Yaylara ve doğrulara ayır. Daire, düz kanal ve yuvarlatılmış çokgeni kapalı profil içinde düzenlenebilir yaylara ve doğrulara dönüştür. Elipsler korunur.'),
+}

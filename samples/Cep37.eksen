@@ -1,0 +1,91 @@
+{
+  "version": 8,
+  "name": "Adalı cep",
+  "model": {
+    "base": {
+      "kind": "extrude",
+      "length": 12,
+      "z": 15,
+      "profile": {
+        "type": "polygon",
+        "points": [
+          [
+            5,
+            8
+          ],
+          [
+            103,
+            8
+          ],
+          [
+            103,
+            41
+          ],
+          [
+            79,
+            69
+          ],
+          [
+            23,
+            69
+          ],
+          [
+            5,
+            51
+          ]
+        ],
+        "r": 5
+      }
+    },
+    "operations": [
+      {
+        "kind": "extrude",
+        "mode": "cut",
+        "length": 6,
+        "z": 15,
+        "profile": {
+          "type": "polygon",
+          "points": [
+            [
+              16,
+              18
+            ],
+            [
+              92,
+              18
+            ],
+            [
+              92,
+              37
+            ],
+            [
+              70,
+              37
+            ],
+            [
+              70,
+              58
+            ],
+            [
+              28,
+              58
+            ],
+            [
+              16,
+              46
+            ]
+          ],
+          "r": 5
+        },
+        "innerProfiles": [
+          {
+            "type": "circle",
+            "x": 42,
+            "y": 34,
+            "r": 8
+          }
+        ]
+      }
+    ]
+  }
+}

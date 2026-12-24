@@ -1,0 +1,28 @@
+#mach [name=mark],#jobPlanner [name=mark]{box-sizing:border-box;width:100%;height:30px;padding:4px 7px;border:1px solid #adbdcc;background:#fff;border-radius:4px;font-weight:600;color:#183c60}
+#mach:has([name=mark]) .fields{gap:7px}
+#band #modes{overflow-x:auto;scrollbar-width:thin}
+@media(min-width:1100px) and (max-width:1490px){#band #modes button{min-width:0;flex:1 0 auto;padding-inline:10px;font-size:12px}}
+#modal:has(#stock8){width:min(900px,96vw)}
+#stock8{padding:15px;display:grid;gap:12px;color:#1a3d59}
+#stock8 .bar8{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#stock8 select,#stkTol{padding:6px 8px;border:1px solid #bdcfde;border-radius:4px;background:white;font-size:12px;color:inherit}
+#stkTime{flex:1}#stkTol{width:74px}
+#stock8 section{display:grid;grid-template-columns:minmax(0,1fr) 222px;gap:16px}
+#stkPaper{height:min(43vh,335px);display:grid;place-items:center;background:#f5f8fb;overflow:hidden;border-radius:5px}
+#stkCanvas{object-fit:contain;image-rendering:pixelated;width:auto;height:auto;max-height:min(41vh,320px);max-width:97%;cursor:crosshair}
+#stkCanvas[width="128"],#stkCanvas[width="256"],#stkCanvas[width="512"]{width:96%;height:auto;object-fit:fill}
+#stkRead,#stock8 p{font-size:12px;line-height:1.4;min-height:17px;margin:0}
+#stkRows{max-height:192px;overflow:auto;margin-bottom:8px}
+#stkRows button{display:block;width:100%;padding:6px;text-align:left;border:0;font-size:12px}
+#stkRows .active{color:#154c77;background:#e3f1fd}
+#stkWarn{font-weight:600}
+#stock8 .bar8 select{width:auto;flex:1 1 135px;max-width:100%}
+#stock8 .bar8 label{white-space:nowrap}
+@media(min-width:760px) {
+ #modal:has(>.options>[data-do="sample-11"]),#modal:has(>.options>[data-do="insert-11"]){width:min(790px,94vw)}
+ #modal>.options:has(>[data-do="sample-11"]),#modal>.options:has(>[data-do="insert-11"]){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;padding:12px}
+}
+@media(max-width:670px) {
+ #stock8 section{grid-template-columns:1fr}
+ #stock8 .bar8 select{flex-basis:45%}
+}

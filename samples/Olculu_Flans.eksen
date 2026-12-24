@@ -1,0 +1,283 @@
+{
+  "name": "Ölçülü flanş",
+  "model": {
+    "base": {
+      "kind": "extrude",
+      "mode": "base",
+      "profile": {
+        "type": "circle",
+        "x": 0.0,
+        "y": 0.0,
+        "r": 44.0
+      },
+      "z": 0.0,
+      "length": 10.0,
+      "angle": 360.0,
+      "axis": "y",
+      "innerProfiles": [
+        {
+          "type": "circle",
+          "x": 0.0,
+          "y": 0.0,
+          "r": 10.0
+        },
+        {
+          "type": "circle",
+          "x": 30.0,
+          "y": 0.0,
+          "r": 3.0
+        },
+        {
+          "type": "circle",
+          "x": -30.0,
+          "y": 0.0,
+          "r": 3.0
+        },
+        {
+          "type": "circle",
+          "x": 0.0,
+          "y": 30.0,
+          "r": 3.0
+        },
+        {
+          "type": "circle",
+          "x": 0.0,
+          "y": -30.0,
+          "r": 3.0
+        }
+      ],
+      "relations": [
+        {
+          "t": "Diameter",
+          "a": 0,
+          "v": 88
+        },
+        {
+          "t": "Diameter",
+          "a": 1,
+          "v": 20
+        },
+        {
+          "t": "Concentric",
+          "a": 0,
+          "b": 1
+        },
+        {
+          "t": "Diameter",
+          "a": 2,
+          "v": 6
+        },
+        {
+          "t": "EqualRadius",
+          "a": 2,
+          "b": 3
+        },
+        {
+          "t": "EqualRadius",
+          "a": 2,
+          "b": 4
+        },
+        {
+          "t": "EqualRadius",
+          "a": 2,
+          "b": 5
+        },
+        {
+          "t": "X",
+          "a": 0,
+          "v": 0.0
+        },
+        {
+          "t": "Y",
+          "a": 0,
+          "v": 0.0
+        },
+        {
+          "t": "X",
+          "a": 2,
+          "v": 30.0
+        },
+        {
+          "t": "Y",
+          "a": 2,
+          "v": 0.0
+        },
+        {
+          "t": "X",
+          "a": 3,
+          "v": -30.0
+        },
+        {
+          "t": "Y",
+          "a": 3,
+          "v": 0.0
+        },
+        {
+          "t": "X",
+          "a": 4,
+          "v": 0.0
+        },
+        {
+          "t": "Y",
+          "a": 4,
+          "v": 30.0
+        },
+        {
+          "t": "X",
+          "a": 5,
+          "v": 0.0
+        },
+        {
+          "t": "Y",
+          "a": 5,
+          "v": -30.0
+        }
+      ]
+    },
+    "features": []
+  },
+  "material": {
+    "name": "Alüminyum",
+    "density": 2700
+  },
+  "density": 2700,
+  "cam": {
+    "op": "face",
+    "tool": 12,
+    "target": "all",
+    "allowance": 0,
+    "skin": 0.5,
+    "stepover": 40,
+    "stepdown": 2,
+    "feed": 500,
+    "rpm": 6500,
+    "safe": 6,
+    "plunge": 120
+  },
+  "jobs": {
+    "geometry": {
+      "stock": {
+        "type": "disc",
+        "t": 10.0,
+        "w": 88.0,
+        "h": 88.0,
+        "r": 44.0
+      },
+      "features": [
+        {
+          "id": "@face0",
+          "type": "hole",
+          "through": true,
+          "depth": 10.0,
+          "x": -30.0,
+          "y": 0.0,
+          "d": 6.0
+        },
+        {
+          "id": "@face1",
+          "type": "hole",
+          "through": true,
+          "depth": 10.0,
+          "x": 0.0,
+          "y": -30.0,
+          "d": 6.0
+        },
+        {
+          "id": "@face2",
+          "type": "hole",
+          "through": true,
+          "depth": 10.0,
+          "x": 0.0,
+          "y": 0.0,
+          "d": 20.0
+        },
+        {
+          "id": "@face3",
+          "type": "hole",
+          "through": true,
+          "depth": 10.0,
+          "x": 0.0,
+          "y": 30.0,
+          "d": 6.0
+        },
+        {
+          "id": "@face4",
+          "type": "hole",
+          "through": true,
+          "depth": 10.0,
+          "x": 30.0,
+          "y": 0.0,
+          "d": 6.0
+        }
+      ]
+    },
+    "rows": [
+      {
+        "op": "face",
+        "tool": 12,
+        "target": "all",
+        "allowance": 0,
+        "skin": 0.5,
+        "stepover": 40,
+        "stepdown": 2,
+        "feed": 500,
+        "rpm": 6500,
+        "safe": 6,
+        "plunge": 120
+      },
+      {
+        "op": "spot",
+        "tool": 3,
+        "target": "all",
+        "allowance": 0,
+        "skin": 0.5,
+        "stepover": 40,
+        "stepdown": 2,
+        "feed": 500,
+        "rpm": 6500,
+        "safe": 6,
+        "plunge": 120
+      },
+      {
+        "op": "drill",
+        "tool": 6,
+        "target": "matched",
+        "allowance": 0,
+        "skin": 0.5,
+        "stepover": 40,
+        "stepdown": 2,
+        "feed": 500,
+        "rpm": 6500,
+        "safe": 6,
+        "plunge": 120
+      },
+      {
+        "op": "millbore",
+        "tool": 6,
+        "target": "@face2",
+        "allowance": 0,
+        "skin": 0.5,
+        "stepover": 40,
+        "stepdown": 2,
+        "feed": 500,
+        "rpm": 6500,
+        "safe": 6,
+        "plunge": 120
+      },
+      {
+        "op": "profile",
+        "tool": 6,
+        "target": "all",
+        "allowance": 0,
+        "skin": 0.5,
+        "stepover": 40,
+        "stepdown": 2,
+        "feed": 500,
+        "rpm": 6500,
+        "safe": 6,
+        "plunge": 120
+      }
+    ]
+  },
+  "version": 6
+}

@@ -1,0 +1,208 @@
+{
+  "version": 2,
+  "name": "Mil ve flanş",
+  "model": {
+    "components": [
+      {
+        "id": "c1",
+        "name": "Bağlantı flanşı",
+        "model": {
+          "stock": {
+            "type": "disc",
+            "w": 112,
+            "h": 112,
+            "t": 12,
+            "r": 0
+          },
+          "features": [
+            {
+              "id": "f1",
+              "type": "hole",
+              "x": 0,
+              "y": 0,
+              "d": 48,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f2",
+              "type": "hole",
+              "x": 42.0,
+              "y": 0.0,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f3",
+              "type": "hole",
+              "x": 29.69848,
+              "y": 29.69848,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f4",
+              "type": "hole",
+              "x": 0.0,
+              "y": 42.0,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f5",
+              "type": "hole",
+              "x": -29.69848,
+              "y": 29.69848,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f6",
+              "type": "hole",
+              "x": -42.0,
+              "y": 0.0,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f7",
+              "type": "hole",
+              "x": -29.69848,
+              "y": -29.69848,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f8",
+              "type": "hole",
+              "x": -0.0,
+              "y": -42.0,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f9",
+              "type": "hole",
+              "x": 29.69848,
+              "y": -29.69848,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            }
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "fixed": true,
+        "mate": null
+      },
+      {
+        "id": "c2",
+        "name": "Kademeli mil",
+        "model": {
+          "base": {
+            "kind": "revolve",
+            "profile": {
+              "type": "polygon",
+              "points": [
+                [
+                  0,
+                  -30
+                ],
+                [
+                  21.9,
+                  -30
+                ],
+                [
+                  23.9,
+                  -28
+                ],
+                [
+                  23.9,
+                  0
+                ],
+                [
+                  31,
+                  0
+                ],
+                [
+                  31,
+                  9
+                ],
+                [
+                  30,
+                  10
+                ],
+                [
+                  17,
+                  10
+                ],
+                [
+                  17,
+                  37
+                ],
+                [
+                  15,
+                  39
+                ],
+                [
+                  0,
+                  39
+                ]
+              ]
+            },
+            "length": 20,
+            "angle": 360,
+            "axis": "y",
+            "mode": "base",
+            "z": 0
+          },
+          "operations": [],
+          "finishing": [
+            {
+              "type": "fillet",
+              "value": 2.5,
+              "edges": [
+                11
+              ],
+              "keys": [
+                "b687e4f0056030f6e5ea68c0"
+              ]
+            }
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "fixed": false,
+        "mate": {
+          "target": "c1",
+          "mode": "coaxial",
+          "offset": 0
+        }
+      }
+    ]
+  }
+}

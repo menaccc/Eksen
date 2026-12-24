@@ -1,0 +1,39 @@
+{
+  "name": "Ankastre kiriş",
+  "model": {
+    "member": {
+      "type": "rect",
+      "angle": 0.0,
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "end": [
+        1000.0,
+        0.0,
+        0.0
+      ],
+      "w": 20.0,
+      "h": 40.0
+    },
+    "features": []
+  },
+  "fea8": {
+    "support": "cantilever",
+    "axis": "h",
+    "n": 24,
+    "E": 210000.0,
+    "rho": 7850.0,
+    "fy": 0.0,
+    "g": 0.0,
+    "loads": [
+      {
+        "kind": "force",
+        "x": 100.0,
+        "value": 100.0
+      }
+    ]
+  },
+  "version": 8
+}

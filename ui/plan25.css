@@ -1,0 +1,4 @@
+#plan25Form{width:min(650px,77vw)}
+#plan25Form textarea{box-sizing:border-box;width:100%;font:13px ui-monospace,monospace;resize:vertical}
+#plan25Canvas{width:100%;height:min(34vh,234px);border:1px solid #cfdae5;background:#fff;touch-action:none}
+#plan25Form .actions{align-items:center}

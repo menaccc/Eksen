@@ -1,0 +1,16 @@
+#right #bend26{padding:13px 15px;background:#f5f9fc}
+#bend26 [hidden]{display:none!important}
+#bend26 .b26Title,#bend26Actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+#bend26 h3{margin:0}
+#bend26State{font-size:11px;font-weight:600;color:#176084}
+#bend26Angles{margin-top:8px;color:#183e60;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#bend26Range{display:block;width:100%;height:24px;cursor:pointer;margin:5px 0 7px;accent-color:#167bc8}
+#bend26 .b26Controls{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);gap:6px}
+#bend26 .b26Controls button{height:33px;border:1px solid #b9ccda;background:#fff;color:#1e5078;font-weight:600;padding:0 5px;gap:4px}
+#bend26 .b26Controls button:hover:enabled,#bend26Back:hover{background:#e5f2fc;color:#15486b}
+#bend26 .b26Controls #bend26Play{background:#1269a8;border-color:#10609b;color:white}
+#bend26 .b26Controls #bend26Play:hover{background:#0a578e}
+#bend26 .b26Controls #bend26Play svg{fill:currentColor;stroke-width:1.3}
+#bend26Actions{font-size:11px;margin-top:7px;color:#476882}
+#bend26Back{height:26px;color:#165f96;padding:0 5px;gap:4px}
+#bend26Error:empty{display:none}

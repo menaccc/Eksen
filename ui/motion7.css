@@ -1,0 +1,47 @@
+#modal:has(#motion7){width:min(1150px,96vw);max-height:95vh}
+#motion7{padding:0;display:flex;flex-direction:column;color:#1d3855;background:#f7f9fb;min-height:0}
+#motion7 [hidden]{display:none!important}
+#motion7 .m7-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(312px,32%);height:clamp(429px,calc(94vh - 105px),670px)}
+#motion7 .m7-left{display:grid;grid-template-rows:minmax(166px,1fr) auto auto clamp(86px,16vh,142px) 31px;background:white;min-width:0;min-height:0}
+#motion7 .m7-screen{position:relative;min-height:0}
+#motion7 canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#motion7 #m7Plot{cursor:crosshair}
+#motion7 #m7Stamp,#motion7 #m7Flag{position:absolute;left:14px;top:13px;padding:4px 7px;border-radius:3px;background:#eff5faf2;font-size:12px;color:#284f77;font-variant-numeric:tabular-nums;pointer-events:none}
+#motion7 #m7Flag{right:14px;left:auto}
+#motion7 #m7Flag:empty{display:none}
+#motion7 .m7-player,#motion7 .m7-bottom,#motion7 .m7-plotbar,#motion7 .m7-top,#motion7 .m7-contact{display:flex;align-items:center;gap:7px;padding:8px 12px}
+#motion7 .m7-player{border-bottom:1px solid var(--line);border-top:1px solid var(--line);background:#f1f5f9;font-size:12px}
+#motion7 .m7-player button{min-width:78px}
+#motion7 .m7-player label{display:flex;align-items:center;gap:4px;white-space:nowrap}
+#motion7 .m7-strip{position:relative;flex:1;min-width:0;padding:0 6px}
+#motion7 #m7Seek{width:100%;height:18px;display:block;accent-color:#1269ab;margin:0}
+#motion7 #m7Marks{position:relative;height:10px;margin:0 8px}
+#motion7 #m7Marks button{min-width:0;width:9px;height:9px;padding:0;position:absolute;background:#427599;transform:translateX(-50%) rotate(45deg);border-radius:1px;border:1px solid white}
+#motion7 #m7Marks button:hover{background:#009475}
+#motion7 .m7-plotbar{padding-bottom:0;justify-content:space-between}
+#motion7 #m7Metric{width:min(68%,235px)}
+#motion7 #m7Value{font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;color:#08694e}
+#motion7 .m7-contact{padding-top:1px;padding-bottom:4px;font-size:11.5px;color:#576e85;justify-content:space-between}
+#motion7 #m7Hit{height:24px;font-size:11px;color:#a62e22;border-color:#c47a70}
+#motion7 .m7-controls{padding:12px 14px;overflow:auto;min-height:0;border-left:1px solid var(--line);scrollbar-width:thin;min-width:0}
+#motion7 .m7-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px}
+#motion7 .m7-controls label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#425c76;min-width:0;font-weight:500}
+#motion7 button{height:30px;font-size:12px;gap:5px;padding:0 10px}
+#motion7 button i,#motion7 button svg{width:15px;height:15px}
+#motion7 input[type=number],#motion7 select{height:29px;min-width:0;width:100%;font:12.5px "Segoe UI",sans-serif;background:#fff;color:#193755;border:1px solid #b7c7d7;border-radius:4px;padding:0 6px}
+#motion7 input[readonly]{background:#edf2f6;color:#688098}
+#motion7 #m7EventSettings:not(:empty),#motion7 #m7Speed:not(:empty){margin-top:8px}
+#motion7 .m7-top{margin-top:12px;border-top:1px solid var(--line);padding:9px 0 7px;gap:5px}
+#motion7 .m7-top b{margin-right:auto;font-size:13px}
+#motion7 .m7-top button{height:26px;padding:0 7px}
+#motion7 #m7Keys{display:flex;gap:5px;overflow:auto;scrollbar-width:thin;margin-bottom:9px}
+#motion7 #m7Keys button{flex:none;font-size:12px;height:28px;padding:0 11px}
+#motion7 #m7Capture{margin-top:9px;width:100%;justify-content:center}
+#motion7 details{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+#motion7 summary{cursor:pointer;font-weight:600;color:#26496c;font-size:12px}
+#motion7 #m7Loads{margin-top:9px}
+#motion7 p{font-size:11.5px;line-height:1.45;color:#53677a;margin:8px 0 0}
+#motion7 .m7-bottom{justify-content:flex-end;border-top:1px solid var(--line);background:white;min-height:50px}
+#motion7 #m7Status{margin-right:auto;font-size:12px;line-height:16px;color:#275d77}
+#motion7 .bad{color:#b53e24!important}
+@media(max-width:920px){#motion7 .m7-layout{grid-template-columns:minmax(0,1fr) 290px}#motion7 .m7-controls{padding:9px}#motion7 button{padding:0 6px}#motion7 .m7-player button{min-width:55px}}

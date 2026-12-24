@@ -1,0 +1,255 @@
+{
+  "version": 7,
+  "name": "Flanş hareketi",
+  "model": {
+    "components": [
+      {
+        "id": "c1",
+        "name": "Bağlantı flanşı",
+        "model": {
+          "stock": {
+            "type": "disc",
+            "t": 12.0,
+            "w": 112.0,
+            "h": 112.0,
+            "r": 56.0
+          },
+          "features": [
+            {
+              "id": "f1",
+              "type": "hole",
+              "through": true,
+              "depth": 12.0,
+              "x": 0.0,
+              "y": 0.0,
+              "d": 48.0
+            },
+            {
+              "id": "f2",
+              "type": "hole",
+              "through": true,
+              "depth": 12.0,
+              "x": 42.0,
+              "y": 0.0,
+              "d": 8.0
+            },
+            {
+              "id": "f3",
+              "type": "hole",
+              "through": true,
+              "depth": 12.0,
+              "x": 29.69848,
+              "y": 29.69848,
+              "d": 8.0
+            },
+            {
+              "id": "f4",
+              "type": "hole",
+              "through": true,
+              "depth": 12.0,
+              "x": 0.0,
+              "y": 42.0,
+              "d": 8.0
+            },
+            {
+              "id": "f5",
+              "type": "hole",
+              "through": true,
+              "depth": 12.0,
+              "x": -29.69848,
+              "y": 29.69848,
+              "d": 8.0
+            },
+            {
+              "id": "f6",
+              "type": "hole",
+              "through": true,
+              "depth": 12.0,
+              "x": -42.0,
+              "y": 0.0,
+              "d": 8.0
+            },
+            {
+              "id": "f7",
+              "type": "hole",
+              "through": true,
+              "depth": 12.0,
+              "x": -29.69848,
+              "y": -29.69848,
+              "d": 8.0
+            },
+            {
+              "id": "f8",
+              "type": "hole",
+              "through": true,
+              "depth": 12.0,
+              "x": -0.0,
+              "y": -42.0,
+              "d": 8.0
+            },
+            {
+              "id": "f9",
+              "type": "hole",
+              "through": true,
+              "depth": 12.0,
+              "x": 29.69848,
+              "y": -29.69848,
+              "d": 8.0
+            }
+          ]
+        },
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fixed": true,
+        "mate": null
+      },
+      {
+        "id": "c2",
+        "name": "Kademeli mil",
+        "model": {
+          "base": {
+            "kind": "revolve",
+            "mode": "base",
+            "profile": {
+              "type": "polygon",
+              "points": [
+                [
+                  0.0,
+                  -30.0
+                ],
+                [
+                  21.9,
+                  -30.0
+                ],
+                [
+                  23.9,
+                  -28.0
+                ],
+                [
+                  23.9,
+                  0.0
+                ],
+                [
+                  31.0,
+                  0.0
+                ],
+                [
+                  31.0,
+                  9.0
+                ],
+                [
+                  30.0,
+                  10.0
+                ],
+                [
+                  17.0,
+                  10.0
+                ],
+                [
+                  17.0,
+                  37.0
+                ],
+                [
+                  15.0,
+                  39.0
+                ],
+                [
+                  0.0,
+                  39.0
+                ]
+              ]
+            },
+            "z": 0.0,
+            "length": 20.0,
+            "angle": 360.0,
+            "axis": "y"
+          },
+          "features": [],
+          "finishing": [
+            {
+              "type": "fillet",
+              "value": 2.5,
+              "edges": [
+                11
+              ],
+              "keys": [
+                "b687e4f0056030f6e5ea68c0"
+              ]
+            }
+          ]
+        },
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "mate": {
+          "target": "c1",
+          "mode": "coaxial",
+          "offset": 0.0
+        }
+      }
+    ]
+  },
+  "motion": {
+    "keys": [
+      {
+        "t": 0.0,
+        "x": 0.0,
+        "hide": "",
+        "ease": "smooth",
+        "yaw": 42.0,
+        "elevation": 27.0,
+        "zoom": 1.0,
+        "spread": 0.0
+      },
+      {
+        "t": 2.0,
+        "x": 60.0,
+        "hide": "",
+        "ease": "smooth",
+        "yaw": 150.0,
+        "elevation": 55.0,
+        "zoom": 1.0,
+        "spread": 0.0
+      },
+      {
+        "t": 4.0,
+        "x": 0.0,
+        "hide": "",
+        "ease": "smooth",
+        "yaw": 320.0,
+        "elevation": 27.0,
+        "zoom": 1.0,
+        "spread": 0.0
+      }
+    ],
+    "driver": "c2",
+    "axis": "offset",
+    "mode": "key",
+    "other": "c1",
+    "speed": 0.0,
+    "mass": 1.0,
+    "stiffness": 0.0,
+    "damping": 0.0,
+    "load": 0.0,
+    "friction": 0.0,
+    "gravity": 0.0,
+    "event": "none",
+    "limit": 0.0
+  }
+}

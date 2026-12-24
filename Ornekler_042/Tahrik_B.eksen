@@ -1,0 +1,75 @@
+{
+  "name": "Tahrik B",
+  "version": 8,
+  "assemblyId42": "ab460cf3db41429c950642d37018c42c",
+  "model": {
+    "components": [
+      {
+        "id": "case",
+        "name": "Gövde",
+        "model": {
+          "stock": {
+            "type": "rect",
+            "t": 30.0,
+            "w": 42.0,
+            "h": 42.0,
+            "r": 0.0
+          },
+          "features": []
+        },
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fixed": true,
+        "mate": null
+      },
+      {
+        "id": "shaft",
+        "name": "Mil",
+        "model": {
+          "stock": {
+            "type": "disc",
+            "t": 19.0,
+            "w": 14.0,
+            "h": 14.0,
+            "r": 7.0
+          },
+          "features": []
+        },
+        "position": [
+          0.0,
+          0.0,
+          19.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "mate": {
+          "target": "case",
+          "mode": "rigid",
+          "offset": 0.0,
+          "position": [
+            0.0,
+            0.0,
+            19.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ]
+  }
+}

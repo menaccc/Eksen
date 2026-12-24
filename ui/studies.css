@@ -1,0 +1,29 @@
+#modal:has(#studyForm){width:min(1100px,96vw);max-height:95vh;overflow:auto}
+#studyForm{padding:16px 18px 18px;color:#203954;font-size:12px}
+#studyForm .st-line{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#studyForm .st-line>span{flex:1}
+#studyForm button:not(.primary){background:#fff;border:1px solid #c4d3e1;border-radius:4px}
+#studyForm .st-line button{height:33px;white-space:nowrap;padding:0 12px;font-size:12px}
+#studyForm button:not(.primary):hover{background:#e5f1fc}
+#studyForm input:not([type=checkbox]),#studyForm select{border:1px solid #b8c8d8;height:31px;padding:4px 7px;border-radius:4px;background:white;min-width:0;max-width:100%;font-size:12px;color:inherit}
+#studyForm input[type=number]{width:104px;font-variant-numeric:tabular-nums}
+#studyForm input:focus,#studyForm select:focus{outline:2px solid #8bbfec}
+#studyForm #stCol{width:min(325px,60vw)}
+#studyForm #stRange{margin:13px 0;border-top:1px solid #d4dfe8;border-bottom:1px solid #d4dfe8;padding:10px 0}
+#studyForm summary{color:#195d9f;font-weight:600;cursor:pointer}
+#stSeries .st-line{margin:6px 0}
+#stSeries select{width:228px}
+#stSeries input{margin-left:4px}
+#studyForm .st-limits label:not([hidden]){display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:#44607c}
+#studyForm .st-scroll{max-height:35vh;overflow:auto;margin:16px 0 8px;border:1px solid #cedae6;border-radius:6px}
+#studyForm table{border-spacing:0;width:100%;font-size:12px}
+#studyForm td,#studyForm th{padding:5px 7px;text-align:right;border-bottom:1px solid #dbe5ed;max-width:240px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#studyForm th{position:sticky;top:0;background:#eef4fa;color:#355470;font-weight:600;z-index:1;white-space:nowrap}
+#studyForm td:nth-child(2) input{width:135px;min-width:96px}
+#studyForm td input[data-cell],#studyForm td select{min-width:86px}
+#studyForm td.st-result{min-width:85px;font-size:11px}
+#studyForm table button{padding:2px 5px;margin-left:6px}
+#studyForm .st-invalid,#studyForm .st-bad,#studyMonitor.failed{color:#9c381f;background:#fff1ea}
+#studyForm .st-best,#studyMonitor{color:#11634c;background:#e9f9f3}
+#stStatus{padding:9px 3px;min-height:32px;font-weight:600}
+#studyMonitor{font-size:11px;width:100%;justify-content:center;margin-top:7px;border:1px solid #cddde2}

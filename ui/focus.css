@@ -1,0 +1,113 @@
+/* Yüzde eskiz. Keep the model, operation and camera visible together. */
+.eskiz .sk-camera[hidden], #pmTry9[hidden] {display:none!important}
+.eskiz.sk-inplace[open] {
+  --ink-blue:#105db0;
+  grid-template-columns:var(--left) minmax(0,1fr) max(278px,var(--right));
+  grid-template-rows:48px 48px minmax(0,1fr) 28px;
+}
+.eskiz.sk-inplace .sk-head {background:#fff;gap:15px;padding:0 15px}
+.eskiz.sk-inplace .sk-head b {font-size:14px}
+.eskiz.sk-inplace .sk-plane {font:12px "Segoe UI",sans-serif;font-weight:600;background:#e6f2ff;padding:5px 10px;color:#0c568e}
+.eskiz.sk-inplace .sk-head .brand {padding-right:15px}
+.eskiz.sk-inplace .sk-bar {grid-column:1/-1;grid-row:2;border-color:#d1dce5;gap:3px;background:#f5f8fb}
+.eskiz.sk-inplace .sk-stage {grid-column:2;grid-row:3;isolation:isolate}
+.eskiz.sk-inplace canvas.sk-solid {position:absolute;inset:0;z-index:0;pointer-events:none}
+.eskiz.sk-inplace .sk-stage>canvas[tabindex] {position:relative;z-index:0;background:transparent}
+.eskiz.sk-inplace .sk-side {grid-column:3;grid-row:3;background:#f8fafc}
+.eskiz.sk-inplace .sk-side h2,.eskiz .sk-history h2 {min-height:39px;background:#f2f6fa;color:#243e59;font-weight:600;font-size:13px;padding:0 14px}
+.eskiz .sk-history {grid-row:3;grid-column:1;border-right:1px solid #ced9e3;background:white;overflow:hidden}
+.eskiz .sk-history strong {padding:16px 14px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1e3c57;flex:none}
+.eskiz .sk-historyItems {padding:0 8px 0 13px;overflow-y:auto}
+.eskiz .sk-historyItems>div,.eskiz .sk-active {display:flex;gap:8px;align-items:center;padding:0 6px;min-height:29px;font-size:12px;color:#435e73}
+.eskiz .sk-historyItems>div span {text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.eskiz .sk-historyItems>div small {margin-left:auto}
+.eskiz .sk-historyItems i,.eskiz .sk-history i {color:#376c95}
+.eskiz .sk-active {margin:8px 7px;padding:7px 10px;color:#0c578e;background:#e7f3ff;box-shadow:inset 3px 0 #1865b2;border-radius:4px;font-weight:600}
+.eskiz.sk-inplace .sk-camera {display:flex;margin-left:auto;align-items:center;gap:2px;background:#edf2f6;border:1px solid #d4dde6;border-radius:7px;padding:2px}
+.eskiz.sk-inplace .sk-camera button {font-size:12px;gap:6px;height:29px;color:#425a6f}
+.eskiz.sk-inplace .sk-camera button.active,.eskiz.sk-inplace .toggle button.active {background:#fff;color:#0c5999;border-color:#afc7dd;box-shadow:0 1px 2px #1d334310;font-weight:600}
+.eskiz.sk-inplace .sk-actions {flex-direction:row-reverse}
+.eskiz.sk-inplace .sk-actions button {height:33px;gap:6px}
+.eskiz.sk-inplace .sk-actions button svg {width:17px;height:17px}
+.eskiz.sk-inplace .sk-actions button[data-sk=apply] {background:#0765b0;border-color:#095ca1;color:white}
+.eskiz.sk-inplace .sk-actions button[data-sk=apply]:hover {background:#004e8b}
+.eskiz.sk-inplace .sk-actions button[data-sk=cancel] {color:#36526b;background:#fff;border-color:#c1cfdb}
+.eskiz.sk-inplace .sk-actions button[data-sk=cancel]:hover {background:#f1f5fa}
+.eskiz.sk-inplace[data-operation=cut] .sk-actions button[data-sk=apply] {background:#a23e19;border-color:#8e370e}
+.eskiz.sk-inplace[data-operation=cut] .sk-actions button[data-sk=apply]:hover {background:#812c07}
+.eskiz.sk-inplace .sk-side .toggle {margin-bottom:10px}
+.eskiz.sk-inplace .sk-side .pane {padding:12px 14px}
+.eskiz.sk-inplace .sk-side .fields {gap:10px}
+.eskiz.sk-inplace .sk-snapbar {top:13px;left:50%;transform:translateX(-50%);background:#fffffff5;border-color:#c4d1dd;border-radius:7px;max-width:calc(100% - 20px);overflow-x:auto}
+.eskiz.sk-inplace .sk-snapbar>* {flex-shrink:0}
+.eskiz.sk-inplace .sk-snapbar button {height:27px}
+.eskiz.sk-inplace .sk-hint {bottom:15px;background:#fffffff5;color:#264661;border-color:#c4d1dd;padding:9px 12px}
+.eskiz.sk-inplace .sk-footnote {white-space:pre;color:#415c71}
+.eskiz.sk-inplace .sk-bar [data-sk] {font-size:12px;gap:6px;padding:0 7px}
+.eskiz.sk-inplace .sk-bar button.active {color:#09599e;background:#e1efff;border-color:#98bfe0}
+.eskiz.sk-inplace .sk-side :is(input,select):focus-visible {outline-color:#3a84c2}
+#stage:has(+ #right #pmCancel9) #corner {display:none!important}
+.pmTools9>.pmRow9 {align-items:center;justify-content:space-between}
+.pmRow9 #pmTry9 {flex:0 0 auto}
+#editor:has(#pmCancel9)>.actions {gap:5px;flex-wrap:wrap}
+#editor #pmCancel9 {padding:0 9px;background:#fff;border:1px solid #ccd5df;color:#344d66}
+#editor #pmCancel9:hover {background:#eef5fd}
+#stage .sketch-route {flex-wrap:wrap;justify-content:center;gap:3px;max-width:100%}
+#stage .sketch-route button {padding:0 6px;color:#155792}
+#stage .sketch-route span {margin:0 6px;color:#163956;font-weight:600}
+@media(min-width:1150px){.eskiz.sk-inplace .sk-bar [data-sk] {padding-inline:10px}}
+@media(max-width:1120px){
+ .eskiz.sk-inplace[open] {grid-template-columns:0 minmax(0,1fr) 270px}
+ .eskiz.sk-inplace .sk-history {display:none}
+ .eskiz.sk-inplace .sk-bar [data-sk] {padding-inline:5px}
+ .eskiz.sk-inplace .sk-bar [data-sk=example] {font-size:0;gap:0}
+}
+@media(max-width:930px){
+ .eskiz.sk-inplace .sk-head {gap:7px}
+ .eskiz.sk-inplace .sk-head .brand strong,.eskiz.sk-inplace .sk-footnote {display:none}
+ .eskiz.sk-inplace .sk-bar [data-sk=center],.eskiz.sk-inplace .sk-bar [data-sk=modify]{font-size:0;gap:0}
+}
+
+#stage .sketch-route span {font:600 12px "Segoe UI",sans-serif}
+#stage .sketch-route {padding:4px 8px;box-shadow:0 2px 10px #1a3d5c16}
+#right .facePanel {padding:14px}
+#right .facePanel button {color:#284763;justify-content:flex-start;width:100%;height:36px;font-size:12.5px}
+#right .facePanel button i {color:#1067a5}
+#right .facePanel button:hover {background:#e4f2ff}
+#right .facePanel .faceShapes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#right .facePanel .faceShapes button {background:white;border:1px solid #ccd7e1;padding:0 7px;gap:6px}
+#right .facePanel .faceShapes button:hover {border-color:#5399d4;background:#e5f2ff}
+#right .facePanel kbd {margin-left:auto}
+#right>h2 button[data-do=cancel] {border-color:#c1cfdc;padding:0}
+#stage .face-actions {flex-wrap:wrap;justify-content:center}
+.eskiz.sk-inplace .sk-history h2 {justify-content:flex-start}
+@media(max-width:1020px){#right .facePanel {padding:10px 8px}#right .facePanel .faceShapes button{font-size:11px;padding:0 3px;gap:3px}}
+
+/* The perpendicular work area and a second view share no drawing space. */
+.eskiz.sk-inplace[open]:has(.sk-overview) {grid-template-rows:48px 48px minmax(0,1fr) clamp(126px,22vh,220px) 28px}
+.eskiz.sk-inplace:has(.sk-overview) .sk-stage {grid-row:3/5}
+.eskiz.sk-inplace:has(.sk-overview) .sk-footer {grid-row:5}
+.eskiz.sk-inplace .sk-overview {
+ grid-column:1;grid-row:4;display:grid;grid-template-rows:31px minmax(0,1fr);
+ width:100%;height:100%;min-width:0;min-height:0;padding:0;gap:0;
+ border:0;border-radius:0;border-top:1px solid #cbd7e2;border-right:1px solid #cbd7e2;
+ background:linear-gradient(#fff,#f6f9fc);color:#244962;cursor:pointer;
+}
+.eskiz.sk-inplace .sk-overview span {display:flex;align-items:center;gap:7px;padding:8px 12px 0;font-size:12px}
+.eskiz.sk-inplace .sk-overview span b {font-weight:600}
+.eskiz.sk-inplace .sk-overview span i:last-child {margin-left:auto;color:#1765a0}
+.eskiz.sk-inplace .sk-overview canvas {width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;cursor:pointer;pointer-events:none}
+.eskiz.sk-inplace .sk-overview:is(:hover,:focus-visible) {background:#edf6ff;box-shadow:inset 0 0 0 1px #609dd1}
+@media(min-width:1121px){
+ .eskiz.sk-inplace:has(.sk-overview) .sk-side {grid-row:3/5}
+}
+@media(max-width:1120px){
+ .eskiz.sk-inplace .sk-overview {grid-column:3;border-right:none;border-left:1px solid #cbd7e2}
+}
+@media(max-height:560px){
+ .eskiz.sk-inplace[open]:has(.sk-overview) {grid-template-rows:43px 43px minmax(0,1fr) 102px 26px}
+ .eskiz.sk-inplace .sk-overview {grid-template-rows:22px minmax(0,1fr)}
+ .eskiz.sk-inplace .sk-overview span {padding-top:2px}
+}
+#stage:has(#docTabs:not([hidden])) #suggest33 {bottom:46px}
+#stage:has(#bottom .face-actions) #suggest33 {display:none}

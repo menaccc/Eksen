@@ -1,0 +1,30 @@
+#right .sf-panel{display:flex;flex-direction:column;gap:13px;min-width:0}
+.sf-panel .sf-source{display:flex;align-items:center;gap:7px;font-size:12px;color:#375877}
+.sf-panel .sf-source i{color:#1767a9}
+.sf-panel .sf-source svg{width:15px;height:15px}
+.sf-panel .fields .field[hidden]{display:none}
+.sf-panel :is(select,.num){width:100%;height:35px}
+.sf-panel .sf-size .kv{margin-top:5px}
+.sf-panel .sf-size .kv:first-child{margin-top:1px}
+.sf-panel #sfStatus{font:12px/1.5 "Segoe UI",sans-serif;color:#425f79;min-height:18px}
+.sf-panel #sfStatus[data-state=ok]{color:#14603f}
+.sf-panel #sfStatus[data-state=invalid]{color:#9a4f14}
+.sf-panel #sfStatus:empty,.sf-panel #formerr:empty{display:none}
+.sf-panel #formerr{font:12px/1.45 "Segoe UI",sans-serif;padding:9px 10px;border-left:3px solid #b8493e;background:#fff1ee;color:#942e28;margin:0}
+.sf-panel .actions{margin:0;gap:8px}
+.sf-panel .actions .primary{font-weight:600}
+.sf-panel .detail{margin:0;font:12px/1.45 "Segoe UI",sans-serif;color:#4c647a}
+#sfCancel{padding-inline:13px}
+.sf-panel :is(select,.num):focus-within{outline:2px solid #2879bd;outline-offset:1px}
+
+#suggest33,#slide33{position:absolute;z-index:3;box-sizing:border-box;align-items:center;box-shadow:0 3px 12px #1e435727}
+#suggest33[hidden],#slide33[hidden]{display:none!important}
+#suggest33{display:flex;top:auto;left:50%;bottom:20px;width:max-content;height:max-content;flex-wrap:wrap;justify-content:center;transform:translateX(-50%);max-width:calc(100% - 22px);padding:4px;gap:3px;background:#fff;border:1px solid #c3cfda;border-radius:8px;overflow-x:auto;scrollbar-width:thin}
+#suggest33 button{height:32px;min-width:0;margin:0;flex:none;white-space:nowrap;padding:0 10px;gap:5px;font-size:12px;border-radius:5px}
+#suggest33 button:not(.primary){background:white;border-color:transparent;color:#305773}
+#suggest33 button:not(.primary):hover{background:#e7f2fa;color:#113f60}
+#suggest33 svg{width:16px;height:16px}
+#slide33{display:flex;transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none;background:#0769a9;color:white;border:2px solid white;border-radius:18px;gap:7px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;height:35px;padding:0 13px 0 9px}
+#slide33 svg{transform:rotate(var(--dir));width:18px;height:18px}
+#slide33:hover,#slide33:focus-visible{outline:3px solid #1186bb44}
+#slide33.pressed{cursor:grabbing;background:#064979}

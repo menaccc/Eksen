@@ -1,0 +1,16 @@
+#modal:has(#matEditor){width:min(520px,94vw)}
+#matEditor .matHead,#matEditor .matRow{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+#matEditor .matHead{padding:12px;background:#edf5fc;color:#1b4468;border-radius:6px;justify-content:space-between}
+#matEditor .matHead div{max-width:42%;min-width:0}
+#matEditor .matHead strong,#matEditor .matHead small{display:block;overflow-wrap:anywhere}
+#matEditor .matHead strong{font-size:14px;margin-top:4px}
+#matEditor .field{min-width:0;margin-bottom:8px}
+#matEditor .field input[type=text],#matEditor select{min-width:0;width:100%;padding:6px 8px;height:32px;border:1px solid #b9cad6;background:white;color:#214261;border-radius:4px;font-size:13px}
+#matEditor .matLibrary{margin:8px 0;padding:11px 12px 1px;border:1px solid #c7d4e0;border-radius:5px}
+#matEditor .matLibrary b{display:block;font-size:12px;color:#204a70;margin-bottom:9px}
+#matEditor .matRow button,#matOpen{padding:5px 10px;border:1px solid #aabfce;border-radius:4px;color:#235784;background:white;font-size:12px}
+#matEditor .matRow button:hover,#matOpen:hover{background:#e8f2fc}
+#matEditor .matRow button:disabled{opacity:.45}
+#matCount{margin-left:auto;color:#59718a}
+#matStatus{min-height:20px;font-size:12px;padding:4px 0;color:#235784}
+#matStatus.err{color:#a02e1b}

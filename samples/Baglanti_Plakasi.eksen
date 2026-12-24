@@ -1,0 +1,283 @@
+{
+  "version": 5,
+  "name": "Bağlantı plakası",
+  "model": {
+    "stock": {
+      "type": "rect",
+      "t": 10.0,
+      "w": 110.0,
+      "h": 70.0,
+      "r": 6.0
+    },
+    "features": [
+      {
+        "id": "a1",
+        "type": "pocket",
+        "through": false,
+        "depth": 5.0,
+        "x": 0.0,
+        "y": 0.0,
+        "w": 44.0,
+        "h": 22.0,
+        "r": 6.0,
+        "node": {
+          "label": "Kablo cebi",
+          "folder": "Cepler"
+        }
+      },
+      {
+        "id": "a2",
+        "type": "hole",
+        "through": true,
+        "depth": 10.0,
+        "x": -45.0,
+        "y": -25.0,
+        "d": 6.0,
+        "node": {
+          "label": "Bağlantı 1",
+          "folder": "Bağlantı delikleri"
+        }
+      },
+      {
+        "id": "a3",
+        "type": "hole",
+        "through": true,
+        "depth": 10.0,
+        "x": 45.0,
+        "y": -25.0,
+        "d": 6.0,
+        "node": {
+          "label": "Bağlantı 2",
+          "folder": "Bağlantı delikleri"
+        }
+      },
+      {
+        "id": "a4",
+        "type": "hole",
+        "through": true,
+        "depth": 10.0,
+        "x": 45.0,
+        "y": 25.0,
+        "d": 6.0,
+        "node": {
+          "label": "Bağlantı 3",
+          "folder": "Bağlantı delikleri"
+        }
+      },
+      {
+        "id": "a5",
+        "type": "hole",
+        "through": true,
+        "depth": 10.0,
+        "x": -45.0,
+        "y": 25.0,
+        "d": 6.0,
+        "node": {
+          "label": "Bağlantı 4",
+          "folder": "Bağlantı delikleri"
+        }
+      },
+      {
+        "id": "a6",
+        "type": "hole",
+        "through": false,
+        "depth": 7.0,
+        "x": -37.0,
+        "y": 0.0,
+        "d": 4.0,
+        "node": {
+          "label": "Pim 1",
+          "folder": "Pim delikleri"
+        }
+      },
+      {
+        "id": "a7",
+        "type": "hole",
+        "through": false,
+        "depth": 7.0,
+        "x": 37.0,
+        "y": 0.0,
+        "d": 4.0,
+        "node": {
+          "label": "Pim 2",
+          "folder": "Pim delikleri"
+        }
+      }
+    ]
+  },
+  "cam": {
+    "op": "pocket",
+    "tool": 6,
+    "stepdown": 2,
+    "stepover": 40,
+    "safe": 5,
+    "feed": 600,
+    "plunge": 150,
+    "rpm": 10000,
+    "target": "all",
+    "allowance": 0
+  },
+  "jobs": {
+    "geometry": {
+      "stock": {
+        "type": "rect",
+        "t": 10.0,
+        "w": 110.0,
+        "h": 70.0,
+        "r": 6.0
+      },
+      "features": [
+        {
+          "id": "a1",
+          "type": "pocket",
+          "through": false,
+          "depth": 5.0,
+          "x": 0.0,
+          "y": 0.0,
+          "w": 44.0,
+          "h": 22.0,
+          "r": 6.0
+        },
+        {
+          "id": "a2",
+          "type": "hole",
+          "through": true,
+          "depth": 10.0,
+          "x": -45.0,
+          "y": -25.0,
+          "d": 6.0
+        },
+        {
+          "id": "a3",
+          "type": "hole",
+          "through": true,
+          "depth": 10.0,
+          "x": 45.0,
+          "y": -25.0,
+          "d": 6.0
+        },
+        {
+          "id": "a4",
+          "type": "hole",
+          "through": true,
+          "depth": 10.0,
+          "x": 45.0,
+          "y": 25.0,
+          "d": 6.0
+        },
+        {
+          "id": "a5",
+          "type": "hole",
+          "through": true,
+          "depth": 10.0,
+          "x": -45.0,
+          "y": 25.0,
+          "d": 6.0
+        },
+        {
+          "id": "a6",
+          "type": "hole",
+          "through": false,
+          "depth": 7.0,
+          "x": -37.0,
+          "y": 0.0,
+          "d": 4.0
+        },
+        {
+          "id": "a7",
+          "type": "hole",
+          "through": false,
+          "depth": 7.0,
+          "x": 37.0,
+          "y": 0.0,
+          "d": 4.0
+        }
+      ]
+    },
+    "rows": [
+      {
+        "op": "pocket",
+        "tool": 6,
+        "stepdown": 2,
+        "stepover": 40,
+        "safe": 5,
+        "feed": 600,
+        "plunge": 150,
+        "rpm": 10000,
+        "target": "all",
+        "allowance": 0
+      },
+      {
+        "op": "drill",
+        "tool": 6,
+        "stepdown": 2,
+        "stepover": 40,
+        "safe": 5,
+        "feed": 600,
+        "plunge": 150,
+        "rpm": 10000,
+        "target": "matched",
+        "allowance": 0
+      },
+      {
+        "op": "drill",
+        "tool": 4,
+        "stepdown": 2,
+        "stepover": 40,
+        "safe": 5,
+        "feed": 600,
+        "plunge": 150,
+        "rpm": 10000,
+        "target": "matched",
+        "allowance": 0
+      },
+      {
+        "op": "profile",
+        "tool": 6,
+        "stepdown": 2,
+        "stepover": 40,
+        "safe": 5,
+        "feed": 600,
+        "plunge": 150,
+        "rpm": 10000,
+        "target": "all",
+        "allowance": 0
+      }
+    ]
+  },
+  "material": {
+    "name": "Alüminyum",
+    "density": 2700
+  },
+  "density": 2700,
+  "checks": {
+    "minEdge": 0.25,
+    "minFace": 0.5,
+    "maxSpan": 115,
+    "maxVolume": 80
+  },
+  "metadata": {
+    "number": "EKS-005",
+    "revision": "A"
+  },
+  "drawings": {
+    "active": 0,
+    "sheets": [
+      {
+        "name": "Görünüşler",
+        "layout": "four",
+        "sheet": "A3",
+        "scale": 1
+      },
+      {
+        "name": "Kesit ve delik tablosu",
+        "layout": "section",
+        "sheet": "A4",
+        "axis": "y",
+        "position": 50,
+        "scale": 2,
+        "table": "hole"
+      }
+    ]
+  }
+}

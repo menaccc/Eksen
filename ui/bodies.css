@@ -1,0 +1,11 @@
+#modal:has(#bodyForm){width:min(890px,96vw);overflow:auto;max-height:95vh}
+#bodyForm{padding:14px 18px}
+.bodyGrid{display:grid;grid-template-columns:30% minmax(0,1fr);gap:16px}
+.bodyGrid label.field{margin-bottom:8px}
+#bodyChecks:not([hidden]){max-height:145px;margin:8px 0}
+#bodyChecks[hidden]{display:none}
+#bodyChecks label{overflow-wrap:anywhere}
+#bodyCanvas{height:clamp(260px,45vh,470px);display:block;width:100%;background:white;border:1px solid #c5d5e3;cursor:grab}
+#bodyTotals{padding:8px;text-align:center;font-size:13px;font-weight:600}
+#bodyForm p{line-height:1.45;color:#526880;font-size:12px}
+.bodyXYZ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}

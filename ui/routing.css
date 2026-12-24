@@ -1,0 +1,34 @@
+#modal:has(#routeForm){width:min(1060px,96vw);max-height:94vh}
+#routeForm{display:grid;grid-template-columns:minmax(340px,37%) minmax(0,1fr);padding:0;height:min(715px,82vh);color:#244660}
+#routeForm [hidden]{display:none!important}
+#routeForm :is(.rt-editor,.rt-result){display:flex;flex-direction:column;gap:11px;padding:14px;overflow:auto}
+#routeForm .rt-editor{background:#f5f8fc;border-right:1px solid #cdd9e5}
+#routeForm .fields{gap:9px}
+#routeForm h3{margin:7px 0 0;color:#355474}
+#routeForm .rt-actions,.rt-axis{display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap}
+#routeForm .rt-axis label{flex:1}
+#routeForm .rt-actions button,#routeForm .rt-axis button{font-size:12px;height:31px;flex:auto;padding:0 7px;justify-content:center;white-space:nowrap}
+#routeForm .rt-actions button:not(.primary),#routeForm .rt-axis button{background:#fff;border:1px solid #bed0df;color:#165387}
+#routeForm button:hover:not(:disabled):not(.primary){background:#deebfa}
+#routeForm .rt-table,#routeForm .rt-breakdown{flex:none;max-height:178px;overflow:auto;background:#fff;border:1px solid #d0dbe6;border-radius:5px}
+#routeForm .rt-breakdown{max-height:162px}
+#routeForm table{font-size:12px;border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+#routeForm tr+tr{border-top:1px solid #e4ecf2}
+#routeForm tr.rt-current{background:#dbeefe;color:#084a83}
+#routeForm table th{background:#ebf2f8;color:#34597b;position:sticky;top:0;z-index:1;font-weight:600;padding:6px 9px}
+#routeForm table td{padding:6px 9px}
+#routeForm .rt-table td{padding:3px}
+#routeForm table :is(td,th):first-child{text-align:left;padding-left:9px}
+#routeForm .rt-table input{min-width:0;width:100%;height:26px;padding:2px 5px;border:1px solid transparent;border-radius:3px;text-align:right;background:transparent;color:inherit;font-size:12px;appearance:textfield}
+#routeForm .rt-table input::-webkit-inner-spin-button{appearance:none}
+#routeForm .rt-table input:is(:hover,:focus){background:white;border-color:#92b5d9}
+#routeForm .rt-stage{flex:1;min-height:216px;position:relative;overflow:hidden;border:1px solid #cddae6;border-radius:5px}
+#rtView{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab}
+#routeForm .rt-stage .rt-actions{position:absolute;top:6px;right:6px}
+#routeForm .rt-stage button{font-size:11px;height:26px}
+#routeForm .err{margin:0;flex:none}
+#routeForm #rtStats{display:flex;gap:10px;flex-wrap:wrap}
+#rtStats .kv{display:block;flex:1;margin:0}
+#rtStats .kv strong{display:block;font-size:15px;margin-top:4px;color:#1a4468}
+#routeForm :is(#rtStats,.rt-breakdown,.err):empty{display:none}
+@media(max-width:790px){#routeForm{grid-template-columns:1fr;overflow:auto}#routeForm :is(.rt-editor,.rt-result){overflow:visible}#routeForm .rt-stage{height:280px;flex:none}}

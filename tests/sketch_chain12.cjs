@@ -1,0 +1,27 @@
+'use strict'
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm')
+const context={window:{}}
+const source=fs.readFileSync(path.join(__dirname,'../ui/sketch.js'),'utf8')
+vm.runInNewContext(source.replace('window.SketchPad=','window.geometry={chainGeometry,arcInfo};window.SketchPad='),context)
+const {chainGeometry,arcInfo}=context.window.geometry
+const near=(a,b,e=1e-8)=>assert(Math.abs(a-b)<e,a+' != '+b)
+const radius=(out,r)=>{near(out.arc.r,r);near(out.arc.at(1)[0],out.b[0]);near(out.arc.at(1)[1],out.b[1])}
+const arc=chainGeometry('throughArc',[10,0],[-10,0],[0,10])
+radius(arc,10);near(arc.arc.sweep,Math.PI)
+const reverse=chainGeometry('throughArc',[10,0],[-10,0],[0,-10])
+radius(reverse,10);near(reverse.arc.sweep,-Math.PI)
+const major=chainGeometry('throughArc',[10,0],[0,10],[-10,0])
+radius(major,10);near(major.arc.sweep,-1.5*Math.PI)
+const cc=chainGeometry('centerArc',[10,0],[0,0],[0,25])
+radius(cc,10);near(cc.arc.sweep,Math.PI/2);near(cc.b[1],10)
+const ccMajor=chainGeometry('majorArc',[10,0],[0,0],[0,25])
+radius(ccMajor,10);near(ccMajor.arc.sweep,-1.5*Math.PI)
+const tan=chainGeometry('tangentArc',[0,0],null,[10,10],[-10,0])
+radius(tan,10);near(Math.cos(tan.arc.start+Math.PI/2),1);near(Math.sin(tan.arc.start+Math.PI/2),0)
+const k=Math.tan(Math.PI/8)
+const next=chainGeometry('tangentArc',[0,10],null,[-10,0],[10,0],k)
+radius(next,10);near(next.arc.sweep,Math.PI/2);near(next.arc.at(.5)[1],10/Math.sqrt(2))
+assert.equal(chainGeometry('throughArc',[0,0],[20,0],[10,0]),null)
+assert.equal(chainGeometry('tangentArc',[0,0],null,[10,0],[-10,0]),null)
+assert.equal(chainGeometry('centerArc',[1,0],[0,0],[0,0]),null)
+console.log('Exact minor/major circles, three-point orientation, straight/curved tangent and rejection passed')

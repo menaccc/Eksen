@@ -1,0 +1,509 @@
+{
+  "version": 8,
+  "name": "Flanş ve pimler",
+  "model": {
+    "components": [
+      {
+        "id": "flans",
+        "name": "Flanş",
+        "fixed": true,
+        "model": {
+          "stock": {
+            "type": "disc",
+            "w": 112,
+            "h": 112,
+            "t": 12,
+            "r": 0
+          },
+          "features": [
+            {
+              "id": "f1",
+              "type": "hole",
+              "x": 0,
+              "y": 0,
+              "d": 48,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f2",
+              "type": "hole",
+              "x": 42,
+              "y": 0,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f3",
+              "type": "hole",
+              "x": 29.69848,
+              "y": 29.69848,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f4",
+              "type": "hole",
+              "x": 0,
+              "y": 42,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f5",
+              "type": "hole",
+              "x": -29.69848,
+              "y": 29.69848,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f6",
+              "type": "hole",
+              "x": -42,
+              "y": 0,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f7",
+              "type": "hole",
+              "x": -29.69848,
+              "y": -29.69848,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f8",
+              "type": "hole",
+              "x": 0,
+              "y": -42,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            },
+            {
+              "id": "f9",
+              "type": "hole",
+              "x": 29.69848,
+              "y": -29.69848,
+              "d": 8,
+              "through": true,
+              "depth": 12
+            }
+          ]
+        },
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "p1",
+        "name": "Pim 1",
+        "position": [
+          42,
+          0,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "model": {
+          "stock": {
+            "type": "disc",
+            "w": 7.8,
+            "h": 7.8,
+            "t": 22,
+            "r": 0
+          },
+          "features": []
+        },
+        "fixed": false,
+        "mate": null
+      },
+      {
+        "id": "p2",
+        "name": "Pim 2",
+        "position": [
+          29.698485,
+          29.698485,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          45
+        ],
+        "model": {
+          "stock": {
+            "type": "disc",
+            "w": 7.8,
+            "h": 7.8,
+            "t": 22,
+            "r": 0
+          },
+          "features": []
+        },
+        "fixed": false,
+        "mate": {
+          "mode": "rigid",
+          "target": "p1",
+          "position": [
+            -12.301515,
+            29.698485,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            45
+          ]
+        }
+      },
+      {
+        "id": "p3",
+        "name": "Pim 3",
+        "position": [
+          0,
+          42,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "model": {
+          "stock": {
+            "type": "disc",
+            "w": 7.8,
+            "h": 7.8,
+            "t": 22,
+            "r": 0
+          },
+          "features": []
+        },
+        "fixed": false,
+        "mate": {
+          "mode": "rigid",
+          "target": "p1",
+          "position": [
+            -42,
+            42,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            90
+          ]
+        }
+      },
+      {
+        "id": "p4",
+        "name": "Pim 4",
+        "position": [
+          -29.698485,
+          29.698485,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          135
+        ],
+        "model": {
+          "stock": {
+            "type": "disc",
+            "w": 7.8,
+            "h": 7.8,
+            "t": 22,
+            "r": 0
+          },
+          "features": []
+        },
+        "fixed": false,
+        "mate": {
+          "mode": "rigid",
+          "target": "p1",
+          "position": [
+            -71.698485,
+            29.698485,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            135
+          ]
+        }
+      },
+      {
+        "id": "p5",
+        "name": "Pim 5",
+        "position": [
+          -42,
+          0,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "model": {
+          "stock": {
+            "type": "disc",
+            "w": 7.8,
+            "h": 7.8,
+            "t": 22,
+            "r": 0
+          },
+          "features": []
+        },
+        "fixed": false,
+        "mate": {
+          "mode": "rigid",
+          "target": "p1",
+          "position": [
+            -84,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            180
+          ]
+        }
+      },
+      {
+        "id": "p6",
+        "name": "Pim 6",
+        "position": [
+          -29.698485,
+          -29.698485,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          225
+        ],
+        "model": {
+          "stock": {
+            "type": "disc",
+            "w": 7.8,
+            "h": 7.8,
+            "t": 22,
+            "r": 0
+          },
+          "features": []
+        },
+        "fixed": false,
+        "mate": {
+          "mode": "rigid",
+          "target": "p1",
+          "position": [
+            -71.698485,
+            -29.698485,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            225
+          ]
+        }
+      },
+      {
+        "id": "p7",
+        "name": "Pim 7",
+        "position": [
+          0,
+          -42,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          270
+        ],
+        "model": {
+          "stock": {
+            "type": "disc",
+            "w": 7.8,
+            "h": 7.8,
+            "t": 22,
+            "r": 0
+          },
+          "features": []
+        },
+        "fixed": false,
+        "mate": {
+          "mode": "rigid",
+          "target": "p1",
+          "position": [
+            -42,
+            -42,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            270
+          ]
+        }
+      },
+      {
+        "id": "p8",
+        "name": "Pim 8",
+        "position": [
+          29.698485,
+          -29.698485,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          315
+        ],
+        "model": {
+          "stock": {
+            "type": "disc",
+            "w": 7.8,
+            "h": 7.8,
+            "t": 22,
+            "r": 0
+          },
+          "features": []
+        },
+        "fixed": false,
+        "mate": {
+          "mode": "rigid",
+          "target": "p1",
+          "position": [
+            -12.301515,
+            -29.698485,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            315
+          ]
+        }
+      }
+    ],
+    "groups": [
+      {
+        "id": "dizi",
+        "name": "Dairesel pim dizisi",
+        "members": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8"
+        ],
+        "anchor": "p1",
+        "attached": [
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8"
+        ],
+        "pattern": {
+          "kind": "circle",
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "center": [
+            -42,
+            0,
+            0
+          ],
+          "spin": true,
+          "step": 45
+        },
+        "rigid": true
+      }
+    ],
+    "explosion10": [
+      {
+        "kind": "linear",
+        "axis": "Z",
+        "members": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8"
+        ],
+        "reference": "flans",
+        "distance": 36,
+        "angle": 0
+      },
+      {
+        "kind": "rotate",
+        "axis": "Z",
+        "members": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8"
+        ],
+        "reference": "flans",
+        "distance": 0,
+        "angle": 45
+      },
+      {
+        "kind": "radial",
+        "axis": "Z",
+        "members": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8"
+        ],
+        "reference": "flans",
+        "distance": 22,
+        "angle": 0
+      }
+    ]
+  }
+}

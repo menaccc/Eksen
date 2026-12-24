@@ -1,0 +1,93 @@
+{
+  "version": 8,
+  "name": "Kademeli kapak · 22,5 mm ofset",
+  "density": 7850,
+  "model": {
+    "sheet": {
+      "type": "Z",
+      "w": 24,
+      "h": 35,
+      "h2": 40,
+      "length": 150,
+      "t": 1.5,
+      "r": 2,
+      "k": 0.4,
+      "angle": 90,
+      "angle2": 90,
+      "corner": {
+        "kind": "custom",
+        "items": {
+          "leftRear": {
+            "kind": "round",
+            "size": 5
+          },
+          "leftFront": {
+            "kind": "round",
+            "size": 5
+          },
+          "rightRear": {
+            "kind": "clip",
+            "size": 4,
+            "depth": 7
+          },
+          "rightFront": {
+            "kind": "clip",
+            "size": 4,
+            "depth": 7
+          }
+        }
+      },
+      "vmark": {
+        "side": "both",
+        "edge": "both",
+        "width": 1,
+        "depth": 0.8
+      },
+      "holes": [
+        {
+          "panel": "left",
+          "kind": "slotY",
+          "x": 15,
+          "y": 20,
+          "d": 6.5,
+          "l": 11
+        },
+        {
+          "panel": "left",
+          "kind": "slotY",
+          "x": 15,
+          "y": 130,
+          "d": 6.5,
+          "l": 11
+        },
+        {
+          "panel": "right",
+          "kind": "rect",
+          "x": 19,
+          "y": 25,
+          "d": 19,
+          "l": 30,
+          "rv": 3
+        },
+        {
+          "panel": "right",
+          "kind": "rect",
+          "x": 19,
+          "y": 75,
+          "d": 19,
+          "l": 30,
+          "rv": 3
+        },
+        {
+          "panel": "right",
+          "kind": "rect",
+          "x": 19,
+          "y": 125,
+          "d": 19,
+          "l": 30,
+          "rv": 3
+        }
+      ]
+    }
+  }
+}

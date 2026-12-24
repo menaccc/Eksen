@@ -1,0 +1,1234 @@
+[
+  {
+    "id": "edingcnc-cnc530",
+    "brand": "EdingCNC",
+    "model": "CNC530",
+    "controller": "Ethernet · XYZ freze",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": null,
+    "rpm": null,
+    "feed": null,
+    "source": "https://edingcnc.com/products-comparison/",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Döner eksenler ve otomatik takım değişimi bu profilde kullanılmaz.",
+    "controllerOnly": true
+  },
+  {
+    "id": "edingcnc-cnc720",
+    "brand": "EdingCNC",
+    "model": "CNC720",
+    "controller": "Ethernet · XYZ freze",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": null,
+    "rpm": null,
+    "feed": null,
+    "source": "https://edingcnc.com/products-comparison/",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Döner eksenler ve otomatik takım değişimi bu profilde kullanılmaz.",
+    "controllerOnly": true
+  },
+  {
+    "id": "edingcnc-cnc760",
+    "brand": "EdingCNC",
+    "model": "CNC760",
+    "controller": "Ethernet · XYZ freze",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": null,
+    "rpm": null,
+    "feed": null,
+    "source": "https://edingcnc.com/products-comparison/",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Döner eksenler ve otomatik takım değişimi bu profilde kullanılmaz.",
+    "controllerOnly": true
+  },
+  {
+    "id": "edingcnc-icnc600",
+    "brand": "EdingCNC",
+    "model": "iCNC600",
+    "controller": "Ethernet · XYZ freze",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": null,
+    "rpm": null,
+    "feed": null,
+    "source": "https://edingcnc.com/products-comparison/",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Döner eksenler ve otomatik takım değişimi bu profilde kullanılmaz.",
+    "controllerOnly": true
+  },
+  {
+    "id": "edingcnc-cnc310",
+    "brand": "EdingCNC",
+    "model": "CNC310 · Full",
+    "controller": "Full lisans · XYZ freze",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": null,
+    "rpm": null,
+    "feed": null,
+    "source": "https://edingcnc.com/product/cnc310/",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Full lisans için hazırlanmıştır. Starter sürümü 2,5B ile sınırlıdır.",
+    "controllerOnly": true
+  },
+  {
+    "id": "edingcnc-cnc310-mk2",
+    "brand": "EdingCNC",
+    "model": "CNC310 mk2 · Full",
+    "controller": "Full lisans · XYZ freze",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": null,
+    "rpm": null,
+    "feed": null,
+    "source": "https://edingcnc.com/product/cnc310-mk2/",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Full lisans için hazırlanmıştır. Starter sürümü 2,5B ile sınırlıdır.",
+    "controllerOnly": true
+  },
+  {
+    "id": "edingcnc-cpu5a3",
+    "brand": "EdingCNC",
+    "model": "CPU5A3",
+    "controller": "USB · XYZ freze",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": null,
+    "rpm": null,
+    "feed": null,
+    "source": "https://edingcnc.com/product/cpu5a3/",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Önceki nesil kontrolcü. Kurulu EdingCNC sürümüyle dosyayı kontrol et.",
+    "controllerOnly": true
+  },
+  {
+    "id": "edingcnc-cpu5a4",
+    "brand": "EdingCNC",
+    "model": "CPU5A4",
+    "controller": "USB · XYZ freze",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": null,
+    "rpm": null,
+    "feed": null,
+    "source": "https://docs.edingcnc.com/cpu5a4/",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Önceki nesil kontrolcü. Kurulu EdingCNC sürümüyle dosyayı kontrol et.",
+    "controllerOnly": true
+  },
+  {
+    "id": "edingcnc-cpu5a4e",
+    "brand": "EdingCNC",
+    "model": "CPU5A4E",
+    "controller": "Ethernet · XYZ freze",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": null,
+    "rpm": null,
+    "feed": null,
+    "source": "https://docs.edingcnc.com/cpu5a4/",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Önceki nesil kontrolcü. Kurulu EdingCNC sürümüyle dosyayı kontrol et.",
+    "controllerOnly": true
+  },
+  {
+    "id": "edingcnc-cpu5b",
+    "brand": "EdingCNC",
+    "model": "CPU5B",
+    "controller": "CPU5 serisi · XYZ freze",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": null,
+    "rpm": null,
+    "feed": null,
+    "source": "https://edingcnc.com/product/cpu5b/",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Önceki nesil kontrolcü. Kurulu EdingCNC sürümüyle dosyayı kontrol et.",
+    "controllerOnly": true
+  },
+  {
+    "id": "edingcnc-isel-icp4030p",
+    "brand": "isel",
+    "model": "iCP 4030P",
+    "controller": "EdingCNC",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": [
+      400,
+      300,
+      140
+    ],
+    "rpm": null,
+    "feed": null,
+    "source": "https://www.isel.com/en/products/icp-4030p",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Hareketler eksenlere aksesuar takılmadan ölçülmüştür. İş miline ve vidalı mil seçeneğine göre sınırları gir."
+  },
+  {
+    "id": "edingcnc-sorotec-0605-c5",
+    "brand": "Sorotec",
+    "model": "Compact-Line 0605 · C5",
+    "controller": "EdingCNC CNC720",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": [
+      620,
+      510,
+      140
+    ],
+    "rpm": 24000,
+    "feed": null,
+    "source": "https://www.sorotec.de/shop/Compact-Line-0605-Used-machine.html",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "C5 kontrol ünitesi ve 1,1 kW Teknomotor ER20 takılı yapılandırma. Diğer 0605 sürümlerinin değerlerini ayrıca doğrula."
+  },
+  {
+    "id": "edingcnc-xyz-vplus-1325",
+    "brand": "XYZ Machinery",
+    "model": "V-Plus 1325",
+    "controller": "EdingCNC",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": [
+      1270,
+      2540,
+      203
+    ],
+    "rpm": 24000,
+    "feed": 20000,
+    "source": "https://xyzcam.de/cnc-router-v-plus/?lang=en",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Standart EdingCNC yapılandırması. Tek iş miliyle XYZ frezeleme içindir. Takım magazini ve ek kafalar kumanda edilmez."
+  },
+  {
+    "id": "edingcnc-xyz-vplus-1530",
+    "brand": "XYZ Machinery",
+    "model": "V-Plus 1530",
+    "controller": "EdingCNC",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": [
+      1524,
+      3048,
+      203
+    ],
+    "rpm": 24000,
+    "feed": 20000,
+    "source": "https://xyzcam.de/cnc-router-v-plus/?lang=en",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Standart EdingCNC yapılandırması. Tek iş miliyle XYZ frezeleme içindir. Takım magazini ve ek kafalar kumanda edilmez."
+  },
+  {
+    "id": "edingcnc-xyz-vplus-2030",
+    "brand": "XYZ Machinery",
+    "model": "V-Plus 2030",
+    "controller": "EdingCNC",
+    "post": "edingcnc",
+    "output": "cnc",
+    "travel": [
+      2032,
+      3048,
+      203
+    ],
+    "rpm": 24000,
+    "feed": 20000,
+    "source": "https://xyzcam.de/cnc-router-v-plus/?lang=en",
+    "controlSource": "https://docs.edingcnc.com/faq/use-a-dxfdwgsvgstepstl-file",
+    "note": "Standart EdingCNC yapılandırması. Tek iş miliyle XYZ frezeleme içindir. Takım magazini ve ek kafalar kumanda edilmez."
+  },
+  {
+    "id": "sherline-accu-pro-vmc-masso",
+    "brand": "Sherline",
+    "model": "Accu-Pro VMC",
+    "controller": "MASSO Touch",
+    "post": "iso",
+    "output": "cnc",
+    "travel": [
+      325.1,
+      226,
+      235
+    ],
+    "rpm": 2800,
+    "feed": null,
+    "source": "https://www.sherline.com/product/accu-pro-vmc-ball-screw-mill-with-masso-touch-controller/",
+    "controlSource": "https://docs.masso.com.au/getting-started-guides/machining-with-masso/loading-and-running-g-code?ln=en",
+    "note": "Bağlama plakası takılı sürüm. Y hareketi 226 mm. İş mili 70–2.800 d/dk. İlerleme sınırını tezgâhtan gir.",
+    "minRpm": 70
+  },
+  {
+    "id": "onefinity-elite-woodworker-masso",
+    "brand": "Onefinity",
+    "model": "ELITE Woodworker",
+    "controller": "MASSO Touch · Z-20",
+    "post": "iso",
+    "output": "cnc",
+    "travel": [
+      812.8,
+      812.8,
+      160
+    ],
+    "rpm": null,
+    "feed": null,
+    "source": "https://www.onefinitycnc.com/post/introducing-the-new-onefinity-elite-series-powered-by-masso",
+    "controlSource": "https://docs.masso.com.au/getting-started-guides/machining-with-masso/loading-and-running-g-code?ln=en",
+    "note": "MASSO kontrolcülü ELITE sürümü. X ve Y nominal kesim alanı, Z ise kızak hareketidir. Kullanılabilir sınırları, devri ve ilerlemeyi tezgâhtan doğrula."
+  },
+  {
+    "id": "onefinity-elite-journeyman-masso",
+    "brand": "Onefinity",
+    "model": "ELITE Journeyman",
+    "controller": "MASSO Touch · Z-20",
+    "post": "iso",
+    "output": "cnc",
+    "travel": [
+      1219.2,
+      812.8,
+      160
+    ],
+    "rpm": null,
+    "feed": null,
+    "source": "https://www.onefinitycnc.com/post/introducing-the-new-onefinity-elite-series-powered-by-masso",
+    "controlSource": "https://docs.masso.com.au/getting-started-guides/machining-with-masso/loading-and-running-g-code?ln=en",
+    "note": "MASSO kontrolcülü ELITE sürümü. X ve Y nominal kesim alanı, Z ise kızak hareketidir. Kullanılabilir sınırları, devri ve ilerlemeyi tezgâhtan doğrula."
+  },
+  {
+    "id": "onefinity-elite-foreman-masso",
+    "brand": "Onefinity",
+    "model": "ELITE Foreman",
+    "controller": "MASSO Touch · Z-20",
+    "post": "iso",
+    "output": "cnc",
+    "travel": [
+      1219.2,
+      1219.2,
+      160
+    ],
+    "rpm": null,
+    "feed": null,
+    "source": "https://www.onefinitycnc.com/post/introducing-the-new-onefinity-elite-series-powered-by-masso",
+    "controlSource": "https://docs.masso.com.au/getting-started-guides/machining-with-masso/loading-and-running-g-code?ln=en",
+    "note": "MASSO kontrolcülü ELITE sürümü. X ve Y nominal kesim alanı, Z ise kızak hareketidir. Kullanılabilir sınırları, devri ve ilerlemeyi tezgâhtan doğrula."
+  },
+  {
+    "id": "phantom-cosmic-44-masso",
+    "brand": "Phantom",
+    "model": "Cosmic 4 × 4 ft",
+    "controller": "MASSO G3 Touch",
+    "post": "iso",
+    "output": "cnc",
+    "travel": [
+      1219.2,
+      1219.2,
+      228.6
+    ],
+    "rpm": 18000,
+    "feed": null,
+    "source": "https://www.phantomcncsystems.com/cosmic",
+    "controlSource": "https://docs.masso.com.au/getting-started-guides/machining-with-masso/loading-and-running-g-code?ln=en",
+    "note": "Sadece MASSO G3 Touch ve 8.000–18.000 d/dk iş mili seçeneği. HC-203A kumandalı sürümü kapsamaz. Nominal çalışma alanını ve bağlama sınırlarını kontrol et.",
+    "minRpm": 8000
+  },
+  {
+    "id": "phantom-cosmic-48-masso",
+    "brand": "Phantom",
+    "model": "Cosmic 4 × 8 ft",
+    "controller": "MASSO G3 Touch",
+    "post": "iso",
+    "output": "cnc",
+    "travel": [
+      1219.2,
+      2438.4,
+      228.6
+    ],
+    "rpm": 18000,
+    "feed": null,
+    "source": "https://www.phantomcncsystems.com/cosmic",
+    "controlSource": "https://docs.masso.com.au/getting-started-guides/machining-with-masso/loading-and-running-g-code?ln=en",
+    "note": "Sadece MASSO G3 Touch ve 8.000–18.000 d/dk iş mili seçeneği. HC-203A kumandalı sürümü kapsamaz. Nominal çalışma alanını ve bağlama sınırlarını kontrol et.",
+    "minRpm": 8000
+  },
+  {
+    "id": "phantom-cosmic-510-masso",
+    "brand": "Phantom",
+    "model": "Cosmic 5 × 10 ft",
+    "controller": "MASSO G3 Touch",
+    "post": "iso",
+    "output": "cnc",
+    "travel": [
+      1524.0,
+      3048.0,
+      228.6
+    ],
+    "rpm": 18000,
+    "feed": null,
+    "source": "https://www.phantomcncsystems.com/cosmic",
+    "controlSource": "https://docs.masso.com.au/getting-started-guides/machining-with-masso/loading-and-running-g-code?ln=en",
+    "note": "Sadece MASSO G3 Touch ve 8.000–18.000 d/dk iş mili seçeneği. HC-203A kumandalı sürümü kapsamaz. Nominal çalışma alanını ve bağlama sınırlarını kontrol et.",
+    "minRpm": 8000
+  },
+  {
+    "id": "cnc4newbie-pro-60120rp-masso",
+    "brand": "CNC4newbie",
+    "model": "PRO 60120RP",
+    "controller": "MASSO G3 Touch",
+    "post": "iso",
+    "output": "cnc",
+    "travel": [
+      1574.8,
+      3098.8,
+      203.2
+    ],
+    "rpm": null,
+    "feed": null,
+    "source": "https://cnc4newbie.com/store/en/pro-60120rp-p119/",
+    "controlSource": "https://docs.masso.com.au/getting-started-guides/machining-with-masso/loading-and-running-g-code?ln=en",
+    "note": "MASSO G3 Touch seçeneği. İş mili ve ilerleme sınırlarını kurulu donanıma göre gir. Otomatik takım değişimi yok."
+  },
+  {
+    "id": "cnc4newbie-c4n48xx-y26-masso",
+    "brand": "CNC4newbie",
+    "model": "C4N48xx · 50 × 26 in",
+    "controller": "MASSO G3 Touch",
+    "post": "iso",
+    "output": "cnc",
+    "travel": [
+      1270,
+      660.4,
+      152.4
+    ],
+    "rpm": null,
+    "feed": null,
+    "source": "https://cnc4newbie.com/store/en/c4n48xx-build-it-like-your-needs-p108/",
+    "controlSource": "https://docs.masso.com.au/getting-started-guides/machining-with-masso/loading-and-running-g-code?ln=en",
+    "note": "MASSO G3 Touch seçeneği. İş mili ve ilerleme sınırlarını kurulu donanıma göre gir. Otomatik takım değişimi yok."
+  },
+  {
+    "id": "cnc4newbie-c4n48xx-y38-masso",
+    "brand": "CNC4newbie",
+    "model": "C4N48xx · 50 × 38 in",
+    "controller": "MASSO G3 Touch",
+    "post": "iso",
+    "output": "cnc",
+    "travel": [
+      1270,
+      965.2,
+      152.4
+    ],
+    "rpm": null,
+    "feed": null,
+    "source": "https://cnc4newbie.com/store/en/c4n48xx-build-it-like-your-needs-p108/",
+    "controlSource": "https://docs.masso.com.au/getting-started-guides/machining-with-masso/loading-and-running-g-code?ln=en",
+    "note": "MASSO G3 Touch seçeneği. İş mili ve ilerleme sınırlarını kurulu donanıma göre gir. Otomatik takım değişimi yok."
+  },
+  {
+    "id": "cnc4newbie-c4n48xx-y50-masso",
+    "brand": "CNC4newbie",
+    "model": "C4N48xx · 50 × 50 in",
+    "controller": "MASSO G3 Touch",
+    "post": "iso",
+    "output": "cnc",
+    "travel": [
+      1270,
+      1270.0,
+      152.4
+    ],
+    "rpm": null,
+    "feed": null,
+    "source": "https://cnc4newbie.com/store/en/c4n48xx-build-it-like-your-needs-p108/",
+    "controlSource": "https://docs.masso.com.au/getting-started-guides/machining-with-masso/loading-and-running-g-code?ln=en",
+    "note": "MASSO G3 Touch seçeneği. İş mili ve ilerleme sınırlarını kurulu donanıma göre gir. Otomatik takım değişimi yok."
+  },
+  {
+    "id": "haas-vf1-ngc",
+    "brand": "Haas",
+    "model": "VF-1",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      508,
+      406,
+      508
+    ],
+    "rpm": 8100,
+    "feed": 16500,
+    "source": "https://www.haascnc.com/tr/machines/vertical-mills/vf-series/models/small/vf-1.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-vf2-ngc",
+    "brand": "Haas",
+    "model": "VF-2",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      762,
+      406,
+      508
+    ],
+    "rpm": 8100,
+    "feed": 16500,
+    "source": "https://www.haascnc.com/tr/machines/vertical-mills/vf-series/models/small/vf-2.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-vf2ss-ngc",
+    "brand": "Haas",
+    "model": "VF-2SS",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      762,
+      406,
+      508
+    ],
+    "rpm": 12000,
+    "feed": 21200,
+    "source": "https://www.haascnc.com/tr/machines/vertical-mills/vf-series/models/small/vf-2ss.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-vf2yt-ngc",
+    "brand": "Haas",
+    "model": "VF-2YT",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      762,
+      508,
+      508
+    ],
+    "rpm": 8100,
+    "feed": 16500,
+    "source": "https://www.haascnc.com/tr/machines/vertical-mills/vf-series/models/small/vf-2yt.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-vf3-ngc",
+    "brand": "Haas",
+    "model": "VF-3",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      1016,
+      508,
+      635
+    ],
+    "rpm": 8100,
+    "feed": 16500,
+    "source": "https://www.haascnc.com/tr/machines/vertical-mills/vf-series/models/medium/vf-3.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-vf3ss-ngc",
+    "brand": "Haas",
+    "model": "VF-3SS",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      1016,
+      508,
+      635
+    ],
+    "rpm": 12000,
+    "feed": 21200,
+    "source": "https://www.haascnc.com/tr/machines/vertical-mills/vf-series/models/medium/vf-3ss.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-vf4-ngc",
+    "brand": "Haas",
+    "model": "VF-4",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      1270,
+      508,
+      635
+    ],
+    "rpm": 8100,
+    "feed": 16500,
+    "source": "https://legacy-aem.haascnc.com/tr/machines/vertical-mills/vf-series/models/medium/vf-4.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-vf4ss-ngc",
+    "brand": "Haas",
+    "model": "VF-4SS",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      1270,
+      508,
+      635
+    ],
+    "rpm": 12000,
+    "feed": 21200,
+    "source": "https://www.haascnc.com/tr/machines/vertical-mills/vf-series/models/medium/vf-4ss.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-dm1-ngc",
+    "brand": "Haas",
+    "model": "DM-1",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      508,
+      406,
+      394
+    ],
+    "rpm": 10000,
+    "feed": 30500,
+    "source": "https://www.haascnc.com/tr/machines/vertical-mills/drill-tap-mill/models/dm-1.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-dm2-ngc",
+    "brand": "Haas",
+    "model": "DM-2",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      711,
+      406,
+      394
+    ],
+    "rpm": 10000,
+    "feed": 30500,
+    "source": "https://www.haascnc.com/machines/vertical-mills/drill-tap-mill/models/dm-2.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-dt1-ngc",
+    "brand": "Haas",
+    "model": "DT-1",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      508,
+      406,
+      394
+    ],
+    "rpm": 10000,
+    "feed": 30500,
+    "source": "https://legacy-aem.haascnc.com/content/haascnc/en/machines/vertical-mills/drill-tap-mill/models/dt-1.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-dt2-ngc",
+    "brand": "Haas",
+    "model": "DT-2",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      711,
+      406,
+      394
+    ],
+    "rpm": 10000,
+    "feed": 30500,
+    "source": "https://legacy-aem.haascnc.com/content/haascnc/tr/machines/vertical-mills/drill-tap-mill/models/dt-2.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-minimill-ngc",
+    "brand": "Haas",
+    "model": "Mini Mill",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      406,
+      356,
+      381
+    ],
+    "rpm": 8000,
+    "feed": null,
+    "source": "https://www.haascnc.com/tr/machines/vertical-mills/mini-mills/models/minimill.html",
+    "note": "NGC sürümü. Üreticinin metrik ve inç ilerleme değerleri uyuşmuyor. Tezgâh sınırını doğrula."
+  },
+  {
+    "id": "haas-sminimill-ngc",
+    "brand": "Haas",
+    "model": "Super Mini Mill",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      406,
+      356,
+      381
+    ],
+    "rpm": 10000,
+    "feed": 21200,
+    "source": "https://legacy-aem.haascnc.com/tr/machines/vertical-mills/mini-mills/models/sminimill.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "haas-minimilledu-ngc",
+    "brand": "Haas",
+    "model": "Mini Mill EDU",
+    "controller": "Haas NGC",
+    "post": "haas39",
+    "travel": [
+      406,
+      356,
+      381
+    ],
+    "rpm": 6000,
+    "feed": 10200,
+    "source": "https://www.haascnc.com/tr/machines/vertical-mills/mini-mills/models/minimill-edu.html",
+    "note": "Yalnızca NGC donanımlı sürüm. Kontrol neslini ve takılı iş milini doğrula."
+  },
+  {
+    "id": "fanuc-d21mib5-plus",
+    "brand": "FANUC",
+    "model": "ROBODRILL α-D21MiB5 Plus",
+    "controller": "FANUC 31iMB5 Plus",
+    "post": "fanuc39",
+    "travel": [
+      500,
+      400,
+      330
+    ],
+    "rpm": null,
+    "feed": 30000,
+    "source": "https://www.fanucamerica.com/products/robodrill/a-d21mib5-plus",
+    "note": "Devir sınırını takılı iş milinden al. Standart ve ADV sürümlerinin Z hareketi farklıdır."
+  },
+  {
+    "id": "fanuc-d21mib5-adv-plus",
+    "brand": "FANUC",
+    "model": "ROBODRILL α-D21MiB5 ADV Plus",
+    "controller": "FANUC 31iMB5 Plus",
+    "post": "fanuc39",
+    "travel": [
+      500,
+      400,
+      400
+    ],
+    "rpm": null,
+    "feed": 30000,
+    "source": "https://www.fanucamerica.com/products/robodrill/a-d21mib5-adv-plus",
+    "note": "Devir sınırını takılı iş milinden al. Standart ve ADV sürümlerinin Z hareketi farklıdır."
+  },
+  {
+    "id": "fanuc-d21lib5-plus",
+    "brand": "FANUC",
+    "model": "ROBODRILL α-D21LiB5 Plus",
+    "controller": "FANUC 31iMB5 Plus",
+    "post": "fanuc39",
+    "travel": [
+      700,
+      400,
+      330
+    ],
+    "rpm": null,
+    "feed": 30000,
+    "source": "https://www.fanucamerica.com/products/robodrill/a-d21lib5-plus",
+    "note": "Devir sınırını takılı iş milinden al. Standart ve ADV sürümlerinin Z hareketi farklıdır."
+  },
+  {
+    "id": "fanuc-d21lib5-adv-plus",
+    "brand": "FANUC",
+    "model": "ROBODRILL α-D21LiB5 ADV Plus",
+    "controller": "FANUC 31iMB5 Plus",
+    "post": "fanuc39",
+    "travel": [
+      700,
+      400,
+      400
+    ],
+    "rpm": null,
+    "feed": 30000,
+    "source": "https://www.fanucamerica.com/products/robodrill/a-d21lib5-adv-plus",
+    "note": "Devir sınırını takılı iş milinden al. Standart ve ADV sürümlerinin Z hareketi farklıdır."
+  },
+  {
+    "id": "dmg-m1-828d",
+    "brand": "DMG MORI",
+    "model": "M1",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      550,
+      550,
+      510
+    ],
+    "rpm": null,
+    "feed": null,
+    "source": "https://en.dmgmori.com/products/machines/milling/vertical-milling/m/m1",
+    "note": "10.000 veya 12.000 d/dk iş milini ve kesme ilerlemesini tezgâhta doğrula."
+  },
+  {
+    "id": "dmg-cmx600v-840d",
+    "brand": "DMG MORI",
+    "model": "CMX 600 V",
+    "controller": "Siemens SINUMERIK 840D sl",
+    "post": "siemens39",
+    "travel": [
+      600,
+      560,
+      510
+    ],
+    "rpm": 12000,
+    "feed": null,
+    "source": "https://en.dmgmori.com/products/machines/milling/vertical-milling/cmx-v/cmx-600-v",
+    "note": "12.000 d/dk inlineMASTER sürümü. Takılı kontrol birimini ve kesme ilerlemesini doğrula.",
+    "controlSource": "https://en.dmgmori.com/products/controls/siemens-840d-sl-milling"
+  },
+  {
+    "id": "dmg-cmx600v-tnc620",
+    "brand": "DMG MORI",
+    "model": "CMX 600 V",
+    "controller": "Heidenhain TNC 620",
+    "post": "tnc39",
+    "travel": [
+      600,
+      560,
+      510
+    ],
+    "rpm": 12000,
+    "feed": null,
+    "source": "https://en.dmgmori.com/products/machines/milling/vertical-milling/cmx-v/cmx-600-v",
+    "note": "12.000 d/dk inlineMASTER sürümü. Takılı kontrol birimini ve kesme ilerlemesini doğrula.",
+    "controlSource": "https://en.dmgmori.com/products/controls/heidenhain-tnc-620"
+  },
+  {
+    "id": "dmg-cmx600v-0imf",
+    "brand": "DMG MORI",
+    "model": "CMX 600 V",
+    "controller": "FANUC 0i-MF (MAPPS)",
+    "post": "fanuc39",
+    "travel": [
+      600,
+      560,
+      510
+    ],
+    "rpm": 12000,
+    "feed": null,
+    "source": "https://en.dmgmori.com/products/machines/milling/vertical-milling/cmx-v/cmx-600-v",
+    "note": "12.000 d/dk inlineMASTER sürümü. Takılı kontrol birimini ve kesme ilerlemesini doğrula."
+  },
+  {
+    "id": "dmg-cmx800v-840d",
+    "brand": "DMG MORI",
+    "model": "CMX 800 V",
+    "controller": "Siemens SINUMERIK 840D sl",
+    "post": "siemens39",
+    "travel": [
+      800,
+      560,
+      510
+    ],
+    "rpm": 12000,
+    "feed": null,
+    "source": "https://en.dmgmori.com/products/machines/milling/vertical-milling/cmx-v/cmx-800-v",
+    "note": "12.000 d/dk inlineMASTER sürümü. Takılı kontrol birimini ve kesme ilerlemesini doğrula.",
+    "controlSource": "https://en.dmgmori.com/products/controls/siemens-840d-sl-milling"
+  },
+  {
+    "id": "dmg-cmx800v-tnc620",
+    "brand": "DMG MORI",
+    "model": "CMX 800 V",
+    "controller": "Heidenhain TNC 620",
+    "post": "tnc39",
+    "travel": [
+      800,
+      560,
+      510
+    ],
+    "rpm": 12000,
+    "feed": null,
+    "source": "https://en.dmgmori.com/products/machines/milling/vertical-milling/cmx-v/cmx-800-v",
+    "note": "12.000 d/dk inlineMASTER sürümü. Takılı kontrol birimini ve kesme ilerlemesini doğrula.",
+    "controlSource": "https://en.dmgmori.com/products/controls/heidenhain-tnc-620"
+  },
+  {
+    "id": "dmg-cmx800v-0imf",
+    "brand": "DMG MORI",
+    "model": "CMX 800 V",
+    "controller": "FANUC 0i-MF (MAPPS)",
+    "post": "fanuc39",
+    "travel": [
+      800,
+      560,
+      510
+    ],
+    "rpm": 12000,
+    "feed": null,
+    "source": "https://en.dmgmori.com/products/machines/milling/vertical-milling/cmx-v/cmx-800-v",
+    "note": "12.000 d/dk inlineMASTER sürümü. Takılı kontrol birimini ve kesme ilerlemesini doğrula."
+  },
+  {
+    "id": "dmg-cmx1100v-840d",
+    "brand": "DMG MORI",
+    "model": "CMX 1100 V",
+    "controller": "Siemens SINUMERIK 840D sl",
+    "post": "siemens39",
+    "travel": [
+      1100,
+      560,
+      510
+    ],
+    "rpm": 12000,
+    "feed": null,
+    "source": "https://en.dmgmori.com/products/machines/milling/vertical-milling/cmx-v/cmx-1100-v",
+    "note": "12.000 d/dk inlineMASTER sürümü. Takılı kontrol birimini ve kesme ilerlemesini doğrula.",
+    "controlSource": "https://en.dmgmori.com/products/controls/siemens-840d-sl-milling"
+  },
+  {
+    "id": "dmg-cmx1100v-tnc620",
+    "brand": "DMG MORI",
+    "model": "CMX 1100 V",
+    "controller": "Heidenhain TNC 620",
+    "post": "tnc39",
+    "travel": [
+      1100,
+      560,
+      510
+    ],
+    "rpm": 12000,
+    "feed": null,
+    "source": "https://en.dmgmori.com/products/machines/milling/vertical-milling/cmx-v/cmx-1100-v",
+    "note": "12.000 d/dk inlineMASTER sürümü. Takılı kontrol birimini ve kesme ilerlemesini doğrula.",
+    "controlSource": "https://en.dmgmori.com/products/controls/heidenhain-tnc-620"
+  },
+  {
+    "id": "emco-emcomill1200-828d",
+    "brand": "EMCO",
+    "model": "EMCOMILL 1200",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      1200,
+      610,
+      500
+    ],
+    "rpm": 12000,
+    "feed": null,
+    "source": "https://www.emco-world.com/fileadmin/user_upload/_Group/Brochures_PDFs/PDFs_Fr%C3%A4sen/EMCOMILL_E-Serie/Vertical_CNC-Machining-Center-EMCOMILL-1800-1200.pdf",
+    "note": "12.000 d/dk mekanik iş mili seçeneği. Katalogdaki hızlı hareket, kesme ilerlemesini belirtmez."
+  },
+  {
+    "id": "emco-emcomill1200-tnc620",
+    "brand": "EMCO",
+    "model": "EMCOMILL 1200",
+    "controller": "Heidenhain TNC 620",
+    "post": "tnc39",
+    "travel": [
+      1200,
+      610,
+      500
+    ],
+    "rpm": 12000,
+    "feed": null,
+    "source": "https://www.emco-world.com/fileadmin/user_upload/_Group/Brochures_PDFs/PDFs_Fr%C3%A4sen/EMCOMILL_E-Serie/Vertical_CNC-Machining-Center-EMCOMILL-1800-1200.pdf",
+    "note": "12.000 d/dk mekanik iş mili seçeneği. Katalogdaki hızlı hareket, kesme ilerlemesini belirtmez."
+  },
+  {
+    "id": "emco-emcomill1800-828d",
+    "brand": "EMCO",
+    "model": "EMCOMILL 1800",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      1800,
+      610,
+      500
+    ],
+    "rpm": 12000,
+    "feed": null,
+    "source": "https://www.emco-world.com/fileadmin/user_upload/_Group/Brochures_PDFs/PDFs_Fr%C3%A4sen/EMCOMILL_E-Serie/Vertical_CNC-Machining-Center-EMCOMILL-1800-1200.pdf",
+    "note": "12.000 d/dk mekanik iş mili seçeneği. Katalogdaki hızlı hareket, kesme ilerlemesini belirtmez."
+  },
+  {
+    "id": "emco-emcomill1800-tnc620",
+    "brand": "EMCO",
+    "model": "EMCOMILL 1800",
+    "controller": "Heidenhain TNC 620",
+    "post": "tnc39",
+    "travel": [
+      1800,
+      610,
+      500
+    ],
+    "rpm": 12000,
+    "feed": null,
+    "source": "https://www.emco-world.com/fileadmin/user_upload/_Group/Brochures_PDFs/PDFs_Fr%C3%A4sen/EMCOMILL_E-Serie/Vertical_CNC-Machining-Center-EMCOMILL-1800-1200.pdf",
+    "note": "12.000 d/dk mekanik iş mili seçeneği. Katalogdaki hızlı hareket, kesme ilerlemesini belirtmez."
+  },
+  {
+    "id": "xyz-500lr-828d",
+    "brand": "XYZ Machine Tools",
+    "model": "500 LR",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      500,
+      400,
+      440
+    ],
+    "rpm": 8000,
+    "feed": 20000,
+    "source": "https://xyzmachinetools.com/xyz-500-lr/",
+    "note": "Standart iş mili. 12.000 d/dk seçeneği ayrıca sunulur."
+  },
+  {
+    "id": "xyz-750lr-828d",
+    "brand": "XYZ Machine Tools",
+    "model": "750 LR",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      750,
+      440,
+      500
+    ],
+    "rpm": 8000,
+    "feed": 20000,
+    "source": "https://xyzmachinetools.com/wp-content/uploads/XYZ-750-LR.pdf",
+    "note": "Standart iş mili. 12.000 d/dk seçeneği ayrıca sunulur."
+  },
+  {
+    "id": "xyz-1000lr-828d",
+    "brand": "XYZ Machine Tools",
+    "model": "1000 LR",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      1000,
+      500,
+      500
+    ],
+    "rpm": 8000,
+    "feed": 20000,
+    "source": "https://xyzmachinetools.com/xyz-1000-lr/",
+    "note": "Standart iş mili. 12.000 d/dk seçeneği ayrıca sunulur."
+  },
+  {
+    "id": "xyz-660hd-828d",
+    "brand": "XYZ Machine Tools",
+    "model": "660 HD",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      660,
+      450,
+      500
+    ],
+    "rpm": 10000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/xyz-660-hd/",
+    "note": "Standart iş mili. 12.000 d/dk seçeneği ayrıca sunulur."
+  },
+  {
+    "id": "xyz-660hd-tnc620",
+    "brand": "XYZ Machine Tools",
+    "model": "660 HD",
+    "controller": "Heidenhain TNC 620",
+    "post": "tnc39",
+    "travel": [
+      660,
+      450,
+      500
+    ],
+    "rpm": 10000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/xyz-660-hd/",
+    "note": "Standart iş mili. 12.000 d/dk seçeneği ayrıca sunulur."
+  },
+  {
+    "id": "xyz-800hd-828d",
+    "brand": "XYZ Machine Tools",
+    "model": "800 HD",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      800,
+      500,
+      510
+    ],
+    "rpm": 10000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/wp-content/uploads/XYZ-800-HD.pdf",
+    "note": "Standart iş mili. 12.000 d/dk seçeneği ayrıca sunulur."
+  },
+  {
+    "id": "xyz-800hd-tnc620",
+    "brand": "XYZ Machine Tools",
+    "model": "800 HD",
+    "controller": "Heidenhain TNC 620",
+    "post": "tnc39",
+    "travel": [
+      800,
+      500,
+      510
+    ],
+    "rpm": 10000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/wp-content/uploads/XYZ-800-HD.pdf",
+    "note": "Standart iş mili. 12.000 d/dk seçeneği ayrıca sunulur."
+  },
+  {
+    "id": "xyz-1100hd-828d",
+    "brand": "XYZ Machine Tools",
+    "model": "1100 HD",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      1100,
+      610,
+      610
+    ],
+    "rpm": 10000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/xyz-1100-hd/",
+    "note": "Standart iş mili. 12.000 d/dk seçeneği ayrıca sunulur."
+  },
+  {
+    "id": "xyz-1100hd-tnc620",
+    "brand": "XYZ Machine Tools",
+    "model": "1100 HD",
+    "controller": "Heidenhain TNC 620",
+    "post": "tnc39",
+    "travel": [
+      1100,
+      610,
+      610
+    ],
+    "rpm": 10000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/xyz-1100-hd/",
+    "note": "Standart iş mili. 12.000 d/dk seçeneği ayrıca sunulur."
+  },
+  {
+    "id": "xyz-4000tcm-828d",
+    "brand": "XYZ Machine Tools",
+    "model": "4000 TCM",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      4000,
+      800,
+      600
+    ],
+    "rpm": 8000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/xyz-4000-tcm/",
+    "note": "Standart 600 mm Z hareketi ve 8.000 d/dk iş mili. Uzatılmış Z seçeneğini doğrula."
+  },
+  {
+    "id": "xyz-4000tcm-tnc620",
+    "brand": "XYZ Machine Tools",
+    "model": "4000 TCM",
+    "controller": "Heidenhain TNC 620",
+    "post": "tnc39",
+    "travel": [
+      4000,
+      800,
+      600
+    ],
+    "rpm": 8000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/xyz-4000-tcm/",
+    "note": "Standart 600 mm Z hareketi ve 8.000 d/dk iş mili. Uzatılmış Z seçeneğini doğrula."
+  },
+  {
+    "id": "xyz-6000tcm-828d",
+    "brand": "XYZ Machine Tools",
+    "model": "6000 TCM",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      6000,
+      800,
+      600
+    ],
+    "rpm": 8000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/xyz-6000-tcm/",
+    "note": "Standart 600 mm Z hareketi ve 8.000 d/dk iş mili. Uzatılmış Z seçeneğini doğrula."
+  },
+  {
+    "id": "xyz-6000tcm-tnc620",
+    "brand": "XYZ Machine Tools",
+    "model": "6000 TCM",
+    "controller": "Heidenhain TNC 620",
+    "post": "tnc39",
+    "travel": [
+      6000,
+      800,
+      600
+    ],
+    "rpm": 8000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/xyz-6000-tcm/",
+    "note": "Standart 600 mm Z hareketi ve 8.000 d/dk iş mili. Uzatılmış Z seçeneğini doğrula."
+  },
+  {
+    "id": "xyz-8000tcm-828d",
+    "brand": "XYZ Machine Tools",
+    "model": "8000 TCM",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      8000,
+      800,
+      600
+    ],
+    "rpm": 8000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/xyz-8000-tcm/",
+    "note": "Standart 600 mm Z hareketi ve 8.000 d/dk iş mili. Uzatılmış Z seçeneğini doğrula."
+  },
+  {
+    "id": "xyz-8000tcm-tnc620",
+    "brand": "XYZ Machine Tools",
+    "model": "8000 TCM",
+    "controller": "Heidenhain TNC 620",
+    "post": "tnc39",
+    "travel": [
+      8000,
+      800,
+      600
+    ],
+    "rpm": 8000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/xyz-8000-tcm/",
+    "note": "Standart 600 mm Z hareketi ve 8.000 d/dk iş mili. Uzatılmış Z seçeneğini doğrula."
+  },
+  {
+    "id": "xyz-10000tcm-828d",
+    "brand": "XYZ Machine Tools",
+    "model": "10000 TCM",
+    "controller": "Siemens SINUMERIK 828D",
+    "post": "siemens39",
+    "travel": [
+      10000,
+      800,
+      600
+    ],
+    "rpm": 8000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/xyz-10000-tcm/",
+    "note": "Standart 600 mm Z hareketi ve 8.000 d/dk iş mili. Uzatılmış Z seçeneğini doğrula."
+  },
+  {
+    "id": "xyz-10000tcm-tnc620",
+    "brand": "XYZ Machine Tools",
+    "model": "10000 TCM",
+    "controller": "Heidenhain TNC 620",
+    "post": "tnc39",
+    "travel": [
+      10000,
+      800,
+      600
+    ],
+    "rpm": 8000,
+    "feed": 24000,
+    "source": "https://xyzmachinetools.com/xyz-10000-tcm/",
+    "note": "Standart 600 mm Z hareketi ve 8.000 d/dk iş mili. Uzatılmış Z seçeneğini doğrula."
+  }
+]

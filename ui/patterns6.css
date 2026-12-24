@@ -1,0 +1,28 @@
+#modal:has(#patternTable){width:min(1070px,96vw);max-height:94vh}
+#patternTable{padding:0;display:grid;grid-template-columns:minmax(385px,43%) minmax(0,1fr);height:min(730px,82vh);color:#214563}
+#patternTable [hidden]{display:none!important}
+#patternTable :is(.pt-left,.pt-result){display:flex;flex-direction:column;gap:10px;padding:14px;overflow:auto}
+#patternTable .pt-left{background:#f3f7fb;border-right:1px solid #ccdae5}
+#patternTable .fields{gap:9px}
+#patternTable textarea{resize:vertical;border-radius:4px;min-height:53px;border:1px solid #b2c2d4;padding:6px;background:white}
+#patternTable .pt-actions{display:flex;gap:6px;flex-wrap:wrap}
+#patternTable .pt-actions button{flex:auto;justify-content:center;padding:0 8px;font-size:12px;min-height:31px}
+#patternTable .secondary{border:1px solid #bdd0df;color:#14568e;background:white}
+#patternTable .secondary:hover:not(:disabled){background:#e4effc}
+#patternTable .pt-table{background:white;border-radius:5px;min-height:109px;overflow:auto;flex:1;border:1px solid #cbd9e6}
+#patternTable table{border-collapse:collapse;text-align:center;font-size:12px;width:100%}
+#patternTable .pt-table th{background:#e8f1fb;position:sticky;top:0;padding:6px 4px;z-index:1;font-weight:600;white-space:nowrap}
+#patternTable .pt-table td{padding:4px 3px}
+#patternTable tr+tr{border-top:1px solid #dee9f3}
+#patternTable tr.skip td:nth-child(-n+5){opacity:.5;background:#e9eff4}
+#patternTable .pt-table input[type=number]{width:100%;min-width:0;text-align:center;border:1px solid transparent;border-radius:4px;padding:3px;height:26px;font-size:12px;appearance:textfield}
+#patternTable .pt-table input::-webkit-inner-spin-button{appearance:none}
+#patternTable .pt-table input:is(:hover,:focus){border-color:#9ab8de}
+#patternTable [data-pat=del]{display:inline-block;padding:0;height:23px;width:23px;color:#933237}
+#patternTable p{margin:0;font-size:11px;line-height:1.5;color:#41627f}
+#patternTable .pt-view{min-height:260px;flex:1;position:relative;border:1px solid #cbd9e6;border-radius:4px;overflow:hidden}
+#patternTable .pt-view canvas{width:100%;height:100%;inset:0;position:absolute}
+#patternTable .pt-view .pt-actions{position:absolute;right:5px;top:5px}
+#patternTable .err{margin:0}
+#patternTable .err:empty{display:none}
+@media(max-width:750px){#patternTable{grid-template-columns:1fr;overflow:auto}#patternTable :is(.pt-left,.pt-result){overflow:visible}#patternTable .pt-table{max-height:185px}}

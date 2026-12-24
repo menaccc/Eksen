@@ -1,0 +1,49 @@
+#modal:has(#frameEditor){width:min(1150px,97vw);max-height:97vh;overflow:auto}
+#frameEditor{display:flex;flex-direction:column;height:min(800px,88vh);padding:0;color:#213d57;font-size:12px}
+#frameEditor :is(input,select,button){font-size:12px;height:29px;padding:3px 7px;border:1px solid #b7c9d8;border-radius:4px}
+#frameEditor :is(input[type=text],input[type=number],select){min-width:0;width:100%;background:white;color:#143753}
+#frameEditor :is(button:not(.primary)){color:#20527e;background:#f9fbfe;white-space:nowrap}
+#frameEditor button:not(.primary):hover:not(:disabled){color:#064279;background:#e4f2ff}
+#frameEditor input[type=checkbox]{height:14px}
+#frameEditor label{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:11.5px;color:#3d5b73;min-width:0}
+#frameEditor h3{margin:10px 0 6px;font-size:11px}
+#frameEditor small{display:block;color:#536d80;line-height:1.4;margin-bottom:7px}
+#frameEditor details{margin-top:13px}
+#frameEditor summary{font-weight:600;color:#214c74;cursor:pointer;margin-bottom:8px}
+.frTop,.frStock,.frFoot,.frListTop,.frBar,.frViewButtons{display:flex;gap:6px;align-items:center}
+.frTop,.frStock{align-items:flex-end}
+.frTop,.frFoot{padding:10px 14px;background:#fafcfe;gap:11px;flex-shrink:0}
+.frTop{border-bottom:1px solid #d3dfe9}
+.frTop label{flex:1}
+.frTop label:first-child,.frTop label:nth-of-type(6){flex:1.35}
+.frMain{display:grid;grid-template-columns:minmax(305px,32%) minmax(0,1fr);min-height:0;flex:1}
+.frPanel,.frRight{min-height:0;overflow:auto;padding:12px}
+.frPanel{background:#f3f7fa;border-right:1px solid #cad9e4}
+.frBar,.frGrid{margin-bottom:9px}
+.frGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 9px}
+.frGrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.frRight{display:flex;flex-direction:column;gap:9px}
+.frStage{position:relative;min-height:170px;flex:1;border:1px solid #cfdae4;background:white;overflow:hidden}
+#frameView{position:absolute;width:100%;height:100%;inset:0;cursor:grab}
+.frViewButtons{position:absolute;top:7px;right:7px}
+#frameEditor .frViewButtons button{height:24px;font-size:11px}
+.frListTop strong{flex:1}
+#frameEditor .frListTop label{flex-direction:row;align-items:center}
+#frameEditor .frListTop select{width:auto}
+#frList{height:137px;overflow:auto;border:1px solid #cddae3}
+#frList table{width:100%;font-size:12px;white-space:nowrap;border-spacing:0}
+#frList th,#frList td{padding:5px 9px;border-bottom:1px solid #e5ebf1;text-align:right}
+#frList :is(th,td):nth-child(-n+2){text-align:left}
+#frList th{background:#eef3f9;position:sticky;top:0;color:#3e5b73;font-weight:600}
+#frList tr{cursor:pointer}
+#frList tr:hover{background:#f0f7ff}
+#frList tr.selected{background:#d9ecff;color:#104b87}
+.frStock label{max-width:105px}
+#frTotals{flex:1;padding:5px;color:#375f7f;text-align:center}
+#frPlan{background:#f2f6fa;padding:8px 10px;overflow:auto;line-height:1.65;max-height:125px;min-height:70px}
+#frPlan b{margin-right:8px}
+.frFoot{border-top:1px solid #ccdae6}
+#frMsg{flex:1;color:#147058}
+#frMsg.error{color:#ac3e1b}
+#frameEditor .frFoot button{padding-inline:15px;height:33px}
+@media(max-width:930px){.frTop{gap:5px}.frStock label{max-width:82px}.frListTop strong{font-size:11px}#frameEditor .frListTop{gap:5px}}

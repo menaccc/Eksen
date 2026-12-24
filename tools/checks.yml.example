@@ -1,0 +1,32 @@
+name: Source checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Parse the interface and run the Node tests
+        run: node tools/test-ui.cjs
+      - name: Check Python syntax
+        run: python3 -m compileall -q .
+  launcher:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile the optional launcher
+        shell: cmd
+        run: build-launcher.cmd

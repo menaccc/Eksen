@@ -1,0 +1,12 @@
+.placement36{display:flex;align-items:center;gap:6px;font-weight:600;color:#00665d;margin:0 0 6px}
+.placement36 i,.placement36 svg{width:17px;height:17px}
+.coords36{font-size:11px;line-height:1.55;margin:4px 0 9px;color:#415a72;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.coords36 summary{cursor:pointer;color:#175687}
+.coords36 strong{display:block;color:#203a52;margin-bottom:4px}
+
+#summary37,.size37,#warnings37{font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}
+.size37{margin-top:6px;color:#415a72}
+#side37{width:100%;margin-bottom:6px}
+.pass37{display:flex;gap:5px;align-items:center;color:#116645;font-weight:600;margin:4px 0}
+.pass37 svg{width:16px;height:16px}
+#warnings37 p{margin:7px 0;color:#694108}

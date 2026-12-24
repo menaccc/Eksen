@@ -1,0 +1,69 @@
+#modal:has(#sheetEditor){width:min(984px,96vw);max-height:96vh;overflow:auto}
+#sheetEditor{display:grid;grid-template-columns:minmax(0,48%) minmax(0,52%);gap:10px 18px;color:#24415b;padding:14px 18px}
+#sheetEditor [hidden]{display:none!important}
+#sheetEditor .sm-preview{background:#f7fafc;border:1px solid #cad6e3;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between}
+#smImage{display:grid;align-items:center;flex:1}
+#sheetEditor .sm-view{width:100%;max-height:47vh;display:block;font:600 12px "Segoe UI",Inter,sans-serif;fill:#33536c}
+#sheetEditor .sm-dim path{stroke:#50708b;stroke-width:1;fill:none}
+#sheetEditor .sm-dim text{font:12px DM,monospace;fill:#173951;text-anchor:middle}
+#sheetEditor .sm-summary{border-top:1px solid var(--line);padding:4px 12px 10px}
+#sheetEditor .sm-summary .kv{margin:6px 0 0}
+#sheetEditor .sm-summary:empty,#sheetEditor .err:empty{display:none}
+#sheetEditor .sm-exports,#sheetEditor .sm-controls,#sheetEditor .err{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:0}
+#sheetEditor .sm-controls{padding-top:10px;border-top:1px solid var(--line)}
+#sheetEditor .sm-controls span{margin-right:auto}
+#sheetEditor .sm-exports span,#sheetEditor small,#smPanelSizes{font:12px/1.4 Inter,sans-serif;color:#51697f;display:block}
+#sheetEditor .sm-exports span{margin-left:auto}
+#sheetEditor .sm-controls button{padding:0 13px}
+#sheetEditor .sm-tabs,#sheetEditor .sm-legtitle,#sheetEditor .sm-rowhead,#sheetEditor .sm-check{display:flex;align-items:center;gap:8px}
+#sheetEditor .sm-tabs{margin-bottom:10px;border-bottom:1px solid var(--line)}
+#sheetEditor .sm-tabs button{padding:0 15px;border-radius:2px}
+#sheetEditor .sm-tabs button.active{background:#e2f0fd;color:#115d9b;border-bottom:2px solid #1573c1}
+#sheetEditor .sm-leg{border-top:1px solid var(--line);margin-top:9px;padding-top:8px}
+#sheetEditor .sm-legtitle{justify-content:space-between;margin-bottom:6px;font-size:12px}
+#sheetEditor .sm-check{font-size:12px;gap:5px}
+#sheetEditor .sm-options .num,#sheetEditor .sm-options select{height:30px}
+#sheetEditor .sm-options .fields{gap:6px 10px}
+#sheetEditor .sm-options .field{gap:3px}
+#sheetEditor .sm-manual{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+#sheetEditor .sm-manual select{min-width:0}
+#sheetEditor small{margin-top:8px}
+#smPanelSizes{margin:10px 0;font-size:11px;font-weight:600}
+#smList{max-height:47vh;overflow:auto;padding:1px}
+#sheetEditor .sm-cutrow{border:1px solid var(--line);border-radius:5px;margin-bottom:6px;padding:8px}
+#sheetEditor .sm-cutrow .fields{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:7px}
+#sheetEditor .sm-rowhead select{min-width:0;flex:1}
+#sheetEditor .sm-rowhead button{width:30px}
+@media(max-width:730px){
+ #sheetEditor{grid-template-columns:1fr}
+ #sheetEditor .sm-view{max-height:240px}
+ #sheetEditor .sm-controls,#sheetEditor .sm-exports{flex-wrap:wrap}
+}
+#smConvert{margin:0 0 10px}
+#smConverted{margin:0 0 10px}
+#smDirectError:empty{display:none}
+#smImage.sm-checking{opacity:.27}
+#sheetEditor .sm-gauge{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-top:8px;font-size:12px}
+#sheetEditor .sm-gauge select{width:49%}
+#sheetEditor .sm-options{min-height:0;max-height:64vh;overflow:auto;padding-right:5px}
+#sheetEditor .sm-tabs button{padding:0 9px}
+#smFold{margin-top:8px}
+#right .inlineTools #sheetEditor{display:flex;flex-direction:column;gap:12px;padding:10px 12px 0;min-width:0}
+#right #sheetEditor .sm-options{order:-1;overflow:visible;max-height:none;padding:0}
+#right #sheetEditor .sm-controls,#right #sheetEditor .sm-exports,#right #sheetEditor .sm-tabs{flex-wrap:wrap;gap:4px}
+#right #sheetEditor .sm-preview{min-height:0}
+#right #sheetEditor .sm-view{max-height:270px}
+#right #sheetEditor .sm-tabs button{padding:0 7px;font-size:12px}
+#right #sheetEditor .sm-controls{position:sticky;bottom:0;z-index:3;padding:8px 0;background:#f8fafc}
+#right #sheetEditor .sm-controls button{flex:1 1 auto;min-width:0;min-height:32px;padding:0 7px}
+#right #sheetEditor .sm-controls span{flex-basis:100%;height:0}
+#right #sheetEditor .sm-controls button:nth-child(-n+3){font-size:11px}
+#right #sheetEditor .sm-cutrow .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#right #sheetEditor .sm-gauge select{min-width:0}
+#right #sheetEditor .sm-legtitle,#right #sheetEditor .sm-rowhead{flex-wrap:wrap}
+#right #sheetEditor .sm-exports span{margin-left:0;flex-basis:100%}
+#right #sheetEditor #smLink{margin:0}
+#right #sheetEditor #smLink.sm-detach{padding:8px;background:#fff1dd;color:#863e05;border-radius:5px}
+#right #sheetEditor .sm-manual{grid-template-columns:repeat(2,minmax(0,1fr))}
+#right #sheetEditor .sm-manual button{height:auto;min-height:30px;padding:3px 5px}
+#right #sheetEditor .sm-check{margin-right:8px}

@@ -1,0 +1,62 @@
+#modal:has(#asmForm){width:min(445px,94vw)}
+#asmForm .actions{margin-top:5px}
+#asmForm .err:empty{display:none}
+#asmForm h3{margin:7px 0 0}
+#asmForm .axes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.asm-preview{position:relative;background:#fff;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.asm-preview canvas{display:block;width:100%;height:235px;cursor:grab}
+.asm-size{position:absolute;bottom:6px;right:8px;font:11px DM,monospace;color:#455970;background:#fffe;pointer-events:none}
+.asm-check{display:flex;flex-direction:column;gap:6px;max-height:25vh;overflow:auto}
+.asm-check label{display:flex;align-items:center;gap:8px;font-size:13px}
+.asm-check input{accent-color:var(--c)}
+#asmForm input[readonly]{opacity:.46}
+#asmForm .asm-check:empty{display:none}
+#modal:has(#asmMovie){width:min(780px,94vw)}
+#asmMovie .asm-params{display:flex;gap:10px;align-items:end}
+#asmMovie .field{flex:1}
+#asmMovie .asmSteps10{margin-top:10px;padding:8px 10px;background:#f3f7fc;border:1px solid var(--line);border-radius:6px;font-size:12px}
+#asmMovie .asmSteps10 summary{cursor:pointer;font-weight:600}
+#asmMovie .asmSteps10 summary small{color:#4e6580}
+#asmMovie .asmStepTools10,#asmMovie .asmStepParts10,#asmStepList10>div,#asmMovie .asmStepFoot10{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px}
+#asmMovie .asmStepTools10{align-items:end}
+#asmMovie .asmStepTools10 .field{min-width:85px;max-width:160px}
+#asmMovie .asmStepTools10 .field[hidden]{display:none}
+#asmMovie .asmStepParts10 label{display:flex;gap:5px;align-items:center}
+#asmMovie .asmStepParts10,#asmStepList10{max-height:92px;overflow:auto}
+#asmMovie .asmStepFoot10{justify-content:space-between}
+#asmStepList10 span{flex:1}
+#asmStepList10 button{background:white;border:1px solid var(--line);padding:4px 8px;border-radius:4px}
+#asmMovie:has(.asmSteps10[open]) .asm-viewport{height:clamp(150px,32vh,350px)}
+#asmMovie .field:last-child{flex:0 0 92px}
+#asmMovie .asm-viewport{height:clamp(180px,45vh,470px);position:relative;margin:15px 0;border:1px solid var(--line);background:white}
+#asmMovie canvas{width:100%;height:100%;display:block;cursor:grab}
+.asm-transport{display:flex;align-items:center;gap:10px}
+.asm-transport input[type=range]{flex:1;width:0;accent-color:var(--c)}
+.asm-transport button{min-width:87px}
+.asm-transport label{display:flex;gap:5px;align-items:center}
+.asm-transport output{font:12px DM;min-width:54px;color:#2a455e}
+.asm-movie-options{display:flex;align-items:center;gap:8px;margin-top:10px}
+.asm-movie-options label{display:flex;align-items:center;gap:5px}
+.asm-movie-options button{margin-left:auto;min-width:118px}
+#asmForm .asm-cut {display:grid;gap:10px}
+#asmForm .asm-cut .asm-check {max-height:115px}
+#asmForm .asm-cut canvas {height:clamp(120px,24vh,210px)}
+#asmForm .asm-cut p {margin:0;font-size:12px;line-height:1.4}
+#asmForm .asm-cut [hidden] {display:none}
+#modal:has(#asmMotion10){width:min(920px,95vw)}
+#asmMotion10{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,370px);gap:16px}
+.asmMotionPreview,.asmMotionFields,#asmCartesian10,#asmAxis10{display:flex;flex-direction:column;gap:8px;min-width:0}
+#asmMotion10 canvas{width:100%;height:clamp(210px,41vh,430px);border:1px solid var(--line);border-radius:5px;background:#f9fbff;cursor:grab}
+#asmMotion10 canvas:active{cursor:grabbing}
+#asmMotion10 .mate-row button[aria-pressed="true"]{background:#195a98;color:white;border-color:#195a98}
+#asmMotion10 small{font-size:12px;line-height:1.4;color:#40566d}
+#asmMotion10 .asm-check{max-height:14vh}
+#asmMotion10 .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#asmMotion10 select,#mateArray select{max-width:100%}
+#mateArray .axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#mateArray .axes .num input{min-width:0}
+#mateArray .arrayList10{max-height:145px;overflow:auto;border:1px solid var(--line);border-radius:5px}
+#mateArray table{width:100%;border-collapse:collapse;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+#mateArray td,#mateArray th{padding:4px 8px;border-bottom:1px solid var(--line)}
+#mateArray th{position:sticky;top:0;background:#edf3fa}
+@media(max-width:740px){#asmMotion10{grid-template-columns:minmax(0,1fr)}#asmMotion10 canvas{height:26vh}}

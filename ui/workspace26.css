@@ -1,0 +1,64 @@
+/* Workspace navigation stays in the same position on the model and sheet views. */
+body>header{gap:12px;justify-content:flex-start}
+.ed-header{gap:12px;padding-inline:14px}
+.ed-header .brand,.spaceTop26 .brand{flex:none}
+@media(max-width:1070px){
+ .ed-header .ed-actions button{padding:0 6px}
+}
+body>header #project{position:static;transform:none;min-width:52px;flex:0 1 auto;margin:0 auto;max-width:26vw}
+body>header .quick,body>header .heads,body>header .brand,#spaces26{flex:none}
+.workspaceTabs26{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:7px;background:#e2eaf2;border:1px solid #c1cedc}
+body .workspaceTabs26 button{background:transparent;border:1px solid transparent;box-shadow:none;border-radius:5px;color:#35536c;gap:6px;padding:0 10px;height:28px;font-size:12.5px;font-weight:600}
+body .workspaceTabs26 button[aria-pressed=true],body .workspaceTabs26 button[aria-pressed=true]:hover{background:#135f9e;color:white;border-color:#135893;box-shadow:0 1px 2px #0a345c21}
+body .workspaceTabs26 button:hover:not(:disabled):not([aria-pressed=true]){background:#f8fbff;border-color:#a9bed2;color:#104e81}
+body .workspaceTabs26 button i,body .workspaceTabs26 button svg{color:inherit;width:16px;height:16px}
+body .workspaceTabs26 button:focus-visible{outline:2px solid #2789db;outline-offset:1px}
+body #modes [data-do=drawing],
+body:not([data-mode=assembly]) #modes :is([data-do=assembly],[data-do=tab-relations26],[data-do=tab-motion26]),
+body[data-mode=assembly] #modes :is([data-do=design],[data-do=tab-sketch],[data-do=tab-history],[data-do=tab-more],[data-do=surfacing],[data-do=cam],[data-do=tab-production]){display:none!important}
+body[data-mode=assembly] #tools [data-do=space-new-assembly]{color:#245b86}
+body[data-mode=assembly] #tools button{line-height:1.15}
+body[data-mode=assembly] .heads [data-do=chat26]{display:none}
+.spaceStart26[open]{display:grid;grid-template-rows:46px minmax(0,1fr);inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:none;border-radius:0;background:#f5f8fb;box-shadow:none}
+.spaceStart26 .spaceTop26{display:flex;align-items:center;gap:12px;padding:0 14px;background:linear-gradient(#fff,#edf1f5);border-bottom:1px solid #c5ccd5}
+.spaceTop26 [data-back26]{margin-left:auto;color:#245780}
+.spaceStart26 .startBody26{overflow:auto;padding:clamp(30px,7vh,88px) 26px 45px;background:linear-gradient(162deg,#ebf2f9,transparent 68%),#f7f9fb}
+.startBody26 section{max-width:826px;margin:auto}
+.startBody26 .workspaceCaption26{display:flex;align-items:center;gap:8px;color:#115f9f;font-weight:600;font-size:14px}
+.workspaceCaption26 svg{width:21px;height:21px}
+.startBody26 h1{font-size:30px;letter-spacing:-.7px;font-weight:600;color:#18354d;margin:10px 0 5px}
+.startBody26 p{color:#475f76;font-size:14px;margin:0 0 20px}
+.startBody26 button.primary{height:39px;padding:0 18px;border-radius:6px}
+.formats26{margin-left:14px;font-size:12px;color:#516881}
+.startBody26 .startState26:not(:empty){padding:10px 0 0;color:#a83232}
+.spaceStart26[aria-busy] .startState26{color:#135f9e}
+.spaceStart26[aria-busy] button{cursor:wait}
+.startBody26 h2{background:none;border:0;min-height:0;margin:28px 0 10px;padding:0;font-size:14px;font-weight:600;color:#344e66}
+.startRows26{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(244px,100%),1fr));gap:10px}
+.startRows26 button{display:flex;justify-content:flex-start;gap:13px;min-width:0;height:68px;padding:0 16px;text-align:left;background:white;border:1px solid #cdd9e5;border-radius:7px;color:#173b5e;font-size:14px;font-weight:600}
+.startRows26 button span{flex:auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.startRows26 button small{display:block;margin-top:3px;color:#607489;font-weight:400;font-size:12px}
+.startRows26 button i:first-child svg{width:26px;height:26px;color:#226da9;fill:#d9eafa}
+.startRows26 button i:last-child{color:#4a708e}
+@media(max-width:1460px){
+ body>header,.ed-header,.spaceStart26 .spaceTop26{gap:8px;padding-inline:9px}
+ body>header .quick button span,body>header #trial10{display:none}
+ body>header .heads .searchBtn{width:116px}
+ body>header .quick button{padding:0 5px}
+}
+@media(max-width:1260px){
+ body>header .heads [data-do=chat26],body>header .brand strong,.ed-header .brand strong,.spaceTop26 .brand strong{display:none}
+ body>header .brand,.ed-header .brand,.spaceTop26 .brand{padding-right:8px}
+ body>header .heads .primary{padding-inline:8px}
+ body #band #modes button{min-width:72px}
+}
+@media(max-width:1070px){
+ body>header .heads .searchBtn,body>header #shortcuts{display:none}
+ body .workspaceTabs26 button{padding:0 7px}
+}
+@media(max-width:915px){
+ body .workspaceTabs26 button i,body>header .brand,.ed-header .brand,.spaceTop26 .brand{display:none}
+ body>header .quick button{padding:0 4px}
+ body>header .heads .primary{margin-left:0}
+ body>header #project{max-width:18vw}
+}

@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "name": "Bağlantı flanşı",
+  "model": {
+    "stock": {
+      "type": "disc",
+      "w": 112,
+      "h": 112,
+      "t": 12,
+      "r": 0
+    },
+    "features": [
+      {
+        "id": "f1",
+        "type": "hole",
+        "x": 0,
+        "y": 0,
+        "d": 48,
+        "through": true,
+        "depth": 12
+      },
+      {
+        "id": "f2",
+        "type": "hole",
+        "x": 42.0,
+        "y": 0.0,
+        "d": 8,
+        "through": true,
+        "depth": 12
+      },
+      {
+        "id": "f3",
+        "type": "hole",
+        "x": 29.69848,
+        "y": 29.69848,
+        "d": 8,
+        "through": true,
+        "depth": 12
+      },
+      {
+        "id": "f4",
+        "type": "hole",
+        "x": 0.0,
+        "y": 42.0,
+        "d": 8,
+        "through": true,
+        "depth": 12
+      },
+      {
+        "id": "f5",
+        "type": "hole",
+        "x": -29.69848,
+        "y": 29.69848,
+        "d": 8,
+        "through": true,
+        "depth": 12
+      },
+      {
+        "id": "f6",
+        "type": "hole",
+        "x": -42.0,
+        "y": 0.0,
+        "d": 8,
+        "through": true,
+        "depth": 12
+      },
+      {
+        "id": "f7",
+        "type": "hole",
+        "x": -29.69848,
+        "y": -29.69848,
+        "d": 8,
+        "through": true,
+        "depth": 12
+      },
+      {
+        "id": "f8",
+        "type": "hole",
+        "x": -0.0,
+        "y": -42.0,
+        "d": 8,
+        "through": true,
+        "depth": 12
+      },
+      {
+        "id": "f9",
+        "type": "hole",
+        "x": 29.69848,
+        "y": -29.69848,
+        "d": 8,
+        "through": true,
+        "depth": 12
+      }
+    ]
+  },
+  "cam": {
+    "op": "profile",
+    "tool": 6,
+    "stepdown": 2,
+    "stepover": 40,
+    "safe": 5,
+    "feed": 500,
+    "plunge": 120,
+    "rpm": 9000,
+    "target": "all"
+  }
+}

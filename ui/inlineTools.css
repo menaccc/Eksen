@@ -1,0 +1,45 @@
+#right:has(> .inlineTools){scroll-padding:49px 0 65px;overscroll-behavior:contain}
+#right:has(> .inlineWide){width:clamp(380px,36vw,520px)}
+#right .inlineTools{min-width:0;flex:0 0 auto;max-width:100%;background:#f8fafc}
+#right .inlineTools [hidden]{display:none!important}
+#right .inlineTools>h2{
+ position:sticky;top:0;z-index:6;min-height:42px;padding:5px 12px;
+ background:linear-gradient(#f8fafc,#e8edf3);color:#253e55;border-bottom:1px solid #c7d1db;
+ font-size:13px;line-height:1.4
+}
+#right .inlineTools>h2>i{color:#325c89}
+#right .inlineTools>h2 button{padding:0;flex:none;border-color:#c1cfdc}
+#right .inlineTools .actions{flex-wrap:wrap}
+#right .inlineTools .actions button{min-width:0;min-height:34px;height:auto}
+#right .inlineTools .actions button.primary{min-width:106px}
+#right .inlineTools>form>.actions:last-child{
+ position:sticky;bottom:0;z-index:4;background:#f8fafc;border-top:1px solid #d8e2eb;
+ padding:10px 0;margin-top:12px
+}
+#right .inlineTools .err:not(:empty){scroll-margin-block:4px;overflow-wrap:anywhere}
+#right .inlineTools .pane>.detail:first-child{margin:0 0 13px}
+#right .inlineTools .kv{flex-wrap:wrap}
+#right .inlineTools .kv strong{white-space:normal;overflow-wrap:anywhere}
+#right .inlineTools :is(#draft17Status,#draft18Status):not(:empty){display:block;margin-top:12px;color:#206394;font-size:12px}
+#right #draft18Points .fields{
+ grid-template-columns:repeat(2,minmax(0,1fr)) 28px 28px;
+ gap:5px;align-items:end;margin-bottom:9px
+}
+#right #draft18Points .num span{display:none}
+#right #draft18Points .fields button{
+ padding:0;height:33px;background:white;border:1px solid #c8d6e4;color:#155a91;font-size:17px
+}
+#right #draft18Points .fields button:hover:enabled{background:#e4f2ff}
+#right #draft18Points .fields [data-remove]{color:#93343b}
+#right #draft18Spline .actions:not(:last-child){margin:10px 0 17px}
+#right #draft18Spline .actions:not(:last-child) button{width:100%}
+#right #draft18Spline .field input[type=checkbox]{vertical-align:middle}
+#right #draft22Tangents{min-width:0;border:0;padding:0;margin:0}
+#right #draft22Tangents .detail{margin-bottom:10px}
+#right #draft17Sweep .fields>label:first-child{grid-column:1/-1}
+#right #draft23Comb{display:block;height:auto}
+#stage:has(+ #right .inlineTools) #corner{display:none!important}
+@media(max-width:1000px){
+ #right:has(> .inlineWide){width:clamp(310px,40vw,380px)}
+ #right #draft18Points .fields{grid-template-columns:repeat(2,minmax(0,1fr)) 24px 24px;gap:4px}
+}

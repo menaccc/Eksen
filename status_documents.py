@@ -1,0 +1,22 @@
+"""Eksen 0.5 · Dosya sekmesi."""
+status = {
+    "DOS-004": ("Var", "Dosya → Şablonlar → Oluştur. Kopya yeni sekmede açılır."),
+    "DOS-005": ("Var", "Dosya → Şablonlar → Şablon kaydet. Yerel depoda en çok 12 şablon."),
+    "DOS-011": ("Kısmi", "Dosya → Son belgeler. Kayıt ayarlarından açılır. Son 8 yerel kopyayı gösterir, özgün dosya yollarını izlemez."),
+    "DOS-012": ("Kısmi", "Dosya → Yeniden yükle. Sekmenin açıldığı veya kaydedildiği duruma döner. Diskteki dış değişiklikler okunmaz."),
+    "DOS-014": ("Var", "Dosya → Tümünü kaydet. Açık sekmeleri tek ZIP içinde ayrı .eksen dosyaları olarak indirir."),
+    "DOS-015": ("Var", "Dosya → Farklı kaydet. Etkin projeyi verilen adla indirir."),
+    "DOS-016": ("Var", "Dosya → Kopyayı kaydet → Kopyayı yeni sekmede aç."),
+    "DOS-017": ("Var", "Dosya → Kopyayı kaydet → Etkin belgeyle devam et."),
+    "DOS-020": ("Kısmi", "Dosya → Sekmeler → Kapat. Son sekme kapandığında yeni plaka açılır."),
+    "DOS-021": ("Kısmi", "Dosya → Sekmeler → Tümünü kapat. Yeni plaka ile devam edilir."),
+    "DOS-026": ("Kısmi", "Dosya → Paketle. Gömülü bileşenler ve içe aktarılan BREP verileri toplanır. Dış dosya aranmaz."),
+    "DOS-027": ("Var", "Dosya → Paketle. Proje, içerik listesi ve gömülü kaynaklar ZIP olarak indirilir."),
+    "DOS-031": ("Var", "Dosya → Belge özellikleri. Belge türü, boyutlar, dosya büyüklüğü ve varyant sayısı."),
+    "DOS-032": ("Var", "Dosya → Belge özellikleri → Özel özellikler → Ekle. Ad ve metin değeri girilir."),
+    "DOS-033": ("Kısmi", "Dosya → Belge özellikleri → Kapsam. Özel metin alanı varyant adına göre saklanır."),
+    "DOS-035": ("Var", "Dosya → Kayıt ayarları ile açılır. Onaylanmış değişiklikler otomatik yedeklenir. Kurtarma → Geri yükle ile açılır."),
+    "DOS-036": ("Var", "Dosya → Kayıt ayarları. Tüm sekmeler için kapalı veya 1–10 yedek, toplam en çok 64 MB."),
+    "DOS-038": ("Var", "Dosya → Belge özellikleri. Ad, numara, hazırlayan, revizyon, açıklama ve özel alanlar."),
+    "DOS-039": ("Kısmi", "Dosya → Kayıt ayarları. Yerel geçmiş ve kurtarma tercihleri."),
+}

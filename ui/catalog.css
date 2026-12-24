@@ -1,0 +1,55 @@
+.catalog,.catalog *{box-sizing:border-box}
+.catalog{display:flex;flex-direction:column;background:white;border-radius:10px;max-width:min(1180px,96vw);width:100%;height:min(900px,92vh);max-height:96vh;margin:auto;padding:22px 25px 14px;color:#21364a;font:14px/1.38 'Segoe UI',Arial,sans-serif;user-select:text;border:1px solid #bdcad7}
+#standalone.catalog{height:94vh;margin:3vh auto;box-shadow:0 5px 28px #21496b13}
+.catalog::backdrop{background:#18355066}
+.catalog .cat-top,.catalog .cat-out,.catalog .cat-filter,.catalog #catTabs{display:flex;align-items:center;gap:9px}
+.catalog .cat-top{justify-content:space-between}
+.catalog h1{margin:2px 0;font-size:25px;letter-spacing:-.5px}
+.catalog .cat-brand{font-weight:bold;font-size:11px;letter-spacing:1.2px;color:#1669a8}
+.catalog .cat-sub,.catalog .cat-info,.catalog .cat-links{font-size:13px;color:#526579}
+.catalog .cat-filter{margin:16px 0 10px}
+.catalog .cat-filter>*{width:47%;flex:1 1 0;border:1px solid #bccbd7;border-radius:5px;background:white;color:#153653;font:inherit;padding:8px 10px;height:38px}
+.catalog button{border-radius:5px;padding:6px 12px;white-space:nowrap;font:600 13px 'Segoe UI',Arial,sans-serif;background:white;border:1px solid #cbd7df;color:#20425e;cursor:pointer;display:inline-block;min-height:30px}
+.catalog button:hover{background:#ecf5fc}
+.catalog button[aria-pressed=true],.catalog #catCSV{background:#155d9b;color:white;border-color:#155d9b}
+.catalog #catTabs b{padding-left:6px;font-weight:500}
+.catalog .cat-info{margin:4px 0 10px;font-size:12px}
+.catalog .cat-scroll{flex:1;min-height:0;overflow:auto;border:1px solid #d6dfe9;border-radius:5px}
+.catalog table{width:100%;text-align:left;border-collapse:collapse;font-size:13px}
+.catalog thead{position:sticky;top:0;z-index:1;background:#edf3f8;color:#3d5264}
+.catalog th,.catalog td{text-align:left;padding:9px 12px;height:auto;border-bottom:1px solid #dce3ed}
+.catalog th:nth-child(2){width:34%}.catalog th:last-child{width:46%}
+.catalog tbody tr:hover{background:#f7fbff}
+.catalog td small{color:#586f83;display:block;font-size:11px}
+.catalog td strong{font-weight:600;color:#1a3750}
+.catalog .cat-jump{font:12px monospace;color:#1b5c91;padding:0;border:0;background:transparent}
+.catalog .cat-tag{font-size:11px;display:inline-block;padding:3px 7px;border-radius:4px;font-weight:bold;color:#566a7e;background:#eef2f6}
+.catalog .tag1{background:#def4e8;color:#006747}
+.catalog .tag2{background:#fff3d7;color:#865007}
+.catalog .cat-links{padding-top:8px;max-height:52px;overflow:auto;font-size:12px}
+.catalog a{color:#145c9e}
+@media(max-width:670px){.catalog{padding:12px;height:97dvh}.catalog .cat-filter{margin:10px 0;flex-direction:column}.catalog .cat-filter>*{width:100%}.catalog #catTabs{gap:4px}.catalog button{font-size:11px;padding:6px}.catalog #catTabs b{padding-left:2px}.catalog .cat-sub,.catalog .cat-info{font-size:11px}.catalog h1{font-size:20px}.catalog td{padding:5px}.catalog thead{display:none}.catalog tr{display:grid;grid-template-columns:65px auto 68px;border-bottom:1px solid #dce3ed}.catalog td{border:none;min-width:0;align-self:center}.catalog td:last-child{grid-column:1/-1;font-size:12px;color:#506579;padding-left:6px}.catalog td:nth-child(2){font-size:12px}.catalog .cat-jump{font-size:11px}.catalog .cat-tag{font-size:10px;padding:3px 4px}.catalog .cat-links{font-size:11px}}
+
+.catalog .cat-nav,.catalog .cat-out{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}
+.catalog .cat-nav select{background:#fff;color:#18354e;border:1px solid #bccbd7;border-radius:5px;font:inherit;width:190px;padding:5px 8px}
+.catalog #catIssues,.cat-editor [type=submit]{background:#155d9b;color:white;border-color:#155d9b}
+.catalog #catCSV{background:white;color:#20425e;border-color:#cbd7df}
+.catalog button:disabled{opacity:.55;cursor:default}.catalog .cat-note{font-size:12px;color:#974018;white-space:pre-wrap;overflow-wrap:anywhere;max-height:74px;overflow:auto}
+.catalog [data-result=fail],.catalog [data-result=missing]{background:#fff2e9;color:#993b0a;border-color:#f1b98c}
+.catalog [data-result=ok]{color:#006747;background:#def4e8}.catalog [data-result=note]{background:#edf5ff}
+.catalog th:nth-child(2){width:27%}.catalog th:nth-child(4){width:45%}.catalog th:last-child{width:12%}
+.cat-editor{color:#17334e;background:white;border:1px solid #c3d4e4;width:min(490px,94vw);padding:0;border-radius:12px;font:14px/1.5 'Segoe UI',sans-serif;box-shadow:0 12px 40px #0d263d33}
+.cat-editor::backdrop{background:#10294260}.cat-editor form{padding:20px}.cat-editor small{color:#155d9b;font-weight:bold}
+.cat-editor p{color:#465c70;font-size:13px;margin:0 0 12px}.cat-editor h2{font-size:19px;margin:5px 0;padding:0;color:inherit;border:0}
+.cat-editor fieldset,.cat-editor form>div{display:flex;gap:8px;flex-wrap:wrap;padding:0;border:0;margin:12px 0;align-items:center}
+.cat-editor fieldset label{display:flex;align-items:center;gap:3px;cursor:pointer;font-size:13px}
+.cat-editor input[type=radio]{appearance:auto;width:14px;height:14px;accent-color:#155d9b}
+.cat-editor textarea{width:100%;resize:vertical;box-sizing:border-box;font:inherit;background:#f9fbfe;color:#153653;border:1px solid #9fb5c8;padding:8px;border-radius:6px;user-select:text}
+.cat-editor output{display:block;color:#a32c0f}.cat-editor form>div{justify-content:flex-end;margin-bottom:0}
+.cat-editor button{padding:7px 14px;font:inherit;border:1px solid #cedae5;border-radius:5px;background:white;color:inherit;cursor:pointer}
+.cat-editor [data-remove]{color:#9d2e13;margin-right:auto}
+@media(max-width:850px){.catalog .cat-top{align-items:flex-start;flex-direction:column}.catalog #catTabs{flex-wrap:wrap}.catalog .cat-sub{display:none}.catalog .cat-filter{margin:8px 0}}
+@media(max-width:670px){.catalog td:nth-child(4){grid-column:1/-1}.catalog td:last-child{grid-column:2/-1}.catalog .cat-nav select{width:100%}.catalog .cat-links{display:none}.catalog .cat-top{gap:2px}.catalog .cat-brand{display:none}}
+
+.catalog .trial-new{font:600 10px 'Segoe UI',sans-serif;color:#246ab0;padding:2px 6px;background:#e9f4fe;border-radius:4px;width:fit-content;margin-top:3px}
+dialog.catalog:not([open]){display:none}

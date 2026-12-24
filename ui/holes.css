@@ -1,0 +1,42 @@
+dialog.hole-wiz{width:min(870px,96vw);padding:0;background:#fff;color:#263e53;max-height:96vh;overflow:auto;border:1px solid #a1b4c4;border-radius:6px;box-shadow:0 14px 56px #20374c50}
+dialog.hole-wiz form{padding:0;display:grid;grid-template-columns:minmax(330px,1fr) 306px}
+.hole-wiz .hw-top,.hole-wiz .hw-foot,.hole-wiz .hw-type{display:flex;align-items:center;gap:8px;grid-column:1/-1}
+.hw-top{height:48px;padding:0 16px;border-bottom:1px solid #cad5df;color:#184a73;font-size:15px}
+.hw-top span{font-size:12px;color:#5e7386;margin:0 10px 0 auto}
+.hw-type{padding:9px 15px;border-bottom:1px solid #c4d1dc;background:#f1f5fa}
+.hole-wiz button{padding:0 10px;color:#254d71;border:1px solid #bbcbd7;background:#fff;height:31px;font-size:12px}
+.hole-wiz button.active{border-color:#5997c9;background:#dcefff;color:#104e85}
+.hole-wiz button.primary{background:#145e9f;color:white;border-color:#155691}
+.hw-left{background:#e9f0f6;display:grid;grid-template-rows:minmax(180px,1fr) auto auto;padding:14px;min-width:0;gap:9px}
+.hw-map,.hw-section{background:#fff;border:1px solid #bdcddc;border-radius:4px;display:flex;align-items:center;justify-content:center}
+.hw-map{position:relative;background-color:#fafdff}
+.hw-map svg{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.hw-map svg [data-index]{cursor:pointer}
+.hw-tip{font-size:11.5px;line-height:1.4;color:#3c5b78}
+.hw-section svg{height:116px;max-width:100%;width:100%}
+.hw-right{padding:0 15px;border-left:1px solid #c1cfdb}
+.hw-group{padding:15px 0}
+.hw-group h3{margin:0 0 11px;color:#225886;font-size:11px}
+.hw-group+.hw-group{border-top:1px solid #d5dfe8}
+.hw-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 10px}
+.hw-fields .field{gap:5px;color:#4b6276}
+.hw-fields select,.hw-fields .num,.hw-line select{height:31px;font-size:12px}
+.hw-fields select,.hw-line select{padding:0 4px;background:white;color:#294a64}
+.hw-line{display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.hw-line button,.hw-top button{width:32px;flex-shrink:0}
+.hw-group>button{margin-top:12px;width:100%;height:28px}
+.hw-foot{padding:12px 15px;border-top:1px solid #cbd5df}
+.hw-foot [role=status]{margin-right:auto;font-size:12px;line-height:1.35}
+.hw-error{color:#a6311a}
+.hw-foot button{min-width:85px}
+@media(max-height:670px){.hw-group{padding:10px 0}.hw-fields{gap:7px}.hw-section svg{height:92px}.hw-top{height:40px}.hw-type,.hw-foot{padding:7px 14px}.hw-left{padding:10px}}
+.hole-wiz .hw-type{flex-wrap:wrap}
+.hole-wiz .hw-type label{margin-left:auto;font-size:12px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.hole-wiz .hw-type select{height:31px;width:108px;background:#fff;color:#274663;font-size:12px}
+.hole-wiz .hw-map canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;background:#fff}
+.hole-wiz .hw-right{max-height:calc(96vh - 174px);overflow:auto;scrollbar-width:thin}
+.hole-wiz .hw-right [hidden],.hole-wiz canvas[hidden]{display:none}
+.hole-wiz .hw-foot button{flex-shrink:0}
+.hole-wiz .hw-clearance{grid-column:1/-1;color:#32577b;font-size:11px;line-height:1.4}
+.hole-wiz .hw-fields input:read-only{color:#135385;background:#e7f1fa}
+@media(max-width:780px){.hole-wiz .hw-type label{margin-left:0}.hole-wiz .hw-type button{font-size:11px;padding:0 6px}}

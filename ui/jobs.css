@@ -1,0 +1,43 @@
+#modal:has(#jobPlanner){width:min(864px,97vw);overflow:auto}
+#jobPlanner{padding:14px 16px;background:#f7f9fb;color:#203a53}
+#jobPlanner .job-cols{display:grid;grid-template-columns:minmax(290px,45fr) minmax(315px,55fr);gap:14px}
+#jobPlanner .job-queue,#jobPlanner .job-form{display:flex;flex-direction:column;border:1px solid #cbd6e1;border-radius:6px;background:white;padding:13px 14px;margin:0}
+#jobPlanner .job-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+#jobPlanner .job-head h3{font-size:12px;color:#294c6a;margin:0}
+#jobCount{font:11px DM,monospace;color:#50647b}
+#jobPlanner .job-list{min-height:126px;max-height:clamp(135px,28vh,260px);overflow:auto;flex:1;background:#f7f9fc;border:1px solid #d7e0ea;border-radius:5px;padding:4px}
+#jobPlanner .job-list button{display:flex;width:100%;align-items:center;justify-content:flex-start;gap:9px;text-align:left;height:51px;padding:0 9px}
+#jobPlanner .job-list button span{font:11px DM;color:#415f79}
+#jobPlanner .job-list button div{min-width:0;flex:1}
+#jobPlanner .job-list button b,#jobPlanner .job-list button small{display:block;overflow:hidden;text-overflow:ellipsis}
+#jobPlanner .job-list button b{font-size:12px;margin-bottom:3px}
+#jobPlanner .job-list button small{font-size:11px;color:#465f76}
+#jobPlanner .job-list button.active i{color:#006bb4}
+#jobPlanner .job-tools{display:flex;align-items:center;gap:6px;margin:8px 0}
+#jobPlanner .job-tools button{flex:1;padding:0 7px;height:30px}
+#jobPlanner [data-job=up] svg{transform:rotate(180deg)}
+#jobPlanner [data-job=remove]{color:#9c352e}
+#jobPlanner [data-job=suggest]{font-size:12px;height:32px}
+#jobPlanner .job-total{margin-top:auto;font-size:12px}
+#jobPlanner .job-form .fields{gap:10px}
+#jobPlanner .job-form select,#jobPlanner .job-form .num{height:32px}
+#jobPlanner .job-form .field{gap:4px}
+#jobPlanner .job-form .detail{margin-top:11px;line-height:1.5;color:#4d6173}
+#jobPlanner .job-mismatch:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:6px 9px;background:#fff3da;color:#714214;border:1px solid #dec69a;border-radius:5px;font-size:12px}
+#jobPlanner .job-result{color:#125d39;font-size:12px;padding-top:10px;line-height:1.4}
+#jobPlanner .job-result.bad{color:#a72c26}
+#jobPlanner .job-note{color:#78481a;font-size:11px;line-height:1.55;padding:3px 0 11px}
+#jobPlanner .job-actions{display:flex;align-items:center;gap:7px;border-top:1px solid #d4deea;padding-top:12px}
+#jobPlanner .job-actions span{flex:1}
+#jobPlanner .job-actions button,#jobPlanner .job-mismatch button{font-size:12px}
+@media(max-height:720px){
+ #jobPlanner .job-form .fields{gap:6px 9px}
+ #jobPlanner .job-form select,#jobPlanner .job-form .num{height:29px}
+ #jobPlanner .job-head{margin-bottom:6px}
+ #jobPlanner .job-queue,#jobPlanner .job-form{padding:10px}
+ #jobPlanner .job-total .kv{margin-top:5px}
+}
+@media(max-width:740px){
+ #jobPlanner .job-cols{grid-template-columns:1fr}
+ #jobPlanner .job-actions{flex-wrap:wrap}
+}

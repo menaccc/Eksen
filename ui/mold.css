@@ -1,0 +1,25 @@
+#modal:has(#moldForm){width:min(960px,96vw);max-height:95vh;overflow:auto}
+#moldForm{color:#233f5a;padding:10px 15px 14px}
+#moldForm [hidden]{display:none!important}
+#moldForm .ml-commands,.ml-actions,.ml-legend,.ml-reverse{display:flex;align-items:center;gap:7px}
+#moldForm .ml-commands{border-bottom:1px solid #dbe3ee;margin-bottom:12px;flex-wrap:wrap;padding-bottom:8px}
+#moldForm .ml-commands button{padding:0 13px}
+#moldForm .ml-commands .active{background:#e2f0fd;color:#115d9b;border:1px solid #b4cee9}
+#moldForm .ml-main{display:grid;grid-template-columns:1fr minmax(284px,35%);gap:14px;min-height:385px}
+#moldForm .ml-stage{position:relative;border:1px solid #ccd9e6;border-radius:6px;overflow:hidden;min-height:320px;background:white}
+#mlView,#mlLine,#mlLine svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#mlState{position:absolute;top:10px;left:10px;background:#ffffffdf;border:1px solid #d2e0ec;border-radius:5px;padding:6px 10px;font-size:12px;pointer-events:none}
+#moldForm .ml-props{font-size:12px;overflow:auto;max-height:65vh;padding-right:8px}
+#moldForm .fields{gap:8px 10px;margin-bottom:10px}
+#moldForm .num,#moldForm select{height:31px}
+#moldForm .ml-note{font-size:12px;color:#4a6076;line-height:1.5;margin:10px 0}
+#moldForm .ml-reverse{margin-top:17px}
+#mlResults{border-top:1px solid #d3deeb;margin-top:14px}
+#moldForm .ml-legend{margin-top:12px;font-size:12px}
+#moldForm .ml-legend i{height:12px;width:12px;border-radius:3px}
+#moldForm .ml-legend b{margin-left:auto}
+#moldForm .ml-actions{margin-top:14px;border-top:1px solid #d3deeb;padding-top:12px}
+#moldForm .ml-actions button{padding:0 14px}
+#mlInfo{font-size:11px;color:#445a73;margin-right:auto}
+#moldForm .err:empty{display:none}
+@media(max-width:700px){#moldForm .ml-main{grid-template-columns:1fr}#moldForm .ml-actions{flex-wrap:wrap}#mlInfo{width:100%}}

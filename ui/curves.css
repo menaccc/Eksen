@@ -1,0 +1,20 @@
+#modal:has(#curveForm){width:min(970px,96vw);max-height:94vh}
+#curveForm{padding:0;display:grid;grid-template-columns:minmax(290px,340px) minmax(0,1fr);height:min(77vh,680px);color:#244760}
+.curve-editor,.curve-preview{display:flex;flex-direction:column;gap:12px;overflow:auto;padding:15px 17px}
+.curve-editor{background:#f5f8fb;border-right:1px solid #cdd9e5}
+#curveForm [hidden]{display:none!important}
+#curveForm h3{margin:0 0 8px;color:#325879;letter-spacing:.03em}
+#curveForm .fields{gap:10px}
+#curveForm .curve-row,#curveForm .curve-directions{display:flex;flex-wrap:wrap;gap:7px}
+#curveForm .curve-row button,#curveForm .curve-directions button{background:#f1f6fb;color:#165387;border:1px solid #c1d2e1;justify-content:center;font-size:12px;height:32px;flex:auto}
+#curveForm button:hover:not(:disabled):not(.primary){background:#deeefa}
+#curveForm .curve-stage{flex:1;min-height:215px;position:relative;border:1px solid #d1dde8;border-radius:5px}
+#curveCanvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab}
+#curveForm .curve-directions{position:absolute;right:5px;top:5px;gap:4px}
+#curveForm .curve-directions button{font-size:11px;height:26px;padding:0 8px}
+#curveForm .primary{min-height:34px;justify-content:center}
+#curveForm textarea{padding:8px;background:#fff;color:#1b4060;border-radius:4px;border:1px solid #b4c7d6;font:12px/1.45 DM,monospace;resize:vertical;margin-bottom:6px;min-height:78px}
+#curveForm .kv{margin:5px 0}
+#curveForm .err{margin:0}
+#curveForm [data-part=planes] .field+.field{margin-top:10px}
+@media(max-width:680px){#curveForm{grid-template-columns:1fr;height:auto}.curve-editor,.curve-preview{overflow:visible}.curve-preview{padding:10px}.curve-stage{height:270px}}

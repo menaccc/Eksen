@@ -1,0 +1,37 @@
+#tools {gap:2px}
+#tools button {padding:0 9px}
+#tools b {margin:0 6px}
+#tools svg {width:18px;height:18px}
+#tools i[data-i=sketch],.node i[data-i=extrude],.node i[data-i=revolve]{color:var(--c)}
+#tools i[data-i=fillet],#tools i[data-i=chamfer],.node i[data-i=fillet],.node i[data-i=chamfer]{color:#bab5ec}
+#project{max-width:min(20vw,calc(50vw - 333px))}
+#tools .solo{padding:0 6px}
+#tools button.secondary{color:#b3f5e5;border-color:#40635f;background:#1d3538}
+#tools button[data-do=component-delete] i{color:#eca093}
+.topcard div{min-width:0}
+.topcard b,.conflicts div{overflow-wrap:anywhere}
+#edges{display:flex;flex-wrap:wrap;gap:5px;margin-top:13px;max-height:155px;overflow:auto}
+#edges button {color:#7ce2c0;background:#213f40;font-size:12px;padding:0 8px;height:27px}
+#edges button svg{width:12px;height:12px}
+#edgeTry{margin-top:14px}
+#place{border:0;margin:15px 0 0;padding:0;min-inline-size:0}
+#place:disabled{opacity:.55}
+#relation>.field,#relation>.fields{margin-top:12px}
+.axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.axes input{font-size:12px;padding-left:6px}
+.axes span{font-size:10px;padding:0 5px 0 1px}
+#free h3{margin:18px 0 10px}
+#distance{width:clamp(110px,15vw,250px)}
+#distanceLabel{min-width:56px;text-align:right;font:12px DM}
+.conflicts{font-size:12px;color:#f7b297;max-height:200px;overflow:auto}
+.conflicts div+div{margin-top:12px}
+.conflicts strong{display:block;font:12px DM;margin-top:5px}
+.clearance{color:var(--c);display:flex;align-items:center;gap:6px}
+#left .footblock strong{white-space:normal;text-align:right}
+#left .part i[data-i=assembly]{color:var(--c)}
+#right .actions button{white-space:normal}
+#right .topcard small{font:12px Inter}
+button.limited{opacity:.59}
+@media(max-width:1220px){#tools button{padding:0 6px;gap:6px;font-size:12px}#tools b{margin:0 4px}#tools svg{width:16px;height:16px}#tools {padding:0 8px}nav button{min-width:94px}#project{max-width:18vw}.brand{padding-right:9px}}
+@media(max-width:1070px){#tools .nomobile{display:none}#tools button{padding:0 5px}nav button{min-width:85px}#project{max-width:calc(50vw - 293px)}}
+@media(max-width:950px){#tools button{font-size:11.5px;gap:3px;padding:0 4px}#tools b{margin:0 1px}#tools svg{width:15px;height:15px}#tools .solo{padding:0 3px}nav button{min-width:76px;padding:0 7px;font-size:12px}}

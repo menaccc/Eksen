@@ -1,0 +1,8 @@
+.chat26{width:min(690px,78vw)}
+.chat26 textarea{box-sizing:border-box;width:100%;resize:vertical}
+#chat26Canvas{display:block;width:100%;height:min(27vh,240px);background:#fff;border:1px solid #cad8e3;touch-action:none}
+#chat26Canvas[hidden],#chat26Canvas[hidden]+.actions{display:none}
+#chat26History{display:grid;gap:5px;max-height:115px;overflow:auto}
+#chat26History>div{max-width:93%;justify-self:start;background:#ecf4f6;border-radius:9px;padding:5px 9px;color:#193e48}
+#chat26History>div[data-side=user]{justify-self:end;background:#e2ebff;color:#173761}
+#chat26History p{margin:0;white-space:pre-wrap}

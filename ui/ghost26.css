@@ -1,0 +1,5 @@
+#tools button.ghost26Toggle[aria-pressed=true]{background:#e4f3ff;border-color:#8ec4e5;color:#0b528b}
+#tools button.ghost26Toggle span{white-space:normal;max-width:76px}
+#tools button.ghost26Clear[hidden]{display:none}
+#right .mateEditor26 label.ghost26Field{display:flex;align-items:center;gap:7px;padding:5px 0;margin:4px 0 10px;font-size:12px;line-height:1.45;color:#37516c;cursor:pointer}
+#right .mateEditor26 label.ghost26Field input{flex:none;margin:0;width:15px;height:15px;accent-color:#146bbd}

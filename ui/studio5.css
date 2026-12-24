@@ -1,0 +1,39 @@
+#band #modes button{min-width:76px;padding:0 14px;font-size:12px}
+#band #modes button[data-do="tab-doc"]{color:#135ea5;font-weight:600;min-width:65px}
+#band #modes [data-do=catalog]{margin-left:auto}
+#tools{scrollbar-width:thin}
+#tools button{padding-left:6px;padding-right:6px}
+@media(max-width:1140px){#band #modes button{min-width:0;font-size:11px;padding:0 9px}#band #modes{padding:0 5px}}
+#modal:has(#inspectForm){width:min(520px,96vw);overflow:auto}
+#inspectData{user-select:text}
+#inspectData:not(:empty){border-top:1px solid #d0dce7;padding-top:10px;margin-top:10px}
+#inspectData strong{overflow-wrap:anywhere;white-space:normal;text-align:right}
+#inspectData h3{margin-top:15px}
+.inspectPreview{width:100%;height:190px;min-width:0;border:1px solid #d0dce7;background:white}
+#tools:has(>button:nth-of-type(16)) button{min-width:53px;padding-inline:5px}
+#tools:has(>button:nth-of-type(16)) b{margin-inline:4px}
+#recognized{padding:16px;max-height:72vh;overflow:auto}
+#recognized p{line-height:1.5}
+#modal:has(#recognized){width:min(460px,96vw)}
+#right [data-do="recognize"]{display:flex;width:100%;margin-top:8px;justify-content:center}
+@media(max-width:1250px){#tools:has(>button:nth-of-type(16)) button{min-width:47px;padding-inline:3px;font-size:11px}}
+#band #modes button[hidden]{display:none}
+#shortcuts{width:30px;justify-content:center;padding:4px}
+#modal:has(#bindings){width:min(560px,96vw);max-height:94vh;overflow:auto}
+#bindings{padding:10px 18px 15px}
+#bindings h3{margin:8px 0 10px}
+#bindings .fields,.tabChoices{display:grid;gap:9px;grid-template-columns:1fr 1fr;margin-bottom:18px}
+.tabChoices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tabChoices label,.bind{display:flex;align-items:center;gap:7px;min-width:0}
+.bind select{min-width:0;width:100%;height:29px}
+.bind kbd{min-width:21px;text-align:center;border:1px solid #c4d0db;border-radius:3px;line-height:24px;background:#f5f9fc}
+#bindings p{font-size:12px;color:#47647b}
+body[data-mode=cam] #left .ops{gap:3px;padding:7px 10px}
+body[data-mode=cam] #left .ops button{min-height:37px;padding-block:5px}
+@media(max-height:810px){
+ body[data-mode=cam] #left .ops button{height:37px}
+ body[data-mode=cam] #left .ops button span{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;width:100%}
+ body[data-mode=cam] #left .ops button span small{font-size:10px}
+ body[data-mode=cam] #left .pane,body[data-mode=cam] #left .footblock{padding-block:8px}
+}
+@media(max-width:1280px){#band #modes button{padding-inline:8px;min-width:0}}

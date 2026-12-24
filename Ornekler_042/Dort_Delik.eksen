@@ -1,0 +1,52 @@
+{
+  "name": "Dört delik",
+  "version": 8,
+  "documentId30": "a74e630368884148913be292b3523201",
+  "model": {
+    "stock": {
+      "type": "rect",
+      "t": 6.0,
+      "w": 80.0,
+      "h": 50.0,
+      "r": 0.0
+    },
+    "features": [
+      {
+        "id": "hole0",
+        "type": "hole",
+        "through": true,
+        "depth": 6.0,
+        "x": -25.0,
+        "y": 15.0,
+        "d": 5.0
+      },
+      {
+        "id": "hole1",
+        "type": "hole",
+        "through": true,
+        "depth": 6.0,
+        "x": 25.0,
+        "y": 15.0,
+        "d": 5.0
+      },
+      {
+        "id": "hole2",
+        "type": "hole",
+        "through": true,
+        "depth": 6.0,
+        "x": -25.0,
+        "y": -15.0,
+        "d": 5.0
+      },
+      {
+        "id": "hole3",
+        "type": "hole",
+        "through": true,
+        "depth": 6.0,
+        "x": 25.0,
+        "y": -15.0,
+        "d": 5.0
+      }
+    ]
+  }
+}

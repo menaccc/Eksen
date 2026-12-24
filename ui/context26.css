@@ -1,0 +1,17 @@
+#tools button.contextPrimary,#right .flowActions button.contextPrimary{background:#e6f3ff;color:#08558d;border-color:#afcfe8}
+#tools button.contextPrimary:hover,#right .flowActions button.contextPrimary:hover{background:#d1ebff}
+#right .sourceLinks{display:grid;gap:5px;border-top:1px solid #dde5ed;margin-top:15px;padding:10px 0}
+#right .sourceLinks .detail{margin:2px 0 5px}
+#right .sourceLinks button{width:100%;justify-content:flex-start;height:auto;min-height:32px;text-align:left;overflow-wrap:anywhere}
+#right .sourceLinks .unlink{font-size:11px;min-height:26px;color:#5b6877;border:none;background:transparent}
+#right .moveHint{margin:0 13px 3px;line-height:1.5;color:#386488}
+#right .moveHint button{width:100%;justify-content:space-between;gap:6px;color:#0a5488;background:#eaf5ff;border-color:#c0d9ed;margin-block:6px}
+#right .inlineTools #conEditor{padding:10px}
+#right .inlineTools #conEditor .con-main{display:flex;flex-direction:column;gap:14px}
+#right .inlineTools #conEditor .con-actions{flex-wrap:wrap}
+#right .inlineTools #conEditor #conSvg{height:auto;width:100%;min-height:135px;max-height:26vh}
+#right .inlineTools #conEditor .con-actions button{white-space:normal;height:auto;min-height:30px}
+#right .inlineTools #form-plane{padding:14px}
+#right .inlineTools #planeCanvas9{max-width:100%;width:100%;min-height:160px}
+#selection9 button[data-do]{color:#07558a;background:#eaf5ff;gap:3px;display:inline-flex;align-items:center}
+#selection9 button[data-do] svg{width:15px;height:15px}

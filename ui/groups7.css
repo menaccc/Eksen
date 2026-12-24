@@ -1,0 +1,32 @@
+.tree .subHead{width:100%;height:29px;padding:0 7px;display:flex;align-items:center;gap:6px;border:1px solid #d0dfed;background:#eff6fd;color:#1d4b70;font-size:12.5px;margin-top:5px}
+.tree .subHead small{margin-left:auto;white-space:nowrap;font-size:10px}
+.tree .subBranch{margin-top:2px}
+.tree .subLink{font-size:11.5px;color:#216495;background:#f4f9ff;margin:8px 0}
+#modal:has(.subForm){width:min(530px,96vw)}
+.subForm{display:grid;gap:12px;min-width:0}
+.subForm .subPair{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.subForm .subTools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.subForm .subTools strong{margin-right:auto;color:#213e56;font-size:13px}
+.subForm .subTools button{min-height:28px;font-size:12px;padding:4px 8px}
+.subForm button[hidden]{display:none}
+.subForm .asm-check{border:1px solid #d5dfe8;border-radius:4px;max-height:28vh;gap:0}
+.subForm .asm-check label{padding:7px 9px;overflow-wrap:anywhere}
+.subForm .asm-check label+label{border-top:1px solid #e6ecf2}
+.subForm .asm-check label:has(:checked),.subForm .subOn{background:#eaf5ff;color:#153f63}
+.subForm .asm-check label:has(:disabled){color:#687a8b}
+.subForm .err:empty{display:none}
+.subForm p,.subForm #subCount{margin:0;font-size:12px;line-height:1.45;color:#425c70}
+.subForm input{max-width:100%;accent-color:#1972b0}
+.subForm input:is([type=search],[type=text]){color:#143654;border:1px solid #b9c9d8;border-radius:4px;padding:6px 9px;height:33px;min-width:0}
+.subForm .axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.subForm .subTable{border:1px solid #d6e1eb;max-height:37vh;overflow:auto}
+.subTable table{font-size:12px;text-align:left;border-collapse:collapse;width:100%}
+.subTable th,.subTable td{padding:7px;border-bottom:1px solid #e0e9f0}
+.subTable th{background:#eff5fa;position:sticky;top:0;font-weight:600;color:#3b566e}
+.subTable :is(th,td):first-child{text-align:center;width:61px}
+.subTable :is(th,td):nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+.subTable td:nth-child(2){overflow-wrap:anywhere}
+.subTable small{display:block;color:#5e7387;overflow-wrap:anywhere;font-size:11px}
+#modal .subForm p{color:#425c70}
+.subForm [hidden]{display:none}
+.subForm textarea{font:12px DM,monospace;border:1px solid #b9c9d8;border-radius:4px;padding:7px;resize:vertical}

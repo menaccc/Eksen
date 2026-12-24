@@ -1,0 +1,10 @@
+#stage #directDrag,#stage #dragValue,#stage #dragShaft{position:absolute;z-index:2;user-select:none}
+#stage #directDrag[hidden],#stage #dragValue[hidden],#stage #dragShaft[hidden]{display:none!important}
+#stage #directDrag{margin:0;padding:0;transform:translate(-50%,-50%);display:grid;place-items:center;width:31px;height:31px;border:2px solid white;border-radius:50%;color:white;background:#0879bc;box-shadow:0 1px 5px #0f2c4e47;cursor:grab;touch-action:none}
+#stage #directDrag svg{width:20px;height:20px;transform:rotate(var(--angle));pointer-events:none}
+#stage #directDrag:hover,#stage #directDrag:focus-visible{background:#075292;outline:3px solid #4fafe969}
+#stage #directDrag.dragging{background:#005b96;cursor:grabbing}
+#stage #dragShaft{pointer-events:none;transform-origin:0 50%;height:2px;background:#0879bc;box-shadow:0 0 0 1px #ffffffd9}
+#stage #dragShaft:before{content:"";position:absolute;width:6px;height:6px;border-radius:50%;border:1.5px solid white;background:#0879bc;transform:translate(-50%,-40%)}
+#stage #dragValue{pointer-events:none;color:#07548c;font:600 12px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:16px;padding:5px 9px;border-radius:6px;background:#fffffff7;border:1px solid #9bc4dc;box-shadow:0 2px 5px #163d5a16}
+#stage #dragValue.invalid{border-color:#df938b;color:#a72f21;background:#fff5f4}

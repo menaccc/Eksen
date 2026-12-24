@@ -1,0 +1,12 @@
+#right .flowPanel,#right .flowActions{display:grid;gap:9px}
+#right .flowPanel h3,#right .flowActions h3{margin:8px 0 2px;font-size:12px;font-weight:600;color:#53677b}
+#right .flowPlanes,#right .flowShapes{display:grid;gap:5px}
+#right .flowPlanes{grid-template-columns:repeat(3,1fr);margin:0 0 5px}
+#right .flowShapes{grid-template-columns:repeat(2,minmax(0,1fr))}
+#right .flowPlanes button.active{border-color:#58a3da;background:#e9f5ff;color:#075a98}
+#right .flowShapes button{flex-direction:column;gap:7px;height:65px;min-width:0;font-size:12px}
+#right .flowShapes svg{width:21px;height:21px;color:#2c79b6}
+#right .flowActions{gap:6px;margin:6px 0 14px}
+#right .flowActions button{justify-content:flex-start;padding:0 12px;min-height:35px}
+#right .flowActions svg{color:#2872ad}
+#right .flowPanel .detail{line-height:1.55}

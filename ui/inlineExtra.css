@@ -1,0 +1,51 @@
+/* Inline model tools share one scroll area and leave the part visible. */
+#right .inlineTools #member-form,
+#right .inlineTools #lfEditor,
+#right .inlineTools #hwEditor{
+ padding:10px 13px 0;color:#243f59;min-width:0
+}
+#right .inlineTools details{font-size:12px;min-width:0}
+#right .inlineTools summary{color:#315574;cursor:pointer;padding:8px 0;font-weight:600}
+#right .inlineTools summary:focus-visible{outline:2px solid #4f97d9;outline-offset:-1px}
+#right #member-form .member-status,
+#right #lfEditor .lf-overview{
+ display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ padding:7px 9px;border-radius:5px;margin-bottom:12px;
+ background:#eaf3fa;border:1px solid #d1e3f0;color:#285276;font-size:12px;line-height:1.4
+}
+#right #member-form .member-columns{grid-template-columns:minmax(0,1fr);gap:10px}
+#right #member-form .member-length .field{min-width:0}
+#right #member-form .member-preview svg{max-height:295px}
+#right #member-form .member-xyz .num span{padding:0 4px}
+#right #lfEditor #lfStatus,#right #lfEditor #lfPlane{position:static;padding:0;border:0;background:none;color:inherit}
+#right #lfEditor .lf-section{background:white}
+#right #lfEditor .lf-panel{overflow:visible;max-height:none;padding:0;scrollbar-gutter:auto}
+#right #lfEditor .lf-toolbar{top:41px;background:#f8fafc;flex-wrap:wrap}
+#right #lfEditor .lf-rect{grid-template-columns:repeat(2,minmax(0,1fr))}
+#right #lfEditor .lf-three .num span,#right #lfEditor .lf-rect .num span{padding:0 4px}
+#right #lfEditor .lf-sizes{grid-template-columns:minmax(95px,1fr) minmax(0,1.62fr)}
+#right #lfEditor .lf-row button{min-width:0;min-height:0;padding:0}
+#right #hwEditor .hw-type{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 0 9px;background:transparent;border:0}
+#right #hwEditor .hw-type button{padding:2px 4px;min-width:0}
+#right #hwEditor .hw-type label{grid-column:1/-1;margin:0;justify-content:space-between}
+#right #hwEditor .hw-type select{width:65%}
+#right #hwEditor .hw-left{border-radius:6px;padding:8px;gap:5px;grid-template-rows:clamp(132px,21vh,225px) auto auto}
+#right #hwEditor .hw-map{min-width:0}
+#right #hwEditor .hw-tip{font-size:12px}
+#right #hwEditor .hw-section svg{height:auto}
+#right #hwEditor summary{padding:3px 0}
+#right #hwEditor .hw-right{overflow:visible;max-height:none;padding:0;border:0}
+#right #hwEditor .hw-group{padding:10px 0}
+#right #hwEditor .hw-group h3{margin:0 0 8px}
+#right #hwEditor .hw-line select{min-width:0;flex:1}
+#right #hwEditor .hw-foot{gap:6px;justify-content:flex-end;padding-inline:0;background:#f8fafc}
+#right #hwEditor .hw-foot [role=status]{flex-basis:100%;overflow-wrap:anywhere}
+#right #hwEditor .hw-foot button{flex:1;min-width:0;padding:5px 7px;white-space:nowrap}
+#right #hwEditor .hw-foot [data-hw=preview]{flex:1.2}
+@media(max-width:930px){
+ #right #lfEditor .lf-sizes{grid-template-columns:minmax(0,1fr)}
+ #right #lfEditor .lf-three .num span,#right #member-form .member-xyz .num span{display:none}
+ #right #member-form .member-dir button{min-width:28px;padding-inline:6px}
+ #right #lfEditor .lf-position.lf-three{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #right #hwEditor .hw-foot button{padding:4px;font-size:11px}
+}

@@ -1,0 +1,28 @@
+#right #threadSeed,#right #threadEdit{padding:11px 14px 0;overflow:visible}
+#right #threadEdit .th-body{display:flex;flex-direction:column;gap:12px}
+#right #threadEdit .th-stage{min-height:clamp(164px,26vh,255px)}
+#right #threadEdit .th-parameters{overflow:visible;max-height:none;min-width:0;padding:0}
+#right #threadEdit .th-confirm{display:flex;align-items:flex-start;gap:7px;margin-top:11px;color:#844b17;font-size:12px;line-height:1.5}
+#right #threadSeed .actions .primary,#right #threadEdit .actions .primary{flex:auto}
+#right #threadEdit .th-stage span,#right #threadEdit .th-stage output{max-width:calc(100% - 20px);overflow-wrap:anywhere}
+#threadEdit .th-stage{position:relative;min-height:260px;background:#fff;border:1px solid #c8d6e3;border-radius:6px;overflow:hidden}
+#thView{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#threadEdit .th-stage span,#threadEdit .th-stage output{position:absolute;background:#f6faffeb;color:#23537e;border-radius:4px;border:1px solid #d2e3f0;padding:5px 9px;pointer-events:none;font-size:12px}
+#thMode{top:10px;left:10px}
+#thStatus{bottom:10px;right:10px}
+#threadEdit .th-parameters{overflow:auto;max-height:min(65vh,650px);padding-right:6px}
+#threadEdit .th-parameters .fields{gap:9px}
+#threadEdit .field select,#threadSeed .field select{max-width:100%;width:100%;text-overflow:ellipsis}
+#threadEdit .field,#threadSeed .field{min-width:0}
+#threadEdit .actions,#threadSeed .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:13px}
+#threadEdit .err:empty,#threadSeed .err:empty{display:none}
+#thNote{background:#f2f7fc;border-radius:6px;margin-top:10px;padding:7px 12px 8px}
+#thNote .kv{min-height:20px;margin:0}
+#thNote small{font-size:11px;color:#4d6579}
+#threadEdit p.detail,#threadSeed p.detail{margin:9px 0 0;font-size:11px;color:#465d72;line-height:1.4}
+@media(max-width:730px){
+ #threadEdit .th-body{display:flex;flex-direction:column;gap:10px}
+ #threadEdit .th-stage{min-height:175px;height:24vh}
+ #threadEdit .th-parameters{max-height:45vh}
+ #threadEdit .actions,#threadSeed .actions{flex-wrap:wrap}
+}

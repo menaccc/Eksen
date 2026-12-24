@@ -1,0 +1,50 @@
+{
+  "version": 8,
+  "name": "İki eskizli boş belge",
+  "model": {
+    "sketchOnly": true,
+    "draftSketches": [
+      {
+        "id": "@dtaban",
+        "name": "Taban konturu",
+        "spec": {
+          "profile": {
+            "type": "polygon",
+            "points": [
+              [
+                -30,
+                -20
+              ],
+              [
+                30,
+                -20
+              ],
+              [
+                30,
+                20
+              ],
+              [
+                -30,
+                20
+              ]
+            ]
+          },
+          "z": 0
+        }
+      },
+      {
+        "id": "@ddelik",
+        "name": "Kesme profili",
+        "spec": {
+          "profile": {
+            "type": "circle",
+            "x": 12,
+            "y": 8,
+            "r": 3
+          },
+          "z": 0
+        }
+      }
+    ]
+  }
+}

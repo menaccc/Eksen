@@ -1,0 +1,33 @@
+#modal:has(#qcEditor){width:min(1260px,97vw);max-height:96vh;overflow:auto}
+#qcEditor{padding:0;display:flex;flex-direction:column;color:#23415d;height:min(760px,85vh);font-size:12px}
+#qcEditor :is(input,button){padding:4px 7px;border-radius:4px;border:1px solid #b5c8da;height:30px;min-width:0}
+#qcEditor button:not(.primary){background:#f5f9fe;color:#235e8b}
+#qcEditor button:not(.primary):hover{background:#e0f0ff}
+#qcEditor input{background:white;color:#213d53}
+#qcEditor label{display:grid;gap:4px;min-width:0}
+.qcInfo,.qcButtons,.qcPager,.qcLimit{display:flex;gap:10px;align-items:center}
+.qcInfo,.qcButtons{padding:10px 14px;flex-shrink:0;background:#fafcfe}
+.qcInfo{border-bottom:1px solid #c4d5e3}
+.qcInfo label:first-child,.qcInfo label:nth-child(2){flex:1}
+.qcButtons{border-top:1px solid #c4d5e3}
+#qcFeedback{flex:1;color:#a13620}
+.qcBody{display:grid;grid-template-columns:36% minmax(0,1fr);min-height:0;flex:1}
+.qcBody section{padding:13px;overflow:auto;background:#f4f7fa}
+#qcSketch svg{display:block;background:white;border:1px solid #c9d7e6;width:100%;max-height:40vh}
+#qcSketch g[data-qgroup]{cursor:pointer}
+.qcPager{justify-content:space-between;margin:9px 0 16px}
+.qcLimit{align-items:end}
+.qcLimit input{max-width:112px}
+#qcEditor small,#qcResult,#qcDetail{display:block;line-height:1.55;margin:12px 0;font-size:12px}
+.qcTable{overflow:auto;min-height:0}
+.qcTable table{border-spacing:0;width:100%;font-size:12px;text-align:right}
+.qcTable th,.qcTable td{padding:5px 6px;border-bottom:1px solid #d6e1ed}
+.qcTable th{position:sticky;top:0;background:#e9f1f8;padding-block:12px;white-space:nowrap;z-index:1}
+.qcTable td:nth-child(2),.qcTable th:nth-child(2){text-align:left;white-space:nowrap}
+.qcTable td span{display:block;color:#5c7187;font-size:11px;margin-top:3px}
+.qcTable tr.active{background:#eaf4ff}
+#qcEditor td input{min-width:66px;width:100%;text-align:right;font-size:12px}
+#qcEditor [data-result="Ret"]{background:#fff0eb;border-color:#e47552}
+#qcEditor [data-result="Uygun"]{background:#ebfaee;border-color:#76ae83}
+#qcStale{display:flex;align-items:center;gap:12px;padding:8px 14px;color:#833e14;background:#fff1ce}
+#qcFirst{width:95px}

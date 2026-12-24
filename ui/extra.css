@@ -1,0 +1,6 @@
+.extra-panel .actions .secondary{flex:1}
+#extra-form .field select{width:100%;text-overflow:ellipsis}
+#extra-form .err:empty{display:none}
+#extra-form .actions .primary{flex:1}
+#extra-form .extra-check{display:flex;align-items:center;gap:8px;font-size:13px}
+#extra-form .extra-check input{accent-color:var(--c)}

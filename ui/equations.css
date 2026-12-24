@@ -1,0 +1,29 @@
+#modal:has(#equationForm){width:min(680px,94vw)}
+#equationForm{padding:18px 20px}
+#equationForm .eq-block+section{margin-top:21px;border-top:1px solid #d7e0ea;padding-top:14px}
+#equationForm .eq-block header{display:flex;align-items:center;justify-content:space-between;padding:0;background:none;border:none;height:auto;gap:8px;margin-bottom:12px}
+#equationForm h3{font-size:13px;text-transform:none;letter-spacing:0;color:#1f3b55;margin:0}
+#equationForm [data-add],#equationForm #eqCheck{background:#f3f7fc;border:1px solid #c8d7e6;color:#1d5585;border-radius:5px}
+#equationForm [data-add]{font-size:12px;height:29px;padding:0 10px}
+#equationForm .eq-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(76px,.46fr) 28px;gap:8px;align-items:center;margin:7px 0}
+#equationForm .eq-row input,#equationForm .eq-row select{min-width:0;width:100%;height:33px;padding:4px 8px;border:1px solid #bdccd9;border-radius:4px;background:white;color:#1f3b55;font-size:12px}
+#equationForm .eq-row input:focus,#equationForm .eq-row select:focus{border-color:#1266b4;outline:2px solid #d2e8fa}
+#equationForm .eq-row input,#equationForm output{font-family:DM,monospace}
+#equationForm output{text-align:right;color:#1c557b;font-size:12px;overflow-wrap:anywhere}
+#equationForm .eq-label{font-size:11px;color:#4c6680}
+#equationForm .eq-label span:last-child{text-align:right}
+#equationForm .eq-row button{height:28px;width:28px;padding:0;justify-content:center;color:#6f8298}
+#equationForm .eq-row button:hover{background:#fff0ea;color:#b3452b}
+#editor .eq-bound{background:#eff6ff;border-color:#a9c6de}
+#editor .eq-bound input[readonly]{background:transparent;color:#13528d;cursor:default}
+#editor .eq-badge{flex:none;padding:0 7px;height:100%;border-radius:0;background:#e0edfb;color:#155b9d;font:italic 600 13px system-ui}
+#editor .eq-badge:hover{background:#bee0ff}
+@media(max-width:550px){#equationForm{padding:12px}#equationForm .eq-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 56px 26px;gap:4px}}
+#equationForm .eq-off{display:inline-flex;align-items:center;gap:5px;color:#506781;font-size:11px;margin-top:5px}
+#equationForm .eq-off input{width:13px;height:13px;padding:0;margin:0}
+#equationForm .eq-help{margin-bottom:15px;color:#3e5870;font-size:12px}
+#equationForm .eq-help summary{cursor:pointer;color:#1569ac;font-weight:600}
+#equationForm .eq-help p{line-height:1.5}
+#equationForm .eq-row:has([name=off]){align-items:start}
+#equationForm .eq-row:has([name=off]) output{padding-top:8px}
+#equationForm .eq-row:has([name=off]:checked) [name=expr]{background:#f3f6f8;color:#68798a}

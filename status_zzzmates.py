@@ -1,0 +1,21 @@
+"""Assembly relationships and component operations introduced in 0.8."""
+status = {
+    'MAT-005': ('Kısmi', 'Gelişmiş ilişkiler → Teğet. Tam dış silindir ile sonsuz referans düzlemi arasında teğetlik ve ofset.'),
+    'MAT-009': ('Kısmi', 'Montaj ilişkisi → Ortala. Düzlemleri ve iki yüzün yerel sınır kutusu merkezlerini hizalar.'),
+    'MAT-010': ('Kısmi', 'Gelişmiş ilişkiler → Simetri. Bileşen merkezini ve yönünü X, Y veya Z eksenine dik düzleme göre yansıtır. Parça geometrisi korunur.'),
+    'MAT-011': ('Kısmi', 'Gelişmiş ilişkiler → Genişlik. İki paralel yüz çiftiyle merkezleme. Merkezden farkı açıklıkla sınırlı tutar.'),
+    'MAT-012': ('Kısmi', 'Gelişmiş ilişkiler → Yol. Referans parçanın yerel koordinatlarında kırık çizgi tanımla. İlerlemeyi Hareket etüdü ile sür.'),
+    'MAT-016': ('Kısmi', 'Gelişmiş ilişkiler → Dairesel kam ve takipçi. Z yönünde eksantrik silindirik kam ve X veya Y yönünde hareket eden silindirik takipçi.'),
+    'MAT-017': ('Kısmi', 'Gelişmiş ilişkiler → Yuva ve pim. İki yarım daire ve ortak düz yanaklı yuvada pim ilerlemesi, ofset ve dönüş.'),
+    'MAT-022': ('Kısmi', 'İlişkiler → Hareket bağlayıcısı → Kardan mafsalı. Girilen mil açısı ve fazla tek mafsalın açısal aktarımını hesaplar.'),
+    'MAT-025': ('Var', 'Montaj → Hızlı bağla. Önerilen yüz çiftini seçip önizle ve uygula.'),
+    'MAT-026': ('Kısmi', 'Hızlı bağla, uyumlu pim ve deliklerle düz yüz çiftlerini sıralar. Her bileşende tür başına ilk 100 yüz taranır.'),
+    'MAT-027': ('Kısmi', 'Gelişmiş ilişkiler → Manyetik bağlantı. Yayımlanan uyumlu referansları yakalama mesafesi içinde Uygula ile bağlar.'),
+    'MAT-028': ('Kısmi', 'İlişkiler → Referans yayımla. Montaj içinde bileşen başına bir düzlem veya kapalı silindir seç.'),
+    'MAT-033': ('Kısmi', 'Aynı yüzü otomatik bul. Numarası değişen düzlem veya silindir, kayıtlı yerel geometriyle tek eşleşme varsa yeniden bağlanır.'),
+    'MAT-034': ('Kısmi', 'İlişki döngüleri, uyumsuz yüzler ve sınır aşımları reddedilir. Bağımsız çelişki çözümleyici yok.'),
+    'MON-052': ('Kısmi', 'Bileşenler → Montajda kes → Döndürerek kes. İç ve dış yarıçap, başlangıç, uzunluk ve açı ile dikdörtgen profili döndür.'),
+    'MON-053': ('Kısmi', 'Bileşenler → Montaj pahı ve radyüsü → Eşit pah. Birden fazla parçanın kenarlarını seç. İşlem parça geçmişine eklenir.'),
+    'MON-054': ('Kısmi', 'Bileşenler → Montaj pahı ve radyüsü → Radyüs. Birden fazla parçanın kenarlarına sabit radyüs uygula.'),
+    'MON-057': ('Kısmi', 'İlişkiler → Hareket bağlayıcısı → Kayış ve zincir. İki bölüm çapı üzerinden dönme aktarımı. Fiziksel kayış veya zincir oluşturmaz.'),
+}

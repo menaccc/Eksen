@@ -1,0 +1,45 @@
+#modal:has(#conEditor){width:min(950px,97vw);max-height:96vh;overflow:auto}
+#conEditor .con-main{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+#conEditor .con-left,#conEditor .con-right{display:flex;flex-direction:column;gap:10px;min-width:0}
+#conEditor [hidden]{display:none!important}
+#conEditor .con-head,#conEditor .con-actions{display:flex;align-items:center;gap:8px}
+#conEditor .con-head{justify-content:space-between}
+#conEditor .con-head select{max-width:56%}
+#conEditor .con-actions button{flex:1;padding:5px 8px;white-space:nowrap;font-size:12px;background:#f5f8fa;border:1px solid #ccd7e1}
+#conEditor .con-actions button:enabled:hover{background:#dceaf9}
+#conDof{font-size:12px;color:#135f9f}
+#conDof.defined{color:#027847}
+#conEditor .fields{gap:9px;align-content:start}
+#conEditor .field{gap:5px;min-width:0}
+#conEditor .field.full{grid-column:1/-1}
+#conEditor select{min-width:0;height:32px}
+#conRefBox{display:flex;gap:6px;align-items:center;padding-top:16px}
+#conSvg{width:100%;flex:1;min-height:230px;background-color:white;background-image:radial-gradient(#dce4eb 1px,transparent 1px);background-size:18px 18px;border:1px solid #c9d4df;border-radius:5px}
+#conSvg .ce{color:#3e617f;cursor:pointer}
+#conSvg .ce line,#conSvg .ce circle{fill:none;stroke:currentColor;stroke-width:2.2}
+#conSvg .ce .hit{stroke:transparent;stroke-width:18}
+#conSvg .ce .dot{fill:currentColor;stroke:white;stroke-width:1}
+#conSvg .ce text{fill:currentColor;font:600 12px Inter,sans-serif;stroke:white;stroke-width:3px;paint-order:stroke}
+#conSvg .ce.activeA,#conEditor #conA{color:#1263c0}
+#conSvg .ce.activeB,#conEditor #conB{color:#b84c15}
+#conSvg .ce:hover{color:#00a390}
+#conRows{height:172px;overflow:auto;flex:1 1 172px;border:1px solid #ccd7e1;border-radius:5px}
+#conRows>small{display:block;margin:12px;color:#516880}
+#conRows button{display:flex;justify-content:space-between;width:100%;font-size:12px;padding:6px 8px;text-align:left;gap:8px;font-weight:400}
+#conRows button small{color:#5b748b}
+#conRows button.chosen{background:#e0efff}
+#conEditor #conAdd{background:#dfefff;color:#145b98}
+#conEditor #conDelete{color:#ac3829}
+#conEditor .actions{margin-top:12px;justify-content:flex-end}
+#conEditor .actions button{flex:none}
+#conClear{margin-right:auto}
+#conEditor .err:empty{display:none}
+#conEditor #conSmart[aria-pressed=true]{background:#dceaf9;color:#174d8f}
+#conReport{font-size:12px;color:#324b63;line-height:1.55;max-height:125px;overflow:auto}
+#conReport button{display:inline-block;margin:4px 4px 0 0;padding:4px 8px;background:#e4effc;color:#1b4f84;font-size:12px;height:auto}
+#conSvg .ce .dot.free-dof{fill:#cf561e;r:5px}
+@media(max-width:800px){#conEditor .con-main{grid-template-columns:1fr}#conSvg{height:240px;flex:none}}
+#conSvg .con-annot{color:#2362ae;cursor:pointer}
+#conSvg .con-annot.selected,#conSvg .con-annot:hover{color:#b84c15}
+#conSvg .con-annot text{fill:currentColor;stroke:white;stroke-width:5px;paint-order:stroke;text-anchor:middle;font:600 12px Inter,sans-serif}
+#conSvg .con-annot line{pointer-events:none;stroke:currentColor;stroke-width:.75px}

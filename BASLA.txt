@@ -1,0 +1,815 @@
+EKSEN 0.45 BETA  |  BÜYÜK STEP MONTAJLARI
+
+Başlarken
+Windows’ta arşivi tümüyle çıkar. Eksen.cmd dosyasını aç.
+İsteğe bağlı Eksen.exe başlatıcısını build-launcher.cmd ile derleyebilirsin.
+FreeCAD kurulu olmalı. Bu sürümdeki testlerde FreeCAD 26.3.0 kullanıldı.
+Açık bir sürüm varsa önce projeni kaydet, ardından yeni oturum aç.
+Pencere başlığında Eksen 0.45 Beta yazısını kontrol et.
+Eski FCStd veya NC çıktılarını otomatik olarak güncellemez. Önceki CAM
+işini kaynak modelden yeniden hesapla. NC çıktıları taslaktır.
+
+Büyük STEP montajları
+
+Ctrl+O ile .step veya .stp dosyasını seç ya da pencereye bırak. Dosyayı
+yalnız incelemek için Shift tuşunu basılı tutarak bırak. 128 MiB ve 512 MiB
+dosya boyutu sınırları kaldırıldı. 32 MiB ve üzerindeki dosyalar geçici
+klasöre bloklar hâlinde alınır ve ayrı bir FreeCAD işleminde okunur.
+Ana açılış ekranında geçen süreyi görebilir ve İptal düğmesini kullanabilirsin.
+Geçici diskte kaynak ve önizleme için boş alan, bellekte geometri için yer
+gerekir. Harici referansları tek bir STEP dosyasında topla.
+
+Düzenlenebilir modele sığmayan montaj WebGL 2 önizlemesinde açılır.
+Parçaları ara, gizle, tek başına göster veya patlat. Uygun bir katıyı seçip
+“Katıyı yeni sekmede aç” ile özgün konumunda düzenle. Bu işlem kaynak
+dosyayı yeniden okur. Önizleme bütçesi 25.000 parça ve 5 milyon üçgendir.
+128 MiB üzerindeki STEP kaynağı ZIP'e gömülmez. Özgün dosyayı sakla.
+Diğer dosya türleri ve .eksen proje boyutu sınırları değişmedi.
+
+Kaynak paketinde özel delik çapı ve şablonlar kullanılabilir. Hazır geçiş
+çapı tablosu bu dağıtıma dahil değildir.
+
+0.44 ile gelen kütük ve EdingCNC özellikleri
+
+Elindeki kütüğü tanımlama
+
+Örneği açmak için Eksen_Kutuk.cmd dosyasını çalıştır. Örnekte 110 × 70 × 8 mm
+parça için 130 × 88 × 10 mm alüminyum blok ve 2 mm üst pay var.
+
+1. Parçanı aç. CAM → Kütük ekle yolunu izle.
+2. Dikdörtgen blok için X boyunu, Y enini ve Z kalınlığını gir.
+   Silindir için çap ve Z yönündeki uzunluğu gir. Ölçüler mm cinsindedir.
+3. Merkez X/Y ile kütüğü konumlandır. Üst pay, bitmiş yüzün üstünde
+   kaldırılacak kalınlıktır. Fazlayı üste al ile alt yüzleri hizalayabilirsin.
+   Dilersen Pay ver seçeneğinde kenar paylarını ayrı ayrı belirle.
+4. Malzemeyi seç veya Diğer / özel malzeme ile adını yaz. Yoğunluk
+   girdiğinde tahmini kütleyi görürsün. Kesme ayarlarını ayrıca belirle.
+5. Yerleşimi incele ve kütüğü ekle. Sol paneldeki göz yalnızca görünümü
+   değiştirir. Kütüğü düzenle ile ölçüleri değiştirebilir veya kaldırabilirsin.
+6. G54 sıfırı bitmiş parçanın üst yüz merkezinde kalır. Üst pay varsa
+   plaka ve disk planını alın frezelemeyle başlat. Güvenli Z’yi ve bağlama
+   sınırlarını kütüğe göre kontrol et. Alt pay bu bağlamada kalır.
+7. Kütük değişirse İşlem planı → Güncel modeli ve kütüğü kullan ile
+   işlemleri gözden geçir. Kontrol et ve Plana kaydet düğmelerini kullan.
+   Projeyi .eksen olarak kaydet.
+
+EdingCNC ile çalışma
+
+Eksen_EdingCNC.cmd yeni bir plakada EdingCNC listesini açar.
+Kendi parçanda CAM → Tezgâh seç yolunu izle. Kontrolcü listesinden
+EdingCNC’yi seç veya aramaya “edinc cnc” yaz.
+
+• Tezgâhın listedeyse eksen hareketlerini, takılı iş milini ve
+  kontrolcüyü kontrol et. Katalog değerleri üst sınırdır.
+• Yalnız kartın modelini biliyorsan ilgili kontrolcü profilini seç.
+  X, Y, Z alt ve üst sınırlarını G54 sıfırına göre gir. İzin verilen en
+  yüksek devri ve ilerlemeyi tezgâhın ayarlarından al.
+• Diğer EdingCNC kurulumlarında Tezgâh ve bağlama → NC taslak biçimi
+  listesinden EdingCNC’yi seçebilirsin.
+
+Tutucu çapını ve takım çıkıntısını gir. Profili kaydet ile bu bilgisayarda
+sakla. Kaydet ve denetle ile projeye uygula. CAM → .cnc aktar ile dosyayı
+kaydet. XYZ frezeleme için her işlem tek takım kullanır. Programda otomatik
+takım değişimi yoktur. Dosyayı EdingCNC’de açıp simülasyonda kontrol et.
+
+.cnc tezgâhlarını bulma
+
+Eksen_CNC.cmd yeni bir plaka açar ve doğrudan .cnc tezgâhlarını gösterir.
+Kendi parçanda CAM → Tezgâh seç → .cnc tezgâhları yolunu kullan.
+Listede 15 EdingCNC ve 11 MASSO profili bulunur.
+Modeli seçip “Bu tezgâhı seç” düğmesine bas. Çıktı uzantısı .cnc olur.
+Özel .cnc profili ile kendi ISO ayarlarını da tanımlayabilirsin.
+
+.cnc dosyasını USB sürücüsüne veya ağ klasörüne aktarma
+
+1. Kendi parçan için CAM → Tezgâh ve bağlama ekranında kontrolcüyü,
+   sınırları ve tutucuyu tanımla. Kaydet ve denetle ile yolu hesapla.
+2. Tek program için CAM → .cnc aktar düğmesine bas. Birden çok işlem için
+   CAM → İşlem planı → .cnc aktar ile her işlemi ayrı dosyaya yazabilirsin.
+3. Adları kontrol et. Klasör seç ile USB sürücüsündeki bir klasörü veya
+   Windows’ta erişebildiğin ağ paylaşımını aç. Hedef yolunu kontrol et.
+   Aktarımı başlat ve dosya içeriğinin eşleştiği mesajını bekle.
+4. Hedefte aynı isim varsa adını değiştir. Bu işlem NC programının içindeki
+   O numarasını değiştirmez. Aynı numarayı kullanmadan önce kontrol et.
+
+Dosya denemesi için samples klasöründeki CNC_Aktarim_043.eksen dosyasını
+aç. CAM → İşlem planı → .cnc aktar ile boş bir yerel klasör seç. Punta ve
+delik için O1001.cnc ve O1002.cnc oluşur. Örnek sınır ve takım değerleri
+yalnızca dosya testi içindir. Örneği tezgâhta çalıştırma.
+
+Aktarım, seçili kontrolcünün kodunu ve satır sonlarını korur. Eksen
+tezgâha çalıştırma komutu göndermez. Desteklenen profiller ve kısıtlar
+CNC_UYUM.md dosyasında yer alır.
+
+0.42 ile gelen örnekler
+1. Ornekler_042 klasöründen Dort_Delik.eksen dosyasını aç.
+   Unsurlar → Delikleri seç. 2 ve 4 yaz veya numaraları tıkla. Çapı 8 mm
+   yap, Önizle ve Uygula. Ctrl+Z ile önceki duruma dönebilirsin.
+2. Cift_Tahrik.eksen dosyasını aç. Mil yüzüne veya bir kenara tıkla.
+   Gövdeyi seç, sol panelde Kaynak revizyonunu denetle → Dosyadan seç
+   ile Tahrik_B.eksen dosyasını göster. Revizyonu inceleyip iki örneği
+   birlikte güncelle. İlişkiler çözülemezse önceki montaj korunur.
+3. Montaj → Parça ekle ile Tahrik_A.eksen seç. İmleçteki grubu tıklayarak
+   serbest bırak. İki yüz seçip işlem ve yönü önizle, sonra onayla.
+4. Örnekler → Eğimli kalıp → CAM → Katmanlı kaba işleme. Hesaplandıktan
+   sonra Kalan stoku göster ile kaba ve finiş haritalarını karşılaştır.
+   Harita üstten erişimli bir tahmindir. Tezgâh çalışması doğrulanmadı.
+
+Test adımları için CONTRIBUTING.md dosyasına bak. Katalogdaki eski durumlar
+geçmiş kayıtlarıdır. 0.42 güncellemesinin kapsamı 0.41 incelemesindeki
+20 başlıktır. Daha eski sürüm notları aşağıdadır.
+
+0.40 · Heidenhain TNC 640 Klartext
+CAM → Tezgâh ve bağlama bölümünden TNC 640'ı seç. Program ve takım
+tablosu numarasını gir. EKSEN####.h program adıyla taslak indirilir.
+FreeCAD'in Heidenhain post bileşeni gerekir. NC çıktısı yalnızca
+inceleme içindir, TNC simülatörü ve tezgâh üzerinde onaylanmadı.
+Profil kayıtları önceki betadan ayrıdır; .tezgah.json içe alınabilir.
+
+0.39 · Haas NGC Mill, FANUC ISO Mill ve SINUMERIK ISO Mill taslakları
+Üç eksenli, metrik, mutlak G54 ve tek takım G0/G1 yolu. Program numarasını
+tezgâh/simülatör için kendin seç. Siemens'te ISO freze lehçesi önceden etkin
+olmalı; çıktı kontrol modunu değiştirmez. Fiziksel tezgâh onayı yok. Takım
+boyu telafisi/iş mili ayarları ve yaklaşma operatörün sorumluluğunda.
+Ayrıntılar: CNC_UYUM.md.
+
+0.38 · Tezgâh profilleri
+CAM → Tezgâh ve bağlama bölümünde bir tezgâh seç veya profil oluştur.
+Hareket sınırlarını o bağlamadaki G54 sıfırına göre gir. Eksen boylarını
+doğrudan sınır olarak kullanma. G54 konumu değişirse sınırları güncelle.
+Gerekiyorsa minimum devir, en büyük takım çapı ve dalma sınırını da ekle.
+Genel dışındaki biçimler tutucu çapı ve en kısa takım çıkıntısı gerektirir.
+
+• Listede görünen Sınır dışı uyarısı, açık yolun eksen, çap veya hız sınırını
+  aştığını belirtir. Tutucu ve bağlamalar için Yolu kontrol et seçeneğini kullan.
+• Profili kaydet, ayarları bu bilgisayardaki listeye ekler. İçe al ve Dışa ver
+  ile .tezgah.json dosyası taşıyabilirsin. Bağlamalar projede kalır.
+• Yolu kontrol et, yalnızca açık işlemi inceler. Kaydet ve denetle, ayarları
+  projeye kopyalar ve yolu yeniden hesaplar. Profilde sonradan yapılan değişiklikler
+  eski projeleri otomatik değiştirmez. Profil güncellendiyse listeden yeniden seç.
+• GRBL, LinuxCNC ve Mach3 Mill taslaklarıyla birlikte Özel ISO biçimi bulunur.
+  Uzantı, O numarası, N adımı, % sınırları, satır sonu ve uzunluğu, ondalık
+  gösterim ve bitiş komutu ayarlanabilir. İşlem planı arşivinde her işlem için
+  O numarası bir artar. İlk O numarası 0 ise program numarası eklenmez.
+  Özel biçim kontrolcüye özgü çevrimleri, makroları veya telafileri eklemez.
+• G-code → Yol · CSV, G54 mutlak hareket tablosu verir. X/Y takım merkezi,
+  Z takım ucu, ölçüler mm ve ilerleme mm/dk. İlk satır güvenli Z’de varsayılan
+  başlangıçtır. Hızlı harekette ilerleme boştur. Harici yazılım için veri
+  aktarımıdır. Her kontrolcünün kendi doğrulanmış işlemcisi gerekir.
+• Kapsam tek bağlamada 3 eksen freze ve router, G21, G54, G90, G94, G0/G1.
+  Torna, döner eksen, otomatik takım değişimi ve gerçek makine bağlantısı yok.
+  NC taslaklarını doğrudan çalıştırma. Kontrolcü belgelerini, takım boyu
+  telafisini, bağlamayı, ilk yaklaşmayı ve gerçek hareket sınırlarını doğrula.
+  Kodu tezgâha özel simülasyonda incele. Genel önizlemede sınır denetimi
+  varsayılan olarak kapalıdır.
+
+0.37 · 3B CAM
+Örnekler → Eğimli kalıp → CAM ile yüzey finişini dene. Adalı cep örneğiyle
+kapalı bölgeleri, iç adaları ve serbest dış konturu dene. Eksen, tek katıyı
+CAM görünümünde yerleştirir ve ilk uygun işlem için takım yolu hesaplar.
+Sol panelden işleme yönünü ve işlemi değiştirebilirsin. Oynat ile yolu izle.
+Geçişleri göster, hızlı hareketleri ve dalışları da görünür yapar.
+
+• Serbest dış kontur ve cep işlemleri düşey duvarlı prizmatik parçalarda
+  düz uçlu freze kullanır. İç adalar korunur. Küçük köşelerde pay kalabilir.
+• Katmanlı kaba işlemede ham parça, modelin sınırları kadar dikdörtgen
+  bir blok kabul edilir. Dar bölgelerde stok kalabilir.
+• 3B finiş, küre uçlu freze ile tek yönden erişilebilen yüzeyleri tarar.
+  Kaba işlenmiş parça gerektirir. Girintiler ve ters açılar için yeni bağlama
+  gerekebilir. Her yön bağımsız bir bağlamadır. İşlemler ayrı ayrı dışa aktarılır.
+• Hareketler katının üçgen ağına karşı takım ucu ve takım gövdesiyle
+  denetlenir. Tezgâh ve bağlama ile sınırları, tutucuyu ve bağlama bölgelerini
+  ayrıca tanımlayabilirsin. Bu denetimler malzeme kaldırma simülasyonu değildir.
+  Eksen kinematiği, ilk yaklaşma, gerçek takım boyu ve bağlama doğrulanmadan
+  NC taslağını tezgâhta çalıştırma. Dış konturda bağlama köprüsü eklenmez.
+• FreeCAD Python ortamında OpenCAMLib, NumPy ve Shapely 2 gerekir.
+  50.000 hareketi aşan veya geometrisi doğrulanamayan yol dışa aktarılmaz.
+
+0.36 · Otomatik CAM
+Parçanı istediğin yerde çiz ve katı oluştur. CAM sekmesine tıkla.
+Eksen işleme yönünü bulur, parçayı CAM görünümünde çevirir ve üst düzlemin
+merkezini G54 sıfırı yapar. Modeldeki konum bölümünde bu sıfırın CAD
+koordinatlarını ve işleme eksenlerini görebilirsin. Tasarıma dön ile
+eski görünüm geri gelir. Eskizler ve model ağacı yerinde kalır.
+
+Tek yönden işlenebilen plaka ve disklerde delik, havşa ve dikdörtgen
+cepler doğrulanır. Karmaşık katılarda 0.37 işlemleri devreye girer.
+Standart STEP ve FreeCAD
+çıktıları CAD konumunu korur. FreeCAD + CAM çıktısında iş parçası ve
+takım yolu aynı G54 konumundadır. Tezgâhtaki gerçek bağlamayı, sıfırı
+ve takım yolunu ayrıca doğrula.
+
+0.35 · Stüdyo
+Eksen simgesi ve araç çubuğu yenilendi. Ekstrüzyon, döndürme, kesim,
+radyüs ve pah simgeleri işlemin parça üzerinde nasıl görüneceğini gösterir.
+Katıyı döndürürken yüzeylerdeki ışık ve yansımalar bakışa göre değişir.
+Görünüm > Sahne / ışık altındaki Stüdyo yansımaları seçeneğiyle bu etkiyi
+açıp kapatabilirsin. Uygula ile görünüm projeye kaydedilir. Vazgeç eski
+ayarı korur. Bu efekt katı geometrisini ve üretim verilerini değiştirmez.
+
+0.34 · Akıllı ölçü
+Parça ekranında bir silindirin yan yüzüne, dairesel düz yüzüne veya delik
+duvarına tıkla. Çap seçimin yanında görünür. Düz kenarda uzunluk, çemberde
+çap ve çevre, yayda yarıçap ve yay uzunluğu gösterilir. Ctrl ile kenarları
+birlikte seçerek toplam uzunluğu oku. Boşluğa tıkla veya Esc ile temizle.
+Bu değerler modeli değiştirmez. Ölçüler CAD geometrisinden alınır.
+Montaj ve bağımsız üçgen ağ görüntüleyicisi bu özelliği kullanmaz.
+
+Eskizde D ile ölçülendirmeyi aç. Bir öğe veya iki referans seç, fareyle
+ölçünün yerini göster ve boşluğa tıkla. Çizgi boyunu, daire çapını veya
+yay yarıçapını değiştirmek için etikete tıkla. İki doğruyu seçersen açı
+veya paralel mesafe, iki daireyi seçersen merkezler arası ölçü alırsın.
+İki referans veya gövde kenarlarıyla alınan ölçüler bilgi amaçlıdır.
+Del son etiketi siler. Ölçü modundan çıkınca etiketler kaybolur.
+Profilde yaptığın ölçü değişikliklerini ise eskizle birlikte kaydedebilirsin.
+
+0.33.1 · Yüzde eskiz
+Yüzü seçip Yüzde eskiz veya Çizim > Yüzde çizim ile başla. Ana görünüm
+yüze dik döner. Gövde kendi malzeme tonunda kalır. Alt köşedeki küçük
+görünümde gövdeyi ve çizdiğin profili birlikte görebilirsin. Görünüşleri
+değiştirmek için küçük görünüme tıkla. N ile dik bakışa dön.
+
+0.29 · Akıllı eskiz
+İlk noktayı seçtikten sonra fareyle yönü göster. Çizgide uzunluk, dairede
+çap, dikdörtgende 80x40 yaz ve Enter'a bas. Virgül veya nokta kullanabilirsin.
+En ve boy arasında Tab da çalışır. Esc ölçüyü iptal eder.
+Akıllı düğmesi yön, hizalama ve eş çap önerilerini açıp kapatır. Ctrl ile
+yakalamayı geçici olarak bırak. Öneriler çizimi yönlendirir. Tek kapalı
+düz kenarlı profilde kalıcı kısıt istersen Yatay ve dikey ilişkileri kaydet
+seçeneğini aç. Diğer ilişkileri Ölçü ve ilişkiler bölümünden yönet.
+
+0.30 · Bağlı belgeler
+Açık parçadan eklenen bileşenler kaynak belgenin geometrisini izler.
+Montaj sekmesine döndüğünde veya Tümünü kaydet dediğinde bağlantılar
+kontrol edilir. Geri al bağlantıyı duraklatır. Güncelle ile yeniden bağla.
+Eski belgelerin kimliğini korumak için parçayı da kaydet. Disk izlenmez.
+Kaynak kapalı, birden fazla kopyası açık veya varyantı farklıysa son kopya
+korunur. Malzeme ve CAM ayarları bağımsızdır. Eski gömülü parçalar değişmez.
+Akıllı ölçü ile eklenen üst görünüş delik çağrıları ve merkez ölçüleri,
+parçanın paftası açılırken veya yazdırılırken yeniden kontrol edilir. Elle
+düzenlediğin ölçüleri, eski paftaları ve eşleşme uyarılarını kontrol et.
+
+0.31 · Montaj
+Montajın toplam bileşen sayısı için 20 sınırı kalktı. Özdeş katılar aynı
+hesapta yeniden kullanılır. Tek seferde ekleme ve dizide 512 öğe koruması
+var. Toplam kapasite dosya boyutu, yüz, üçgen ve olası çakışmalara bağlı.
+İki tam silindiri seç. Montaj ilişkisi > Eş merkezli > Uç hizalama ile uygun
+uç yüzleri seçip istersen mesafe gir. Onayladığında iki ayrı ilişki oluşur.
+Sadece çap değiştiyse eş merkezli bağlantı tek uygun ekseni izler. Referans
+taşındıysa veya belirsizse hatayı kontrol et, yeni yüzleri elle seç.
+
+0.32 · Üretim
+Sac levha > Açınımı kontrol et gerçek açınımdan net alanı, kesim boyunu,
+iç kontur sayısını ve büküm bölgesine en yakın kapalı iç kesimin mesafesini
+gösterir. Sac paketi ZIP içinde kesim DXF ve kontrol özeti bulunur. Bükümlü
+parçalarda ayrıca referans DXF ve büküm CSV bulunur. Tolerans ve takım
+telafilerini doğrula. Pafta kontrolü, modelle eşleşmeyen işaretleri gösterir.
+Bu işaretleri düzelt veya kaldır, ardından PDF veya SVG al.
+CAM > Tezgâh ve bağlama altında Genel, GRBL ve LinuxCNC taslakları var.
+Kontrolcü biçimlerinde eksen, ilerleme, devir, boşluk, en büyük tutucu çapı
+ve en kısa takım çıkıntısını gir. Tutucu stok ve tanımlı bağlama bölgeleriyle
+karşılaştırılır. İlk yaklaşma, takım değişimi, tezgâh gövdesi ve gerçek
+makine hareketleri doğrulanmaz. NC taslaklarını doğrudan CNC'de çalıştırma.
+
+0.33 · Seçim ve sürükleyerek modelleme
+Bir yüz veya kullanılmamış eskiz seç. Çizim alanının altında o seçime uygun
+kısa yollar belirir. Bir yüz üzerindeki birbirinden ayrı daireler için toplu
+boydan boya delme önerilir. Öneri önizlemeyi açar. Uygulama kararı sendedir.
+Ekstrüzyon veya kesim önizlemesinde mavi ölçüyü sürükle. Normal adım 0,1 mm,
+Shift ile 0,01 mm, Ctrl ile 1 mm. Sürüklerken Esc ile önceki değere dön.
+Ölçüye tıklayıp klavyeyle kesin değeri yazabilirsin. Enter veya sağdaki
+onay düğmesiyle işlemi bitir. Boydan boya kesimde uzunluk oku gösterilmez.
+
+Eskizde hızlı çizim
+Boş parçada veya yüz seçiliyken R ile köşeden, Shift+R ile merkezden
+dikdörtgen çiz. Shift+R ile çizdiğinde köşeyi sürüklesen de merkez sabit
+kalır. Köşeleri tek tek taşımak istersen Köşeleri düzenle'yi kullan.
+Sağ panelde bir ölçü yazıp Enter'a bastığında çizime dönersin.
+
+Dikdörtgeni tamamladıktan sonra C'ye basıp bir daire çiz. Her yeni daire
+için C'ye tekrar bas. Yeni daireden vazgeçersen Esc ile önceki çizime dön.
+Önerilen ölçüleri olduğu gibi kullanmak için Ölçülerden çiz'e tıkla.
+Ctrl+Enter ile eskizi bitir. Katıyı daha sonra Unsurlar'dan oluşturabilirsin.
+
+Bir katıda iki delik açmak için düz bir yüz seç ve eskiz başlat. Birbirine
+değmeyen iki daire çiz. Eskizi bitirip Unsurlar > Ekstrüzyonla kes'i seç.
+İki deliği de parçanın tamamından geçirmek için Boydan boya'yı kullan.
+Bir daireye geri dönmek için içine veya kenarına tıkla. Uygulanan kesimin
+özetinden Yeniden düzenle ile tekrar ölçü girebilirsin.
+
+Çalışma alanları
+Üstten Parça, Montaj veya Teknik Resim'i seç. Montaj ve parça ayrı sekmelerde
+çalışır. Alan değiştirince en son kullandığın sekmeye dönersin. Başka bir
+montaj başlatmak için Dosya > Yeni montaj'ı seç. Alt sekmelerde açık belgeleri
+görebilir, Dosya > Tümünü kaydet ile hepsini ZIP içinde saklayabilirsin.
+
+Montaja başlarken
+Açık bir katıyla Montaj'a geçtiğinde ilk bileşen sabitlenir. Bağlı
+bileşen için Kaynağı düzenle'yi, bağımsız bir kopya için Bağlantıyı ayır'ı seç.
+Boş eskizde Montaj'a geçersen dosyadan veya örneklerden ilk parçayı seç.
+Parça ekle ile dosyadan, açık parçalardan veya örneklerden bir bileşen seç.
+Parça imleci izler. Shift + tekerlek ile derinliği değiştir. Bir kez tıklayarak
+serbest bırak veya sağdaki X, Y, Z alanlarına merkez konumunu yazıp Yerleştir'e
+bas. Esc ile vazgeç. Yerleştirme sırasında hiçbir yüze otomatik bağlanmaz.
+
+Parçayı doğrudan taşıma
+Sol tuşla bir parçayı sürükle. Fareyi bıraktığında konum hesaplanır. Esc
+hareketi iptal eder. Ctrl+Z son uygulanan hareketi geri alır. Kısa bir
+tıklama yüzü seçer. Görünümü döndürmek için orta tuşu kullan.
+Serbest bir parçayı sürüklerken X, Y veya Z tuşu hareketi o eksene sınırlar.
+Aynı tuşa tekrar basarsan serbest taşıma devam eder. Shift + tekerlek
+derinliği değiştirir. Sabitle veya Sabitlemeyi kaldır için ilişkisiz
+bileşenin yüzüne tıklayıp kısa menüyü kullan.
+
+Çakışık ve mesafeli yüzler düzlemde, eş merkezli silindirler eksen boyunca
+kayabilir. Birden çok ilişki varsa yalnızca ortak serbest yönler kullanılır.
+Rijit gruplar ve başka bileşenlerin referans aldığı parçalar için Taşı ve
+döndür komutunu kullan. Çarpışma koruması açıksa bırakma sırasında başlangıç
+ve bitiş arasındaki hareket uyarlamalı aralıklarla kontrol edilir.\nSonucu belirsiz kalan hareketler reddedilebilir.
+
+Yüz seçimi
+İki ayrı parçadan birer düz yüz veya birer silindirik yüz seç. İkinci yüzün
+yanında Montaj ilişkisi düğmesi çıkar. Tıklayıp ilişkiyi önizle ve Uygula'ya
+bas. İlk yüzden sonra M ile başlarsan ilk bileşen geçici olarak şeffaflaşır.
+Görünümü elle değiştirmek için Şeffaflaştır ve Tümünü geri getir kullanılabilir.
+İkinci yüz uyumsuzsa ilk yüz seçili kalır. Başka bir yüz seçerek devam et
+veya Esc ile seçimi temizle. Yüzleri bağlamak için Montaj ilişkisi'ni,
+konuma göre yerleştirmek için Basit yerleşim'i kullan. Bir bileşeni sabitleme
+komutu mevcut yüz ilişkilerini kendiliğinden kaldırmaz.
+
+Teknik Resim
+Sacın üst görünüşündeki yuvarlak delikler için Akıllı ölçü'yü aç.
+Delik çağrılarını getir ile çapları, Delik merkezlerini ölç ile konumları
+ekle. Bu komutlar paftadaki görünüşe göre çalışır.
+
+Açık parçanın veya montajın paftalarını tam ekran düzenle. Başka bir kaynak
+seçmek için üstteki model adına tıkla. Alandan çıkınca düzenlemeler belgeye
+aktarılır. Diske kaydetmek için Ctrl+S kullan. PDF ve SVG ayrıca alınabilir.
+
+Yüzde çizim
+Düz yüzü seçip Daire, Dikdörtgen veya Yüzde eskiz’e bas. Kamera seçtiğin
+yüze dik bakar. Katı ekranda kalır. Çizerken 3B görünüm ile dönebilir,
+Ctrl+8 ile tekrar dik bakabilirsin. Eskizi bitirince 3B bakış geri gelir.
+Kesimden sonra Uygulandı özeti görünür. Değeri yeniden değiştirmek için
+Yeniden düzenle’ye veya model ağacındaki kesime tıkla.
+
+Montaj ilişkileri
+Kısayol olarak önce bir yüze, sonra Ctrl basılıyken ikinci yüze tıkla.
+Sabit parçayı hangi sırada seçersen seç, Eksen onu referans alır.
+İki serbest parçada gerekirse Parçaları değiştir ile sırayı düzelt.
+
+Çakışık yüzlerin düzlemlerini, Ortala ise düzlemlerle yüz merkezlerini
+hizalar. Paralel, Dik, Mesafe ve Açı düz yüzler içindir. İki silindir
+seçtiğinde Eş merkezli gelir. Gerekirse Yönü ters çevir’i kullan.
+Önizlemedeki çarpışma bilgisini kontrol et ve Uygula’ya bas.
+İlişki ekle ile aynı bileşeni 12 ilişkiye kadar bağlayabilirsin.
+Bir mil ile yatağı önce eş merkezli bağla, ardından uç yüzlerle mesafeyi
+belirle. Döngü veya çelişki varsa önceki ilişkiler korunur. İlişkileri
+düzenlemek veya tek tek kaldırmak için hareketli parçayı seç.
+
+STL
+Ctrl+O ile 128 MiB’a kadar STL aç. Üçgenler özgün çözünürlükte gösterilir.
+30.000 üçgen, otomatik katıya dönüştürme denemesinin eşiğidir. Daha büyük
+ağlar önce ölçüm için açılır. Uygun kapalı ağlarda 500.000 üçgene kadar
+Katıya dönüştür seçeneği sunulur. Montajda Katı yap ve montaja ekle’yi
+kullan. Dönüşüm için tek, tutarlı kapalı kabuk, yönetilebilir sayıda özgün
+yüz ve kenar ve yoğun ağlarda NumPy gerekir. Dönüşüm olmazsa özgün ağ
+görüntülenebilir ve iki nokta arasında ölçü alınabilir.
+
+Büküm hareketi
+L, U veya Z biçimindeki sacı ağaçtan seç. Sağ panelde Aç ve Katla
+ile animasyonu oynat. Duraklat ve kaydırıcı ile ara açıları incele.
+Turuncu çizgiler büküm eksenleridir. Modele dön veya Esc ile önceki
+görünüşe dön. Animasyon modeli, işlem geçmişini ve DXF’yi değiştirmez.
+Kalıcı açma ve katlama için Sac levhayı düzenle içindeki Düzleştir
+seçeneğini kullan. Özel kesimlerde doğrulanabilir bir açınım gerekir.
+
+Eskizden parçaya
+Ctrl+N ile boş bir parça aç. Çizim düzlemi başlangıçta XY’dir. Doğrudan
+Dikdörtgen (R), Daire (C) veya Çizgi (L) ile başlayabilirsin. Başka bir
+düzlem ya da mevcut gövdenin düz bir yüzünü de seçebilirsin.
+Çizgi zincirini kapatmak için ilk noktaya tıkla. Eskizi bitir (Ctrl+Enter)
+çizimi model ağacına ekler. Bu aşamada kaydedebilir veya başka eskiz
+çizebilirsin. Malzeme eklemek ya da kesmek için eskizi seç ve Unsurlar’a git.
+Seçimine uygun işlemler öne çıkar. Örneğin düz bir yüzde tek daire çizdiysen
+Boydan boya del ile kesimi önizleyebilirsin. İşlemi onayladığında parça değişir.
+
+Bağlı ölçüler
+Ağaçtan eskizi seç. Kullanan unsurlar bölümünde bağlı işlemler görünür.
+Eskizi düzenle ile genişliği değiştirirsen bağlı ekstrüzyon, kesim,
+döndürme veya sac güncellenir. Yükseklik ve açı unsura aittir. Ana
+ekstrüzyonun desteklenen düz uç yüzlerindeki eskizler yükseklikle taşınır.
+Bağlantıyı ayır ile bağlı katı veya sac işlemlerini mevcut biçimde koruyup
+eskizi bağımsız düzenleyebilirsin. Süpürme yolunun kendi bağlantısı korunur.
+Eski projelerde yalnızca kaynak eskizi ile hâlâ eşleşen kopyalar eskiz
+düzenlendiğinde bağlanır. Farklı ölçülere sahip kopyalar ayrı kalır.
+
+Mavi ok
+Uygun düz uç yüze tıkla. Mavi oku sürükleyerek yüksekliği, kör kesim
+derinliğini veya düz sac kalınlığını ayarla. Birden fazla olası unsur
+varsa ok gösterilmez. Normal adım 0,1 mm, Ctrl ile 1 mm, Shift ile 0,01 mm.
+Esc sürüklemeyi iptal eder. Bırakınca yapılan işlem Ctrl+Z ile geri alınır.
+Kesin ölçü girmek için sağ paneli kullan.
+
+Sac levha
+Düz sac için daire, elips veya kapalı serbest bir dış kontur çiz. İç
+kesimleri aynı eskize ekleyebilirsin. Serbest kontur düz sac içindir.
+Bükümlü sac için orta hattan birbirine bağlı iki ya da üç doğru çiz.
+L, U veya Z kesitini açık bırak. Tek doğru düz sac oluşturur. Büküm
+açısı 5° ile 150° aralığında olmalı. Sac levha’yı seçip kalınlığı, boyu
+ve iç yarıçapı sağ panelde kontrol et. Gelişmiş düzenleyicide eskizin
+belirlediği ölçüleri değiştirirsen bağlantının ayrılacağı bildirilir.
+
+Sağ panel
+Referans düzlemi, ilişkiler, süpürme, loft, delik, vida dişi, dizi ve
+aynalama gibi araçlarda model görünür kalır. Ctrl+Enter işlemi onaylar.
+Esc bekleyen işlemi iptal eder. Orta tuşla görünümü döndür, tekerlekle
+yakınlaş. Dik bak (Ctrl+8) düzlemi karşıdan gösterir.
+
+Aşağıda önceki sürümün genel kullanım notları bulunuyor.
+
+EKSEN 0.17 BETA   /   CAD + CAM
+
+Windows
+1. FreeCAD’in Python, Sketcher ve CAM bileşenlerini içeren kurulumu gerekir.
+   Bu beta için FreeCAD 1.0+ gerekir.
+2. ZIP’in tamamını çıkar ve Eksen.cmd dosyasını aç.
+3. FreeCAD bulunamazsa açılan pencereye FreeCAD.exe yolunu gir.
+   Arayüz açılmazsa terminaldeki 127.0.0.1 adresini tarayıcıda aç.
+
+Linux
+FreeCAD, Sketcher ve CAM modülleriyle aynı Python ortamında sh Eksen.sh çalıştır.
+Özel kurulumlar için EKSEN_PYTHON ve EKSEN_FREECAD_BIN ayarlanabilir.
+
+DENEME SÜRÜMÜ · 0.17
+
+F8 ile deneme listesini aç. Sağdaki sonuç filtresinden “Bu sürümde değişenler”
+seçeneğini seç. İstersen doğrudan işlev adını veya kodunu ara.
+
+• Sorun gördüğün işlevde İşaretle düğmesine bas. Çalışmıyor, Eksik, Not veya
+  Çalışıyor seçeneklerinden birini seç. Not alanına ne yaptığını ve beklediğin
+  sonucu yazabilirsin. Ctrl+Enter ile kaydet. Kayıt için not yazmak gerekmez.
+• Sorunları indir düğmesi tüm sorun ve notları tek bir CSV dosyasına alır.
+  Filtreler bu çıktıyı değiştirmez. CSV indir düğmesi ise ekrandaki listeyi verir.
+• Uygulamadaki kayıtlar kullanıcı klasörünün .eksen/trial.sqlite3 dosyasındadır.
+  Her işlevin bir güncel kaydı vardır. İşaretine tekrar tıklayarak düzelt veya sil.
+  Genel not düğmesini bir işlevle sınırlı olmayan sorunlar için kullan.
+• Ayrı HTML listesinin kayıtları tarayıcıda tutulur. İki liste otomatik olarak
+  eşitlenmez. Yedekle ile JSON al. Diğer listede Liste al ile içe aktar.
+  Aynı işlev daha önce kaydedilmişse yenilemeden önce onay istenir.
+• Bu kayıtlar proje dosyanı değiştirmez. Hiçbir rapor otomatik gönderilmez.
+
+İLK DENEME İÇİN ÖRNEKLER
+
+• Unsurlar → Örnekler → Flanş ve pimler. Ağaçta Dairesel pim dizisi ile
+  bağlı konumları düzenle. Konum ve hareket → Patlat ve topla içinde üç
+  adımlı gösterimi aç. Konumlar bağlıdır, kopyaların geometrileri bağımsızdır.
+• Örnekler → Kademeli kapak. Sac levhayı düzenle ile kademe, büküm ve köşe
+  kesimlerini değiştir. Örnek tablo samples/Kademeli_Kapak.csv dosyasındadır.
+  V çentikleri açınımda ve düz katıda görünür. Düz kopya yeniden katlanamaz.
+• Yatak plakası üzerinde Seçim araçları → Kenar → Tek tek ile bir kenar seç.
+  Teğet kenarlar ile devam et. Köşe filtresinde gerçek köşe koordinatları
+  görünür. Arkadaki ile aynı noktaya tekrar tıklayarak arkadaki yüzlere geç.
+• Modelde Ctrl ile birden fazla delik veya cep seç. Ctrl+C ve Ctrl+V ile
+  öteleyerek çoğalt. Ctrl+X ile kes. Yüz veya kenar referanslı bitirme
+  işlemlerini tek tek aktar ve hedefi yeniden seç. Montajda Ctrl+V serbest
+  bileşenler ekler. İlişkili kopyalar için İlişkisiyle kopyala komutunu kullan.
+• Sol üstteki geri al ve yinele düğmelerinin yanındaki okla birden fazla
+  işlemi tek seferde geri al veya yinele. Komut şeridi ekrana sığmazsa
+  şeridin üzerindeyken fare tekerleğini çevir.
+
+KAPSAM
+
+0.17: Sabit düzlemdeki açık çizgi/yay eskizini ağaçtan seç ve
+Yol boyunca süpür’e bas. Sabit çaplı daireyi taşıyarak ilk katıyı oluştur,
+gövdeye ekle veya kes. Kaynak eskizi düzenleyince süpürme güncellenir.
+
+Yeni → Boş eskiz belgesi. XY, XZ, YZ veya bir referans düzlemi seç.
+Açık çizgi zincirini veya kapalı profili katı olmadan kaydet. Ağaçta bir eskiz seç → İlk katıyı
+oluştur. Diğer eskizler kaybolmaz; geri al ile katısız belgeye dönersin.
+
+Açık parçadayken Çizim → Bağımsız eskiz. Profili çiz ve
+Eskizi kaydet. Parça değişmez; çizim model ağacında ayrı satır olur.
+O satırdan düzenle, adını değiştir veya Ekstrüzyonla ekle/kes’i seç.
+Dönüştürülünce eskiz katı unsuruna taşınır. Geri al ile ayrılır.
+Açık profil olarak kaydet seçeneği, düz çizgi veya yay zincirini kapatmadan saklar.
+Seçili açık eskizden yerel XY koordinatlarında DXF al veya ince cidar
+ekstrüzyonu oluştur. Açık spline ve bağımsız 3B eskiz desteklenmez.
+
+Çizim → Diğer menüsünde üç nokta, merkez ve teğet yaylar var.
+Bir çevrim içinde çizgi ve yayı birleştirebilirsin. A üç nokta yayını,
+Shift+A teğet yayı açar. Konumları tıklayarak veya X/Y girerek seç.
+
+Plaka ve diskin düz üst/alt yüzüne tıklayıp Yüzde eskiz ile başla.
+Kutuda “Bağlı üst/alt yüz” yazarsa eskiz, kalınlık değişince aynı düzlemi
+izler. Referans noktasının altında artık yüz yoksa değişiklik reddedilir.
+Yan/eğik ve içe aktarılan yüzlerde çizim sabit düzlem kullanır.
+Bu sürüm tam SolidWorks eşdeğeri değildir. F8 listesindeki Var, Kısmi
+ve Bekliyor durumlarını her satırın kullanım sınırlarıyla birlikte oku.
+Çarpışma denetimi hareket boyunca 24 konum örnekler. Dar engelleri
+kaçırabilir. Eğrisel yüze kadar ekstrüzyon ve eğik başlangıçla eşzamanlı eğim
+desteklenmez. Yüz numaraları değişirse renk atamalarını yeniden kontrol et.
+
+DOSYALAR
+
+• Salt okunur aç. Dosyayı bağımsız pencerede incele. Kopyasını düzenle ile
+  yeni bir sekme aç. Asıl dosya ve açık belgenin geçmişi korunur.
+• Diskten aç. Seçtiğin kaynağı yeni sekmede açar. Yeniden yükle aynı dosyayı
+  diskten okur. Ctrl+O ile açılan belgelerde tarayıcı dosyayı tekrar sorar.
+  Ctrl+S bir kopya indirir. Diskteki kaynağın üzerine otomatik yazmaz.
+• Kayıt ayarları ile son 32 disk yolunu ve 8 yerel kopyayı saklayabilirsin.
+  Son belgeler içinde dosyayı veya klasörü ara. Listeden kaldırmak kaynak
+  dosyayı silmez. Geçmiş kapatıldığında eski kayıtlar otomatik silinmez.
+• Kapat ile bir sekmeyi, Tümünü kapat ile bütün sekmeleri kapat.
+  Son belge kapanınca açılış ekranı gelir. İptal açık işleri korur.
+
+• Paketle. Projeyi, varyantları, bileşenleri ve bağlı dosyaları tek ZIP
+  içinde topla. Kaynak eksikse Klasörde ara ile dosyaların bulunduğu klasörü
+  seç. Aynı ada sahip farklı sürümler içeriklerinden ayrılır. Projeye ek
+  çizim, PDF, PNG veya CSV bağlamak için Paket kaynakları kullan. Oturum
+  kapandığında asıl dosyalar tekrar istenir. ZIP sınırı 128 MB.
+• Kullanım yerleri. Kaynak dosyanın arandığı klasörü seç veya tüm kasa
+  sürümlerini tara. Dosya aynı içeriği, Geometri aynı model verisini gösterir.
+  Bağlantısı bulunmayan eski kayıtlarda geometrik eşleşme yalnızca ipucudur.
+• Belge özellikleri. Varyant bazında metin, sayı, tarih ve evet/hayır
+  değerleri tanımla veya ölçüyü modele bağla. Varyant alanı belgeye göre
+  önceliklidir. Uygulanan değerleri CSV olarak al. Kütle için varsayılan
+  yoğunluk 7850 kg/m³. Teknik resimde belge bağlantısı açıksa Parça kodu,
+  Hazırlayan ve Malzeme alanları boş antet değerlerini doldurur.
+
+• Sistem seçenekleri. Açılış ekranını, yeni parça ölçülerini, görünümü,
+  yakınlaştırma yönünü ve teknik resim varsayılanlarını seç. Ayarları
+  JSON olarak dışarı aktarabilir veya geri yükleyebilirsin.
+
+ÜST ÇUBUK · SEKMELER VE KISAYOLLAR
+
+• Üstte, Komut bul düğmesinin solundaki ayar düğmesini kullan.
+  Araç çubuklarını ve sekmeleri gizle, göster veya sekmeleri sırala.
+  Sekme ekle ile oluşturduğun sekmeye en az bir komut yerleştir.
+• Klavye bölümünde 1–6 tuşlarını listeden ayarla. Ek kısayol için kutuya
+  tıkla, tuşlara bas, komutu seç ve Ata düğmesine bas. Uygula ile kaydet.
+
+• Fare hareketleri için Shift veya Alt ile sağ tuşu basılı tutup sürükle.
+  Dört ya da sekiz yön seçebilir, eşiği 16–120 piksel arasında
+  değiştirebilirsin. Esc komutu iptal eder.
+
+ÖZELLİKLER
+
+• Plaka, disk, delik, cep, ekstrüzyon, döndürme, radyüs, pah ve serbest
+  montaj konumlarında Önizle ile geçici katıyı gör. Otomatik önizle
+  seçiliyken ölçüyü yazman yeterli. Uygula değişikliği kaydeder.
+  Vazgeç veya Esc eski katıya döner. Hatalı ölçüler kaydedilmez.
+• Model → Klasör oluştur. Unsurları işaretle veya klasörü boş bırak.
+  Klasör yanındaki kalemle adı ve üyeleri düzenle. Klasörü kaldır
+  içindeki unsurları silmez. Gruplama modelin işlem sırasını değiştirmez.
+
+• Model → Sırayı değiştir ile seçtiğin unsurun işlem numarasını seç.
+  Öne al ve Arkaya al birer adım taşır. Boydan boya kesim, o adıma kadar
+  oluşan katının tamamından geçer. Kör kesim için derinlik ilk plakanın
+  üst yüzeyi olan Z0 referansından ölçülür.
+
+SEÇİM
+
+• Ağaçta Ctrl ile unsur ekle veya çıkar. Shift ile aralık seç. Birden fazla
+  unsuru aynı klasöre taşıyabilir, birlikte bastırabilir veya açabilirsin.
+  Görünümde Ctrl ile yüzleri, montajda bileşenleri seç. Esc ile temizle.
+• Görünüm çubuğundaki dikdörtgen simgesiyle seçim araçlarını aç. Pencereyi
+  soldan sağa çizince tam içeride kalanlar, sağdan sola çizince kutuyla
+  kesişenler seçilir. Kementte Kesişenler seçeneğini kullanabilirsin.
+  Hesap ekrana yansıtılan üçgenler ve kenar çizgileri üzerinden yapılır.
+  Arkada kalan geometri de seçilebilir.
+• Tersini seç ile aynı türdeki diğer öğeleri seç. Küme kaydet ile
+  seçimi adlandır. Seçim araçları → Kümeler üzerinden aynı seçimi tekrar
+  çağırabilir, adını değiştirebilir veya silebilirsin. Geometrisi değişen
+  yüz veya kenarı bulamayan bir küme çağrılmaz. Ctrl+S ile projeyi kaydet.
+
+• Seçim araçları → Döngü. Yüz seç ve dış çevreyi veya bir iç çevreyi
+  işaretle. İstersen diğer kenarlara ekle. Radyüs veya Pah seçtiğin
+  kenarlarla açılır.
+
+İLK DENEME
+
+Örnekler → Çift ağızlı diş. Ağaçtan dişi seçip yönü ve adımı değiştir.
+Yeni bir diş için Gelişmiş → Vida dişi. Tam silindirde düz uçlu V profili,
+en çok 32 hatve ve 1–4 ağız. Standart tolerans tablosu içermez.
+Örnekler → Ankastre kiriş → Analiz → Kiriş analizi. 100 N uç kuvveti ile
+uçta 1,488 mm sehim ve ankastre uçta 18,75 MPa eğilme gerilmesi.
+Örnekler → Markalı plaka → CAM → Stok kontrolü. Dört işleme sırayla tıkla.
+Kazıma CAD modeline eklenmediği için yazı fazla kesim renginde görünür.
+Üst yüzey örneklenir. Dar kesimler atlanabilir. Matkap ucu düz varsayılır.
+
+ANALİZ VE KAYIT
+
+• Kiriş analizi düz, sabit kesitli kirişlerde tek düzlemde çalışır.
+• Tolerans ve PMI ile ölçü ekle veya tek doğrusal zinciri hesapla.
+  Geometrik tolerans simgeleri görseldir. Temas çözümü yapılmaz.
+• Elektrik ile şema, pano ve kablo bağlantıları çiz. Kontrol bağlantı
+  verilerini inceler. Elektriksel güvenlik değerlendirmesi yapmaz.
+• Sunum ile çevrimdışı HTML dışa aktar. Ölçüler üçgen ağdan yaklaşık
+  hesaplanır. Otomatik söküm sırası çarpışmaları kontrol etmez.
+• Dosya → Proje kasası → + Kasa → + Açık projeyi ekle. Değişiklik için
+  Teslim al, düzenle ve Teslim et. Bağımsız dosya için Ctrl+S kullan.
+  Kasa kullanıcı klasöründeki .eksen/versions.sqlite3 dosyasındadır.
+  32 MB/proje ve toplam 512 MB kayıt sınırı vardır. Kişisel kullanım
+  içindir. Yedek almak için uygulamayı kapatıp bu dosyayı kopyala.
+
+DİĞER ÖRNEKLER
+
+Örnekler → Havşalı plaka → CAM → İşlem planı → Kontrol et.
+Ana delikler, iki kademe ve konik havşa ayrı işlemlerdir.
+Örnekler → Flanş hareketi → Montaj → Hareket etüdü → Hesapla.
+Örnekler → Dört kesitli geçiş. Model ağacından Loft kesitlerini düzenle.
+
+Örnekler → Ölçülü flanş. Çizim → İlişkiler altında serbestlik derecesini
+incele. CAM → İşlem planı → Kontrol et ile beş işlemi hesapla.
+Örnekler → Z braket. Üretim → Sac levha ile iki bükümü ve açınımı incele.
+
+Örnekler → Bağlantı plakası. Teknik resim sekmesinde iki pafta var.
+CAM → İşlem planı → Kontrol et → Seçileni izle. Dört işlem ayrı hesaplanır.
+Model → İşlem geçmişi → Burada düzenle ile ara adıma dön. Düzenlemeyi
+uygulayıp Son duruma dön ile sonraki adımları yeniden hesapla. Çakışma
+varsa ölçüyü düzelt veya İptal ile ilk modele dön. Ara katı açıkken kaydetme
+ve sekme değiştirme kapalıdır.
+Model → Bağımlılarla etkinleştir, seçilen işlem varken ve yokken sonraki
+işlemlerin katıda nasıl bir değişiklik yaptığını karşılaştırır. Açılacak
+unsurları onayla. Bağımsız bastırılmış unsurlar kapalı kalır. Hesaplanamayan
+işlemler atlanır ve ayrı gösterilir.
+Model → Uyarı ve hatalar içinde o sekmeye ait son 100 kaydı görebilirsin.
+Modeli tara ile mevcut geometri ve bastırılmış işlemler ayrı ayrı denenir.
+Göster ile ilgili unsura git. Listeyi arayıp CSV olarak indirebilirsin.
+Model → Düzlemi değiştir ile ana gövde veya ek eskiz için düzlem seç.
+Ofset, düzlem içi açı ve normal yönünü ayarlayıp Önizle ile kontrol et.
+
+YÜZE ÇİZİM
+
+1. Düz bir yüzü tıkla. Seçili yüz mavi olur. Alttan Çizim, Kes veya Delik seç.
+2. Profili çiz veya ölçüleri gir. Ekle işleminde dışarı doğru uzunluk negatif,
+   Kes işleminde içeri doğru uzunluk pozitiftir. Sonra Uygula’ya bas.
+3. Boydan boya delik için yüzde delik merkezine tıkla, Delik seç, çapı gir.
+   Silindir gibi eğri yüzlerde o noktadaki teğet düzlemde çizim yaparsın.
+   Eskiz yüzeye sarılmaz. Yüz çerçevesi oluşturulduğu konumda saklanır.
+   Ana gövdeyi sonradan değiştirirsen eskizin konumunu kontrol et.
+
+Yeni parça için Ctrl+N → Eskiz. Açık gövdede yeni yüz seçimini Esc temizler.
+F modeli ekrana sığdırır. Orta tuş döndürür, Ctrl + orta tuş kaydırır.
+Boşluk görünüşleri, S komut aramasını, F1 işlev listesini açar.
+İşlev listesi ve Eksen_0.17_Deneme_Listesi.html aynı işlevleri gösterir.
+KAPSAM.md kaynakları, tests klasörü otomatik sınamaları içerir.
+
+DOSYA
+
+• Dosya → Makro (Ctrl+Shift+M). Kaydı başlat, plaka üzerinde delik veya cep
+  aç ya da eskiz ekle. Kaydı bitir, konumu değiştir ve Çalıştır’a bas.
+  Sonuç ayrı sekmede açılır. Kaydedilen .ekmakro yalnız işlem verisidir.
+  Mevcut ölçüleri değiştirme ve silme kayda girmez. Eskizler özgün
+  koordinatlarını korur. Farklı parçaya uyguladığında konumunu kontrol et.
+• Dosya → Toplu işlem. En çok 20 dosyayı dönüştür. Dosya başına 32 MB,
+  toplam 120 MB çıktı. ZIP’te Ozet.csv ve Bilesenler.csv bulunur. Hatalı
+  girdiler özette gösterilir. Kaynak dosya ve açık proje korunur.
+• Yeni sekme, şablonlar ve tümünü ZIP olarak kaydetme Dosya sekmesinde.
+  Son belgeler ve otomatik kurtarma varsayılan olarak kapalı. Kayıt ayarlarında
+  etkinleştirirsen yerel kopyalar kullanıcı dizininin .eksen klasörüne yazılır.
+• IGES, BREP ve STL dosyaları Ctrl+O ile açılır. STL birimi mm kabul edilir.
+  Büyük dosyalar için yukarıdaki STL bölümüne bak. Dışa aktar → 3B baskı ile hacim, yön ve ölçek seç.
+• DXF profili için en çok 1 MB metin DXF kullan. LINE, kapalı düz kenarlı
+  LWPOLYLINE ve CIRCLE desteklenir. Açık konturları önce kapat.
+
+STEP VE STP
+
+• Ctrl+O ile dosyanı seç veya pencereye bırak. Büyük montajlar için 0.45 notlarına bak.
+• Tek katı parça olarak açılır. Delik, kesim, radyüs veya pah ekleyebilirsin.
+  STEP, kaynak programdaki işlem ağacını taşımaz. Ctrl+S ile içe aktardığın
+  gövdeyi ve yeni işlemleri .eksen dosyasında birlikte saklayabilirsin.
+• Tek parçada Unsurları tanı komutu, XY düzlemine paralel plaka ve diskleri,
+  üst yüzden açılmış düz delik ve dikdörtgen cepleri tanır. Başarılı dönüşümde
+  XY merkezi ve üst yüz sıfıra taşınır. Uygulamadan önce ötelemeyi incele.
+• 2–20 katı genellikle montaj olarak açılır. Yüzeyler, daha büyük montajlar
+  ve karmaşık modeller için salt okunur önizleme kullanılır. WebGL 2 gerekir.
+• Yeni → STEP önizleme veya Shift ile dosyayı bırakma mevcut projeyi korur.
+  Deneme dosyaları samples klasöründe Konsol.step ve Mil_Flans.step.
+
+TASARIM
+
+• Çizim ile yeni bir parça başlat. Çizgi, dikdörtgen veya daire kullan.
+  İlk noktaya tıklayarak veya Enter ile profili kapat. Sağdan ölçüleri değiştir.
+• Dış profilin içine en fazla 24 ayrı boşluk çiz. Açık çizgi ile ince duvar
+  için Gelişmiş → Başlangıç ve bitiş seçeneklerini kullan.
+• Ekstrüzyon, XY düzleminde pozitif uzunlukla −Z, negatif uzunlukla +Z yönünde
+  ilerler. Döndürerek katı için XZ düzleminde seçilen eksenin tek tarafında çiz.
+• Mevcut parçayı değiştirmek için Ekstrüzyon ile katı veya Döndürerek katı menüsünden Gövdeye
+  ekle ya da Gövdeyi kes seç. İşlem tek bir bağlı katı bırakmalı.
+• Radyüs veya Pah seçip modelde bir veya birkaç kenara tıkla. Ölçüyü gir,
+  Önizle ile kontrol et ve Uygula’ya bas. Teğet kenarlar birlikte işlenebilir.
+  Gövde değişince artık tanınmayan kenarları yeniden seçmek gerekebilir.
+• Model ağacında işleme tıkla. Sağdan ölçüleri veya eskizi düzenle.
+  Ana gövde, standart delikler ve cepler önce işlenir. Ardından eskiz ve
+  kenar işlemleri ağaçtaki sırayla uygulanır. En çok 32 ek eskiz kullanılabilir.
+• Model → F2 ile ad ve klasör ver. Bastır ile bir işlemi devre dışı bırak.
+  Ctrl+B değişen ölçüleri uygular. Ctrl+Q tüm modeli zorla yeniden oluşturur.
+  Ctrl+C ve Ctrl+V uygun unsurları kopyalar.
+• Gelişmiş → Eğri / eksen ile helis, spiral veya XYZ eğrisi oluştur.
+  Yüzey sekmesinde yüzey üret, kırp, kalınlaştır ve ayrı bir katı olarak aç.
+  Bu katılar bağımsızdır. Kaynak yüzey ve eğri işlem ağacına bağlanmaz.
+• Eskizde V ile pencere veya kement seçimi yap. T yardımcı çizgileri kırpar
+  veya uzatır. Düzenle → Eskiz blokları ile .ekblok al veya ver. Kopyalar
+  bağımsızdır. Kement eğri sınırlarını örnekleyerek seçer.
+• Gelişmiş → Loft ile 2–10 kesit bağla. Köşe eşleme dikdörtgenlerde çalışır.
+  Süpürme için 2–32 nokta, yay ve çember için 3 nokta gir. Burulma ve
+  yön kılavuzu düz yol içindir. Gelişmiş eşleme ve eğri yollu sonuçlar
+  .eksen içinde düzenlenir, FCStd içinde sabit katı olarak saklanabilir.
+  Doğrusal dizi, dairesel dizi ve ayna için bir ekleme veya kesim eskizi seç.
+  Dizi elemanlarının çakışmaması gerekir. En çok 64 eleman kullanılabilir.
+• Delik sihirbazı düz, silindirik havşalı veya konik havşalı delik oluşturur.
+  Kabuk, kalıp açısı, ölçek, ofset, yüz it/çek ve gövde aynalama Gelişmiş’tedir.
+• Üretim → Sac levha ile düz, L, U veya Z kesit oluştur. Her kanadın boyu
+  ve açısı bağımsızdır (5–150°). Büküm payını K ile hesapla veya elle gir.
+  DXF, düz panellere sonradan eklenen ve doğrulanan tam kesimleri de içerir.
+  Kör, eğik veya bükümden geçen özel kesimlerde dışa aktarım engellenebilir.
+  Köşe işlemleri, büküm çentikleri ve şaşırtmalı delik dizisi sac aracında.
+  Profil aracında iki uç noktası arasına dolu, boş, L veya U kesit yerleştirilir.
+• Çizim → İlişkiler ile doğru ve daireler için ölçü ve geometrik ilişki gir.
+  En çok 64 öğe kullan. Geometriyi elle değiştirdiğinde ilişkileri kontrol et.
+• Üretim → Gövde işlemleri ile katı böl, aynala, birleştir veya çıkar.
+  Sonuçlar bağımsız katılardır. Kaynak değiştiğinde otomatik güncellenmez.
+• Denklemler standart plaka, disk, delik ve cep ölçülerini değişkenlere bağlar.
+  Dosyayı .eksen olarak kaydet. FCStd aktarımında ölçülerin son değeri kullanılır.
+• Varyantlar aynı projede en çok 20 bağımsız model kopyası tutar. Dosya sınırı
+  32 MB. Yeni dosyaları 0.17 ile aç. Eski projeler için bir kopya üzerinde çalış.
+• Değerlendir → Kesit, model geometrisini değiştirmez. Kütle hesabında malzemeyi
+  bileşenlere ayrı ayrı veya tüm montaja birlikte atayabilirsin. Montajda çakışan hacimler ayrı sayılır.
+• Teknik resim → antet ve ölçüleri düzenle, SVG veya Yazdır / PDF ile kaydet.
+  Projeye uygula, pencereyi kapat ve Ctrl+S ile .eksen dosyasını kaydet.
+  En fazla 16 pafta kaydedilir. Model değiştiğinde ölçüleri kontrol et.
+
+MONTAJ
+
+• Alt montajlar tek seviyelidir. Rijit veya esnek grup, görünürlük, yalıtma,
+  delik hizalama ve yol boyunca dizilimi Montaj sekmesinde bulabilirsin.
+  Konum listesi, kaynak değiştiğinde yeniden oluşturulmalıdır.
+• Hareket etüdü tek sürülen eksende 2–24 anahtar kare, motor veya kütle ve
+  yay kullanır. Süre en çok 20 saniye, örnekleme 30 Hz. Mesafe ve girişim
+  bir parça çifti için seçili anlarda hesaplanır. İki örnek arasındaki
+  temas kaçabilir. Çarpışma kuvveti hesaplanmaz. CSV veya WebM kaydedilir.
+• Teknik resimde görünüşe göre gizleme, kesit, sac açınımı ve parça listesi
+  kullan. Örtüşen parçalarda otomatik balon uçlarını kontrol et. Kademeli
+  delikler tek çağrıda birleşmez. Şase kesim listesi ilk profil tanımına dayanır.
+• Bir parça açıkken Montaj’a bas. İlk bileşen sabitlenir. Parça ekle ile
+  örneklerden, .eksen veya tek katılı STEP dosyalarından en çok 20 parça birleştir.
+• Montaj ilişkisi ile düz veya silindirik yüzleri bağla. Hareketli parça
+  başına en çok 12 standart yüz ilişkisi kurulabilir.
+  Parça listesi CSV olarak indirilebilir.
+• Serbest konumlandırmada XYZ ve üç dönüş açısını gir. Eş eksenli ilişki
+  parçaların yerel Z eksenlerini hizalar. Üste veya alta oturtma, parçaların
+  Z sınırlarını referans alır. Bunlar parça koordinatlarına göre çalışır.
+• Montajda kes, seçilen parçaların işlem ağacına ayrı kesim eskizleri ekler.
+  Konum ve hareket ile geçişleri ve patlatılmış görünümü oynatabilirsin.
+  Bu bir konum önizlemesidir. Fiziksel temas hesaplanmaz.
+• Seçilen bileşeni Parçayı düzenle ile aç. Montaja dön ile değişiklikleri
+  ve CAM ayarlarını montaja taşı. Kaynak dosyan yerinde değiştirilmez.
+• Çakışma kontrolü ortak katı hacmini gösterir. Patlatılmış görünüm
+  parçaları yalnızca ekranda ayırır. Çıktılar montaj konumlarını kullanır.
+• Montaj ilişkileri .eksen içinde korunur. FCStd montaj çıktısı ayrı ayrı
+  taşınabilir katılar içerir. Eksen’in ilişkileri FreeCAD’e aktarılmaz.
+
+CAM
+
+• Alın frezeleme, punta delme, delme, delik frezeleme, cep ve kontur için
+  plaka veya disk kullan. CAM merkezi ve üst düzlemi otomatik belirler.
+  Üst yüzdeki düz delik ve eksenlere paralel dikdörtgen cepler katıyla
+  doğrulanır. Silindirik ve konik havşalarda önce ana deliği işle.
+  Konik takımın düz uç çapı ve tepe açısı derinliği belirler.
+• Elle yön vermek istersen düz yüz seç. Üretim → Bağlama yönü ile
+  seçilen yüzü üste alan ayrı bir işleme kopyası hazırla. Tek yönden
+  erişilebilen plaka ve diskler desteklenir. Montajda önce parçayı aç.
+• CAM → Takım listesi. Çap ve kesme ayarlarını adlandır. Projede sakla
+  veya JSON ile aktar. Takım seçtikten sonra hedefleri ve sınırları doğrula.
+  Üretilebilirlik ile girdiğin et, freze çapı, oran ve erişim kurallarını denetle.
+• Tezgâh ve bağlama ile G54 sınırlarını ve en çok sekiz dikdörtgen bölgeyi
+  tanımlayabilirsin. Kontrol isteğe bağlıdır. Takım çapını ve girilen
+  ek boşluğu kullanır. Tutucu denetimini açmak için ölçüleri gir.
+• Bir operasyon seçip takım ve paso ayarlarını gir. Hesapla’ya bas.
+  Oynatma hızı temsilidir. İşlem planında en çok 24 operasyon sıralanır.
+  Taslak ZIP her operasyon için ayrı NC ve bir kurulum çizelgesi içerir.
+  Geometri değişirse işlemleri güncel modele bağla ve tekrar kontrol et.
+• G54 için XY parça merkezi, Z0 üst yüzeydir. Ölçüler mm cinsindendir.
+• G-code yalnızca taslaktır. Örnek değerler kesme önerisi değildir.
+  NC dosyaları tezgâha özel son işlemciden geçmez.
+  Dış konturda köprü, delmede uç boyu veya alt yüzeyi geçme payı eklenmez.
+  Doğrulamadan tezgâhta çalıştırma.
+
+DOSYALAR VE KISAYOLLAR
+
+1–6          Üstteki ayar düğmesinden komut ata. Aynı menüde Shift + sağ
+             tuşla sürükleme yönlerini seç. Ayarlar bilgisayarda saklanır.
+Ctrl+S       Projeyi .eksen olarak indir. Ctrl+O ile yeniden aç.
+Ctrl+Z / Y   Geometri işlemini geri al veya yinele.
+Ctrl+1…7     Ön, arka, sol, sağ, üst, alt ve izometrik görünüş.
+Esc          Etkin araçtan çık veya düzenlemeyi iptal et.
+Çizimde      L çizgi, R dikdörtgen, Shift+R merkezden dikdörtgen, C daire,
+             D ölçü düzenleme. Ctrl+Enter ile uygula. Orta tuşla kaydır.
+FCStd        FreeCAD’de aç. CAM yolu sabittir. Değişiklikte tekrar hesapla.
+STEP / STL   Katı model veya üçgen ağ olarak dışa aktar.
+DXF          Uygun plakalar ve disklerde derinliksiz üst görünüş konturları.
+
+Uygulama bu bilgisayarda çalışır. Çıkmak için pencereyi kapatıp terminalde
+Ctrl+C kullan.

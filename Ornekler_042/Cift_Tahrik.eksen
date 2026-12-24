@@ -1,0 +1,193 @@
+{
+  "name": "Çift tahrik",
+  "version": 8,
+  "assemblyId42": "e3682678baa84103a9a5ff5747b05efe",
+  "model": {
+    "components": [
+      {
+        "id": "case0",
+        "name": "Gövde 1",
+        "model": {
+          "stock": {
+            "type": "rect",
+            "t": 30.0,
+            "w": 42.0,
+            "h": 42.0,
+            "r": 0.0
+          },
+          "features": []
+        },
+        "position": [
+          -40.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fixed": true,
+        "mate": null,
+        "sub42": {
+          "source": "ab460cf3db41429c950642d37018c42c",
+          "child": "case",
+          "group": "group0",
+          "variant": "Ana"
+        }
+      },
+      {
+        "id": "shaft0",
+        "name": "Mil 1",
+        "model": {
+          "stock": {
+            "type": "disc",
+            "t": 19.0,
+            "w": 10.0,
+            "h": 10.0,
+            "r": 5.0
+          },
+          "features": []
+        },
+        "position": [
+          -40.0,
+          0.0,
+          19.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "mate": {
+          "target": "case0",
+          "mode": "rigid",
+          "offset": 0.0,
+          "position": [
+            0.0,
+            0.0,
+            19.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "sub42": {
+          "source": "ab460cf3db41429c950642d37018c42c",
+          "child": "shaft",
+          "group": "group0",
+          "variant": "Ana"
+        }
+      },
+      {
+        "id": "case1",
+        "name": "Gövde 2",
+        "model": {
+          "stock": {
+            "type": "rect",
+            "t": 30.0,
+            "w": 42.0,
+            "h": 42.0,
+            "r": 0.0
+          },
+          "features": []
+        },
+        "position": [
+          40.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "mate": null,
+        "sub42": {
+          "source": "ab460cf3db41429c950642d37018c42c",
+          "child": "case",
+          "group": "group1",
+          "variant": "Ana"
+        }
+      },
+      {
+        "id": "shaft1",
+        "name": "Mil 2",
+        "model": {
+          "stock": {
+            "type": "disc",
+            "t": 19.0,
+            "w": 10.0,
+            "h": 10.0,
+            "r": 5.0
+          },
+          "features": []
+        },
+        "position": [
+          40.0,
+          0.0,
+          19.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fixed": false,
+        "mate": {
+          "target": "case1",
+          "mode": "rigid",
+          "offset": 0.0,
+          "position": [
+            0.0,
+            0.0,
+            19.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "sub42": {
+          "source": "ab460cf3db41429c950642d37018c42c",
+          "child": "shaft",
+          "group": "group1",
+          "variant": "Ana"
+        }
+      }
+    ],
+    "groups": [
+      {
+        "id": "group0",
+        "name": "Tahrik 1",
+        "members": [
+          "case0",
+          "shaft0"
+        ],
+        "rigid": true,
+        "anchor": "case0",
+        "attached": [
+          "shaft0"
+        ]
+      },
+      {
+        "id": "group1",
+        "name": "Tahrik 2",
+        "members": [
+          "case1",
+          "shaft1"
+        ],
+        "rigid": true,
+        "anchor": "case1",
+        "attached": [
+          "shaft1"
+        ]
+      }
+    ]
+  }
+}

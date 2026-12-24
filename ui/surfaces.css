@@ -1,0 +1,24 @@
+.pill.face-actions{padding:5px 8px;border-radius:6px;gap:4px;background:white;flex-wrap:wrap;justify-content:center}
+.pill.face-actions button{height:29px;font-size:12px;color:#1b527d}
+.pill.face-actions button.primary{color:white}
+.pill.face-actions span{padding:0 5px;border-right:1px solid #cddce9}
+.pill.sectionbar select{width:52px}
+.pill.sectionbar span{min-width:69px}
+#band #modes{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+#band #modes button{flex:none}
+#band #modes button:last-child{background:#edf2f7;gap:6px}
+@media(max-width:940px){#band #modes button{min-width:76px;padding:0 10px}.face-actions button i{display:none}}
+#arr .fields{margin-top:14px}
+#modal .fields .field{line-height:1.4}
+#modal .err{white-space:normal}
+.ek-table{width:100%;font-size:12px;line-height:1.4;border-collapse:collapse;user-select:text}
+.ek-table td{font-variant-numeric:tabular-nums;padding:6px;border:1px solid #ccd8e4;overflow-wrap:anywhere}
+.ek-table tr:first-child{background:#eef4f9}
+#propResults{margin-top:12px;user-select:text}
+#propResults h3{margin:13px auto 6px}
+#propResults td{text-align:right;background:#f8fafc}
+.variant{display:flex;align-items:center;gap:6px;border-top:1px solid #e0e8ee;padding:6px 0;min-height:36px}
+.variant span{flex:1;overflow-wrap:anywhere}
+.variant button{height:26px;font-size:12px}
+#variantEditor h3{margin-top:16px}
+#variantEditor input{width:100%;padding:8px}

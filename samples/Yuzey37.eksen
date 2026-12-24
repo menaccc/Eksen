@@ -1,0 +1,47 @@
+{
+  "version": 8,
+  "name": "Eğimli kalıp",
+  "model": {
+    "stock": {
+      "type": "rect",
+      "w": 90,
+      "h": 60,
+      "t": 8,
+      "r": 6
+    },
+    "features": [],
+    "operations": [
+      {
+        "kind": "loft",
+        "mode": "add",
+        "length": -16,
+        "z": 0,
+        "profile": {
+          "type": "circle",
+          "x": -11,
+          "y": 0,
+          "r": 23
+        },
+        "top": {
+          "type": "circle",
+          "x": -11,
+          "y": 0,
+          "r": 10
+        },
+        "blend": "ruled"
+      },
+      {
+        "kind": "extrude",
+        "mode": "add",
+        "length": -9,
+        "z": 0,
+        "profile": {
+          "type": "circle",
+          "x": 27,
+          "y": 0,
+          "r": 11
+        }
+      }
+    ]
+  }
+}

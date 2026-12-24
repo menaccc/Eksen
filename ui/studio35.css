@@ -1,0 +1,36 @@
+/* Leave hit areas, low-density layouts and the user-configurable ribbon intact. */
+#eksenPaint35{position:absolute;top:0;left:0;width:0;height:0;overflow:hidden;pointer-events:none}
+svg.solidIcon35{display:block;pointer-events:none;flex:none;overflow:visible}
+body .brand img{width:33px;height:33px;object-fit:contain;filter:drop-shadow(0 1px 1px #133b671c)}
+body .brand strong,.welcome9 .hero9 strong{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;font-weight:750;letter-spacing:-.05em;color:#102f53}
+body .brand strong{font-size:23px;padding-bottom:3px}
+body .workspaceTabs26 button i,body .workspaceTabs26 button svg.solidIcon35{width:19px;height:19px}
+body .workspaceTabs26 button[aria-pressed=true] svg.solidIcon35,button.primary svg.solidIcon35{filter:drop-shadow(0 0 .75px #ffffffed)}
+body>header .quick .solidIcon35{width:19px;height:19px}
+#band #tools{background:linear-gradient(#ffffff,#f1f5f9);padding-block:2px}
+#band #tools button{height:65px;gap:3px;padding-block:3px 1px;border-radius:5px}
+#band #tools button i,#band #tools button i svg{width:30px!important;height:30px!important}
+#band #tools svg.solidIcon35{filter:drop-shadow(0 1.1px .7px #11375a24)}
+#band #tools button:not(:disabled):hover{background:linear-gradient(#f4faff,#d9edff);border-color:#98bfe1}
+#band #tools button:not(:disabled):hover svg.solidIcon35{filter:drop-shadow(0 1.6px 1.2px #17538033) brightness(1.06)}
+#band #tools button:disabled svg.solidIcon35{filter:grayscale(.55)}
+#right .topcard>i:has(.solidIcon35){background:transparent}
+#right .topcard>i svg.solidIcon35{width:30px!important;height:30px!important}
+#right .flowShapes i svg.solidIcon35{width:24px;height:24px}
+.eskiz .sk-bar i .solidIcon35{width:21px;height:21px}
+.step-reader .sr-head .brand img{filter:none}
+@media(max-height:790px){
+ body .brand img{width:30px;height:30px}
+ #band #tools button{height:60px;padding-block:2px 0;gap:2px}
+ #band #tools button i,#band #tools button i svg{width:27px!important;height:27px!important}
+}
+@media(max-width:1180px){
+ body .workspaceTabs26 button i,body .workspaceTabs26 button svg.solidIcon35{width:17px;height:17px}
+ .eskiz .sk-bar i .solidIcon35{width:18px;height:18px}
+}
+@media(max-width:930px){
+ #band #tools button i,#band #tools button i svg{width:26px!important;height:26px!important}
+}
+@media(forced-colors:active){
+ #band #tools svg.solidIcon35,body .brand img{filter:none}
+}

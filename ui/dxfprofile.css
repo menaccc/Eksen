@@ -1,0 +1,10 @@
+dialog.dxfDialog{width:min(500px,95vw);margin:auto;overflow:auto;border-radius:6px;background:#fff}
+.dxfDialog h2{min-height:43px;background:linear-gradient(#fff,#e9eff5)}
+.dxfDialog h2 button{margin-left:auto}
+.dxfDialog form{display:flex;flex-direction:column;gap:12px;padding:16px 19px}
+.dxfDialog strong{overflow-wrap:anywhere}
+.dxfDialog .dxfPreview{display:grid;place-items:center;min-height:110px;height:min(32vh,240px);border:1px solid #ccdae9;border-radius:4px;background-color:#f8fafc;background-image:linear-gradient(#e4ebf4 1px,transparent 1px),linear-gradient(90deg,#e4ebf4 1px,transparent 1px);background-size:20px 20px}
+.dxfPreview svg{width:100%!important;height:100%!important;min-width:0;min-height:0}
+.dxfInfo{color:#415873;font-size:12px}
+.dxfDialog .actions,.dxfDialog .check,.dxfDialog .err{margin:0}
+.dxfDialog .err:not(:empty){display:block}

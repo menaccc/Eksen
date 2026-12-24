@@ -1,0 +1,17 @@
+{
+ "version":1,"name":"Yatak plakası",
+ "model":{
+   "stock":{"type":"rect","w":144,"h":96,"t":16,"r":10},
+   "features":[
+    {"id":"f1","type":"hole","x":0,"y":0,"d":40,"through":true,"depth":16},
+    {"id":"f2","type":"pocket","x":-43,"y":0,"w":22,"h":48,"r":8,"depth":8,"through":false},
+    {"id":"f3","type":"pocket","x":43,"y":0,"w":22,"h":48,"r":8,"depth":8,"through":false},
+    {"id":"f4","type":"hole","x":-60,"y":36,"d":9,"through":true,"depth":16},
+    {"id":"f5","type":"hole","x":60,"y":36,"d":9,"through":true,"depth":16},
+    {"id":"f6","type":"hole","x":60,"y":-36,"d":9,"through":true,"depth":16},
+    {"id":"f7","type":"hole","x":-60,"y":-36,"d":9,"through":true,"depth":16},
+    {"id":"f8","type":"pocket","x":0,"y":-34,"w":46,"h":12,"r":6,"depth":5,"through":false},
+    {"id":"f9","type":"pocket","x":0,"y":34,"w":46,"h":12,"r":6,"depth":5,"through":false}
+   ]},
+ "cam":{"op":"pocket","tool":6,"stepdown":2,"stepover":40,"safe":5,"feed":600,"plunge":150,"rpm":10000,"target":"all"}
+}

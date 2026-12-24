@@ -1,0 +1,55 @@
+dialog.p3-dialog{width:min(1220px,96vw);height:min(790px,94vh);max-height:94vh;margin:auto;background:white;color:#1c3449;border:1px solid #9caebe;border-radius:6px;overflow:hidden;box-shadow:0 12px 44px #1b304e47}
+.p3-dialog[open]{display:grid;grid-template-rows:45px minmax(0,1fr)}
+.p3-dialog button{height:32px;font-size:12px;border-radius:3px}
+.p3-head,.p3-checkfit strong,.p3-key,.p3-key span,.p3-bar,.p3-dialog .p3-check,.p3-scale,.p3-threshold,.p3-foot>div:last-child{display:flex;align-items:center;gap:8px}
+.p3-head{padding:0 12px;gap:12px;background:linear-gradient(#fff,#edf1f6);border-bottom:1px solid #ccd7e1}
+.p3-head i{color:#1864a6}
+.p3-head strong{font-size:15px;white-space:nowrap}
+.p3-head span{color:#51677d;border-left:1px solid #bfcedb;padding-left:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p3-head button{margin-left:auto}
+.p3-main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 318px}
+.p3-viewport{position:relative;overflow:hidden;min-height:0}
+.p3-viewport canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.p3-viewport canvas:active{cursor:grabbing}
+.p3-bar,.p3-key{position:absolute;left:50%;transform:translateX(-50%);background:#ffffffed;border:1px solid #ccd7e2;border-radius:5px;box-shadow:0 2px 6px #172d4f14;white-space:nowrap}
+.p3-bar{top:13px;gap:1px;padding:2px;max-width:97%;overflow-x:auto}
+.p3-key{bottom:14px;gap:14px;color:#2a435b;font-size:12px;padding:7px 11px}
+.p3-key span::before{content:"";display:block;width:12px;height:12px;background:#d34b29;border-radius:2px}
+.p3-key span+span::before{background:#309f78}
+.p3-dialog form{display:flex;flex-direction:column;min-height:0;padding:0;background:#f8fafc;border-left:1px solid #c5d0db}
+.p3-scroll{overflow-y:auto;flex:1;padding:16px 14px;font-size:12px}
+.p3-dialog h3{margin:0 0 10px;color:#3e576f;font-size:11.5px}
+.p3-dialog h3:not(:first-child){padding-top:15px;border-top:1px solid #d5dde5;margin-top:15px}
+.p3-xyz,.p3-axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.p3-axes button{border:1px solid #c3d0dd;background:#fff}
+.p3-axes button.active{background:#dbeefe;color:#10538f;border-color:#86b3dc}
+.p3-axes small{color:#60778e;font-size:11px}
+.p3-check{margin-top:11px;font-size:12.5px}
+.p3-check input{accent-color:#135ea5;margin:0}
+.p3-scale,.p3-threshold{align-items:flex-end;gap:6px}
+.p3-scale{margin-top:13px}
+.p3-dialog label{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0;color:#364e65}
+.p3-dialog .p3-check{flex-direction:row}
+.p3-dialog label>span{display:flex;align-items:center;flex:1;gap:2px;color:#5b7085;font-size:11px;padding:0 6px;background:white;border:1px solid #b7c6d5;border-radius:3px}
+.p3-dialog label>span:focus-within{border-color:#1d73bf}
+.p3-dialog input[type=number]{appearance:textfield;width:100%;height:30px;min-width:0;background:transparent;outline:0;border:0;padding:0;color:#12334d;font-size:13px;user-select:text}
+.p3-dialog input::-webkit-inner-spin-button{appearance:none}
+.p3-dialog input:invalid{color:#af2630}
+.p3-checkfit{margin-top:12px;padding:10px 12px;border-radius:4px;background:#eaf7f1;color:#17624c;border:1px solid #c1e3d7;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.65}
+.p3-checkfit.outside{color:#9c3f15;background:#fff3e9;border-color:#edc8a9}
+.p3-stats{margin:12px 0}
+.p3-stats .kv{margin-bottom:6px}
+.p3-scroll>small{display:block;line-height:1.5;color:#596c80;font-size:11.5px}
+.p3-foot{padding:12px 14px;border-top:1px solid #c8d5e0;background:white}
+.p3-foot button{flex:1;height:36px}
+.p3-foot .err:not(:empty){display:block;margin:0 0 8px;color:#9f3026}
+@media(max-width:760px){.p3-main{grid-template-rows:40% 60%;grid-template-columns:100%}.p3-dialog form{border-left:0;border-top:1px solid #c5d0db}.p3-bar{top:4px}.p3-key{bottom:4px}.p3-scroll{padding:9px 13px}}
+.p3-foot .err:empty{display:none}
+@media(min-width:761px) and (max-height:820px){
+ .p3-scroll{padding:12px 14px}
+ .p3-dialog h3:not(:first-child){padding-top:10px;margin-top:10px}
+ .p3-dialog h3{margin-bottom:7px}
+ .p3-check,.p3-scale{margin-top:8px}
+ .p3-checkfit{margin-top:9px;padding:7px 10px}
+ .p3-stats{margin:8px 0}
+}

@@ -1,0 +1,38 @@
+{
+  "version": 8,
+  "name": "Açık yay ve çizgi",
+  "model": {
+    "sketchOnly": true,
+    "draftSketches": [
+      {
+        "id": "@dacikyay",
+        "name": "Yaylı açık yol",
+        "spec": {
+          "open": true,
+          "profile": {
+            "type": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                20,
+                10
+              ]
+            ],
+            "bulges": [
+              0,
+              0.41421356237309503,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

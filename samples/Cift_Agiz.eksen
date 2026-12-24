@@ -1,0 +1,46 @@
+{
+  "model": {
+    "stock": {
+      "type": "disc",
+      "t": 8.0,
+      "w": 18.0,
+      "h": 18.0,
+      "r": 9.0
+    },
+    "features": [],
+    "finishing": [
+      {
+        "type": "thread",
+        "wall": {
+          "face": 1,
+          "inside": false,
+          "radius": 9.0,
+          "length": 8.0,
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            0.0,
+            0.0,
+            -8.0
+          ]
+        },
+        "pitch": 1.5,
+        "value": 0.81,
+        "length": 8.0,
+        "offset": 0.0,
+        "angle": 0.0,
+        "flank": 60.0,
+        "flat": 0.1875,
+        "starts": 2,
+        "end": "max",
+        "hand": "right",
+        "mode": "cut"
+      }
+    ]
+  },
+  "name": "Çift ağızlı diş",
+  "version": 8
+}

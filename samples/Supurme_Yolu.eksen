@@ -1,0 +1,38 @@
+{
+  "version": 8,
+  "name": "Süpürme yolu",
+  "model": {
+    "sketchOnly": true,
+    "draftSketches": [
+      {
+        "id": "@dsweep17",
+        "name": "Teğet yaylı yol",
+        "spec": {
+          "open": true,
+          "profile": {
+            "type": "polygon",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                25,
+                0
+              ],
+              [
+                40,
+                15
+              ]
+            ],
+            "bulges": [
+              0,
+              0.41421356237309503,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

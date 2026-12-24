@@ -1,0 +1,36 @@
+dialog.docDialog{width:min(540px,94vw);margin:auto;background:#fff;border:1px solid #98afc2;border-radius:6px;color:#23394d;overflow:auto;box-shadow:0 16px 55px #14395636}
+.docDialog h2{position:sticky;top:0;z-index:1;min-height:43px;background:linear-gradient(#fff,#edf2f7);color:#183d5e;font-size:15px}
+.docDialog h2 button{margin-left:auto;border:0;padding:0}
+.docDialog form{padding:16px 19px;display:flex;flex-direction:column;gap:12px}
+.docDialog button{height:31px;padding:0 11px;flex-shrink:0;font-size:12px}
+.docDialog label{display:flex;flex-direction:column;gap:5px;color:#435970;min-width:0;font-size:12px}
+.docDialog input[type=text],.docDialog select,.docDialog textarea{width:100%;background:#fff;border:1px solid #b6c5d2;border-radius:3px;color:#18334c;font:13px "Segoe UI",sans-serif;padding:6px 8px;min-width:0;min-height:32px;user-select:text}
+.docDialog textarea{resize:vertical;min-height:48px;max-height:22vh}
+.docDialog .docToggle{flex-direction:row;align-items:center;gap:8px}
+.docToggle input{accent-color:var(--c)}
+.docDialog small{font-size:12px;line-height:1.55;color:#576b7d}
+.docRow,.docActions,.docSub{display:flex;align-items:center;gap:7px;min-width:0}
+.docRow{padding:7px 0;border-bottom:1px solid #e2e9ef}
+.docRow+.docRow{margin-top:-11px}
+.docRow span{flex:1;min-width:0;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.docRow span small{display:block;font-weight:400;font-size:11.5px;color:#4f677d}
+.docActions{justify-content:flex-end;flex-wrap:wrap}
+.docSub{justify-content:space-between}
+.docSummary{display:grid;gap:4px 18px;grid-template-columns:minmax(0,1fr) auto;background:#f2f6fa;border:1px solid #d3dfe9;border-radius:4px;padding:10px}
+.docSummary .kv{margin:0;gap:10px;font-size:12px}
+.docSummary .kv strong{min-width:0;overflow-wrap:anywhere}
+.docChoices,.docFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.docChoices button{height:56px}
+.docCustom{display:grid;grid-template-columns:1fr 1.3fr 1fr auto;align-items:end;gap:8px;margin-bottom:7px}
+.docCustom button,.docDialog [data-doc^=remove-],.docDialog [data-doc=clear]{color:var(--red)}
+.docDialog .err:not(:empty){display:block;color:var(--red);line-height:1.4;font-size:12px}
+.docDialog .err:empty,.docExtras:empty{display:none}
+.docEmpty{text-align:center;color:#597086;padding:21px 0;background:#f6f8fa;border:1px solid #d7e0e8}
+#docTabs,#docRecover{position:absolute;display:flex;gap:2px;align-items:center;background:#f0f4f9;border:1px solid #c4d0db}
+#docTabs{left:0;bottom:0;right:0;overflow-x:auto;scrollbar-width:thin;border-width:1px 0 0;padding:1px 3px}
+#stage #docTabs button{display:block;white-space:nowrap;flex-shrink:0;max-width:190px;height:26px;font-weight:500;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+#stage #docTabs button.active{border-radius:1px;background:#fff;color:#06538e;box-shadow:inset 0 -2px #1563ab}
+#stage #docTabs button i{display:flex}
+#stage:has(#docTabs:not([hidden])) #bottom{bottom:46px}
+#docRecover{right:12px;bottom:43px;border-radius:5px;box-shadow:0 3px 14px #122f471a}
+@media(max-width:560px){.docFields,.docSummary,.docChoices{grid-template-columns:1fr}.docCustom{grid-template-columns:1fr 1fr}}

@@ -1,0 +1,76 @@
+/* ARI-035. Persist an actual tree selection and recall it after a project round trip. */
+require('./session9.js')(async({page,assert,cmd,read,idle,$,fs,path,home})=>{
+ const original=await read(),volume=await page.evaluate(()=>mesh.volume)
+ const name='Delik ve cep',renamed='Göbek ölçüleri'
+ const members=()=>$('#selection9 [data-value9]').evaluateAll(rows=>rows.map(el=>el.dataset.value9).sort())
+ const check=async dirtyFlag=>{
+  await idle()
+  const state=await read()
+  assert.equal(state.dirty,dirtyFlag,'selection-set dirty flag')
+  assert.deepEqual(state.project.model,original.project.model)
+  assert(Math.abs(await page.evaluate(()=>mesh.volume)-volume)<.001,'selection sets cannot change solid volume')
+  return state
+ }
+ const manage=async()=>{
+  await cmd('pick9');await $('#pick9Manage').click()
+  await $('#sets9').waitFor()
+ }
+ const saveName=async title=>{
+  await $('#setName9').fill(title)
+  await $('#setSave9').click()
+  await page.waitForFunction(title=>!waiting&&project.selectionSets9?.[0]?.name===title,title)
+ }
+ const closeIfOpen=async()=>{
+  if(await $('#sets9').isVisible())await page.keyboard.press('Escape')
+  await $('#sets9').waitFor({state:'hidden'})
+ }
+ assert(!original.dirty)
+ await $('#left .node[data-id="f1"]').first().click()
+ await $('#left .node[data-id="f3"]').first().click({modifiers:['Control']})
+ assert.deepEqual(await members(),['f1','f3'])
+ await $('#multiStore9').click()
+ await $('#sets9').waitFor()
+ await saveName(name)
+ await $('#sets9').waitFor({state:'hidden'})
+ const saved=await check(true)
+ assert.equal(saved.project.selectionSets9.length,1)
+ await page.keyboard.press('Escape')
+ await $('#selection9').waitFor({state:'hidden'})
+ const [file]=await Promise.all([page.waitForEvent('download'),page.keyboard.press('Control+s')])
+ const target=path.join(home,'Kümeler.eksen')
+ await file.saveAs(target)
+ assert.deepEqual(JSON.parse(fs.readFileSync(target,'utf8')).selectionSets9,saved.project.selectionSets9)
+ await check(false)
+ console.log('ARI-035 selected hole and pocket, saved named set, project dirty flag, geometry and download OK')
+
+ await cmd('new');await cmd('blank-rect')
+ assert.equal((await read()).project.selectionSets9?.length||0,0)
+ await $('#file').setInputFiles(target)
+ await page.waitForFunction(name=>!waiting&&project.selectionSets9?.[0]?.name===name,name)
+ const opened=await check(false)
+ assert.deepEqual(opened.project.selectionSets9,saved.project.selectionSets9)
+ await manage()
+ await $('#sets9 [data-recall9="0"]').click()
+ await $('#sets9').waitFor({state:'hidden'})
+ await $('#selection9 [data-value9]').nth(1).waitFor()
+ assert.deepEqual(await members(),['f1','f3'])
+ assert.deepEqual((await check(false)).historyBack,opened.historyBack)
+ console.log('ARI-035 project isolation, reopened selection members, recall without geometry or history edits OK')
+
+ await manage()
+ await $('#sets9 [data-rename9="0"]').click()
+ await saveName(renamed)
+ const edited=await check(true)
+ assert.equal(edited.project.selectionSets9.length,1)
+ if(!await $('#sets9').isVisible())await manage()
+ await $('#sets9 [data-delete9="0"]').click()
+ await page.waitForFunction(()=>!waiting&&!project.selectionSets9?.length)
+ await closeIfOpen()
+ const removed=await check(true)
+ assert.equal(removed.historyBack.length,edited.historyBack.length+1)
+ await cmd('undo')
+ assert.deepEqual((await check(true)).project.selectionSets9,edited.project.selectionSets9)
+ await cmd('redo')
+ assert.equal((await check(true)).project.selectionSets9?.length||0,0)
+ console.log('ARI-035 rename, delete, undo restores renamed set, redo removes it, volume unchanged OK')
+}).catch(e=>{console.error(e);process.exitCode=1})

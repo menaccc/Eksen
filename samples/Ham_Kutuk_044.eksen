@@ -1,0 +1,203 @@
+{
+  "version": 8,
+  "name": "Kütük örneği",
+  "model": {
+    "stock": {
+      "type": "rect",
+      "t": 8.0,
+      "w": 110.0,
+      "h": 70.0,
+      "r": 0.0
+    },
+    "features": [
+      {
+        "id": "a",
+        "type": "hole",
+        "through": true,
+        "depth": 8.0,
+        "x": 40,
+        "y": 20,
+        "d": 6.0
+      },
+      {
+        "id": "b",
+        "type": "hole",
+        "through": true,
+        "depth": 8.0,
+        "x": -40,
+        "y": 20,
+        "d": 6.0
+      },
+      {
+        "id": "c",
+        "type": "hole",
+        "through": true,
+        "depth": 8.0,
+        "x": -40,
+        "y": -20,
+        "d": 6.0
+      },
+      {
+        "id": "d",
+        "type": "hole",
+        "through": true,
+        "depth": 8.0,
+        "x": 40,
+        "y": -20,
+        "d": 6.0
+      }
+    ]
+  },
+  "cam": {
+    "op": "face",
+    "angle": 90,
+    "nose": 0,
+    "skin": 2,
+    "tool": 12,
+    "stepdown": 2,
+    "stepover": 40,
+    "safe": 5,
+    "feed": 600,
+    "plunge": 125,
+    "rpm": 10000,
+    "target": "all",
+    "allowance": 0
+  },
+  "jobs": {
+    "geometry": {
+      "stock": {
+        "type": "rect",
+        "t": 8.0,
+        "w": 110.0,
+        "h": 70.0,
+        "r": 0.0
+      },
+      "features": [
+        {
+          "id": "a",
+          "type": "hole",
+          "through": true,
+          "depth": 8.0,
+          "x": 40,
+          "y": 20,
+          "d": 6.0
+        },
+        {
+          "id": "b",
+          "type": "hole",
+          "through": true,
+          "depth": 8.0,
+          "x": -40,
+          "y": 20,
+          "d": 6.0
+        },
+        {
+          "id": "c",
+          "type": "hole",
+          "through": true,
+          "depth": 8.0,
+          "x": -40,
+          "y": -20,
+          "d": 6.0
+        },
+        {
+          "id": "d",
+          "type": "hole",
+          "through": true,
+          "depth": 8.0,
+          "x": 40,
+          "y": -20,
+          "d": 6.0
+        }
+      ]
+    },
+    "blank44": {
+      "type": "rect",
+      "w": 130,
+      "h": 88,
+      "t": 10,
+      "x": 2,
+      "y": -1,
+      "top": 2,
+      "material": {
+        "name": "Alüminyum",
+        "density": 2700
+      }
+    },
+    "rows": [
+      {
+        "op": "face",
+        "angle": 90,
+        "nose": 0,
+        "skin": 2,
+        "tool": 12,
+        "stepdown": 2,
+        "stepover": 40,
+        "safe": 5,
+        "feed": 600,
+        "plunge": 125,
+        "rpm": 10000,
+        "target": "all",
+        "allowance": 0
+      },
+      {
+        "op": "spot",
+        "angle": 90,
+        "nose": 0,
+        "skin": 0.5,
+        "tool": 3,
+        "stepdown": 2,
+        "stepover": 40,
+        "safe": 5,
+        "feed": 600,
+        "plunge": 125,
+        "rpm": 10000,
+        "target": "all",
+        "allowance": 0
+      },
+      {
+        "op": "drill",
+        "angle": 90,
+        "nose": 0,
+        "skin": 0.5,
+        "tool": 6,
+        "stepdown": 2,
+        "stepover": 40,
+        "safe": 5,
+        "feed": 600,
+        "plunge": 125,
+        "rpm": 10000,
+        "target": "matched",
+        "allowance": 0
+      },
+      {
+        "op": "profile",
+        "angle": 90,
+        "nose": 0,
+        "skin": 0.5,
+        "tool": 6,
+        "stepdown": 2,
+        "stepover": 40,
+        "safe": 5,
+        "feed": 600,
+        "plunge": 125,
+        "rpm": 10000,
+        "target": "all",
+        "allowance": 0
+      }
+    ]
+  },
+  "blank44": {
+    "type": "rect",
+    "w": 130,
+    "h": 88,
+    "t": 10,
+    "x": 2,
+    "y": -1,
+    "top": 2,
+    "material": {
+      "name": "Alüminyum",
+      "density": 2700
+    }
+  }
+}

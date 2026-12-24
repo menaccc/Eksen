@@ -1,0 +1,15 @@
+#modal:has(#member-form){width:min(742px,96vw)}
+.member-columns{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px}
+.member-input .fields{margin-top:12px}
+.member-input h3{margin:18px 0 9px}
+.member-xyz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.member-length{display:flex;gap:12px;align-items:end;margin-top:15px}
+.member-length label{flex:1}
+.member-dir{display:flex;gap:4px}
+.member-dir button{min-width:36px;height:36px}
+.member-preview{display:grid;place-items:center;background:white;border:1px solid var(--line);border-radius:5px}
+.member-preview svg,.member-sheet svg{display:block;width:100%;max-height:410px}
+.member-sheet svg{margin:0 auto 12px;border:1px solid var(--line);border-radius:4px}
+.member-info strong{white-space:normal;text-align:right;overflow-wrap:anywhere}
+#member-form .err:empty{display:none}
+@media (max-width:660px){.member-columns{grid-template-columns:1fr}.member-preview svg{max-height:260px}}

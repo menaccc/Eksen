@@ -1,0 +1,45 @@
+{
+  "name": "Z braket",
+  "model": {
+    "sheet": {
+      "type": "Z",
+      "w": 100,
+      "length": 150,
+      "t": 2,
+      "h": 40,
+      "r": 3,
+      "k": 0.4,
+      "angle": 60,
+      "angle2": 110,
+      "h2": 47,
+      "holes": [
+        {
+          "panel": "web",
+          "kind": "slotX",
+          "x": 30,
+          "y": 30,
+          "d": 4,
+          "l": 20
+        },
+        {
+          "panel": "left",
+          "kind": "slotY",
+          "x": 10,
+          "y": 30,
+          "d": 3,
+          "l": 20
+        },
+        {
+          "panel": "right",
+          "kind": "circle",
+          "x": 10,
+          "y": 40,
+          "d": 5,
+          "l": 5
+        }
+      ]
+    },
+    "features": []
+  },
+  "version": 6
+}
