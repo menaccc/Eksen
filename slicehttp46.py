@@ -31,6 +31,11 @@ def serve(handler, body, dump):
     try:
         try:
             opts, stl = _unpack(body)
+            if handler.headers.get('X-Eksen-Summary') == '1':
+                # Orientation scoring has no use for the archive or the path
+                # preview. The same planner is used in both cases.
+                preview = slicer46.slice_stl(stl, opts, summary_only=True)
+                return handler.send(200, dump(preview['stats']), 'application/json')
             result = slicer46.slice_stl(stl, opts)
             info = dump(result['stats'])
             code = result['gcode']

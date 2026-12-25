@@ -1,6 +1,6 @@
 # Eksen CAD/CAM
 
-**0.47.1 Beta** · [English](README.en.md) · [Kullanım kılavuzu](BASLA.txt) · [Katkıda bulun](CONTRIBUTING.md)
+**0.48.1 Beta** · [English](README.en.md) · [Kullanım kılavuzu](BASLA.txt) · [Katkıda bulun](CONTRIBUTING.md)
 
 Eksen, FreeCAD'in geometri ve CAM modülleriyle çalışan Türkçe bir CAD/CAM uygulaması. Bir yüzeye eskiz çizebilir, parçaya katı unsurlar ekleyebilir, montajı inceleyebilir ve tanımladığın kütükten takım yolu taslağı oluşturabilirsin.
 
@@ -31,7 +31,9 @@ Windows 11 x64 üzerinde FreeCAD 26.3.0 ile test edildi.
 
 ## 3B baskı ve dilimleme
 
-Eksen 0.47.1 modeli kendi içinde dilimler. Ayrı bir dilimleyici kurman gerekmez. **NumPy ve Shapely 2**, Eksen’in kullandığı FreeCAD Python ortamında bulunmalı. Bu paketler eksikse yerleşimi yine de STL olarak kaydedebilirsin.
+Eksen 0.48.1 modeli kendi içinde dilimler. Ayrı bir dilimleyici kurman gerekmez. **NumPy ve Shapely 2**, Eksen’in kullandığı FreeCAD Python ortamında bulunmalı. Bu paketler eksikse yerleşimi yine de STL olarak kaydedebilirsin.
+
+**Dilimleme → Hız profili** altında Dengeli, Verimli, Orca Standart ve Eksen 0.47 seçenekleri var. Dengeli, OrcaSlicer 2.4.2'nin sayısal hız ve debi ayarlarına pay bırakır. **Verimli · Kısa yollar** seçeneğini ve **En hızlı yönü bul** düğmesini deneyebilirsin. 0,6 mm nozulda 0,20 mm katman için hızlar 0,18 mm profilinden alınır, katman 0,20 mm kalır. Kaynak, ayarlar ve karşılaştırmalar için [Hız profilleri](HIZ_PROFILLERI.md) bölümüne bak.
 
 1. Windows’ta örnek flanşı `Eksen_Dilimle.cmd` ile aç. Kendi parçan için **Dilimleme** sekmesine geç veya **STL aç** düğmesini kullan. Yerleşim CAD modelini değiştirmez.
 2. Yazıcıyı, takılı nozulu (0,4 ya da 0,6 mm) ve filamenti (PLA, PETG veya ABS) seç. Örnek, ELEGOO Centauri Carbon, 0,6 mm nozul ve PLA ile açılır. İki yazıcı profili de dokulu PEI tabla kullanır.

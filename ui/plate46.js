@@ -146,7 +146,7 @@
  function stl(plate){
   if(!plate?.fits||!plate.faces?.length)throw Error(plate?.message||'Geçerli bir tabla hazırla.')
   const {faces,vertices}=plate,buffer=new ArrayBuffer(84+50*faces.length),dv=new DataView(buffer)
-  new Uint8Array(buffer).set(new TextEncoder().encode('Eksen 0.47.1 mm'))
+  new Uint8Array(buffer).set(new TextEncoder().encode('Eksen 0.48.1 mm'))
   dv.setUint32(80,faces.length,true)
   let offset=84
   function write(p,factor=1){

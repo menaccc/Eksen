@@ -1,6 +1,6 @@
 # Eksen CAD/CAM
 
-**0.47.1 Beta** · [Türkçe](README.md) · [Contributing](CONTRIBUTING.md)
+**0.48.1 Beta** · [Türkçe](README.md) · [Contributing](CONTRIBUTING.md)
 
 Eksen is a Turkish-language desktop CAD/CAM application built on FreeCAD. Sketch on a face, add or cut material, inspect assemblies and plan machining operations against a defined stock. The web interface connects to a local Python server bound to `127.0.0.1`.
 
@@ -27,7 +27,9 @@ The optional Windows launcher can be compiled with `build-launcher.cmd`. Keep th
 
 ## 3D printing
 
-Eksen 0.47.1 includes a local slicer. It uses **NumPy and Shapely 2** in FreeCAD’s Python environment. No separate slicer installation is required. You can still arrange and export an STL if these packages are missing.
+Eksen 0.48.1 includes a local slicer. It uses **NumPy and Shapely 2** in FreeCAD’s Python environment. No separate slicer installation is required. You can still arrange and export an STL if these packages are missing.
+
+**Dilimleme → Hız profili** offers Balanced (default), Efficient, Orca Standard and legacy Eksen speeds. The first three use numeric data extracted from [OrcaSlicer system profiles](https://github.com/OrcaSlicer/OrcaSlicer/tree/main/resources/profiles) in version 2.4.2. **En hızlı yönü bul** compares six orientations. Efficient mode can emit G2/G3 arcs on the Centauri Carbon. Confirm arc support before printing. Eksen handles geometry, supports, temperatures, start and end routines, and motion timing locally. A 0.6 mm nozzle at 0.20 mm borrows speed targets from the closest 0.18 mm preset and keeps the selected layer height. Check filament limits before printing. The [Turkish guide](HIZ_PROFILLERI.md) includes test results and the offline import procedure.
 
 1. On Windows, run `Eksen_Dilimle.cmd` to try a sample flange. Open **Dilimleme** for the active model or use **STL aç** to import an STL. Placement leaves the CAD model unchanged.
 2. Select your printer, installed nozzle (0.4 or 0.6 mm) and material (PLA, PETG or ABS). The example defaults to an ELEGOO Centauri Carbon with a 0.6 mm nozzle and PLA. Both profiles assume a textured PEI plate.

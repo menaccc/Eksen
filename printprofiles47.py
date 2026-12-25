@@ -92,10 +92,11 @@ def start(o, count, bounds):
     outbound = 120 * (width + 0.08) * height / _AREA
     inbound = 90 * width * height / _AREA
     exhaust = {'PLA': 255 if printer == 'cc' else 180, 'PETG': 70, 'ABS': 0}[material]
+    prime_feed = min(1200, int(60*(o.get('maxFlow') or 40)/((width+.08)*height)))
     lines += ['G90', 'M83', _part_fan(printer, 0), 'M106 P2 S0', f'M106 P3 S{exhaust}',
               'M204 S1200', 'G1 Z5 F600', f'G1 {a} F6000', f'M109 S{first}',
-              'G92 E0', f'G1 Z{height:g} F600', f'G1 {b} E{outbound:.5f} F1200',
-              f'G1 {c} F1800', f'G1 {d} E{inbound:.5f} F1200', 'G1 E-0.6 F1800',
+              'G92 E0', f'G1 Z{height:g} F600', f'G1 {b} E{outbound:.5f} F{prime_feed}',
+              f'G1 {c} F1800', f'G1 {d} E{inbound:.5f} F{prime_feed}', 'G1 E-0.6 F1800',
               'G1 Z1 F600', 'G92 E0']
     if printer == 'cc':
         lines.append(_stats(count, 0))
@@ -104,7 +105,7 @@ def start(o, count, bounds):
     return '\n'.join(lines) + '\n'
 
 
-def layer(o, index, count):
+def layer(o, index, count, *, fan=None):
     """Update progress before printing the zero-based layer at index."""
     if type(count) is not int or type(index) is not int or not 0 <= index < count:
         raise ValueError('Katman sırası geçersiz.')
@@ -117,7 +118,7 @@ def layer(o, index, count):
         lines += [f'M73 L{index + 1}', f'M991 S0 P{index}']
     if index == 1 and first != other:
         lines.append(f'M104 S{other}')
-    duty = _COOLING[o['material']].get(index)
+    duty = _COOLING[o['material']].get(index) if fan is None else fan
     if duty is not None:
         lines.append(_part_fan(printer, duty))
     return '\n'.join(lines) + '\n'

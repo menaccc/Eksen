@@ -543,7 +543,7 @@ def main():
     server.last=time.monotonic()
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url='http://'+server.host+server.prefix
-    print('Eksen 0.47.1 Beta | FreeCAD '+VERSION+' | Ctrl+C: kapat',flush=True)
+    print('Eksen 0.48.1 Beta | FreeCAD '+VERSION+' | Ctrl+C: kapat',flush=True)
     print(url,flush=True)
     if not args.no_browser: launch(url+('#dilimle' if args.dilimle else '#kutuk' if args.kutuk else '#edingcnc' if args.edingcnc else '#cnc-catalog' if args.cnc_catalog else ''))
     try:

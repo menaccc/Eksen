@@ -30,6 +30,21 @@ dialog.slice46[open]{display:grid;grid-template-rows:48px minmax(0,1fr);inset:0;
 .s46-bed{margin-top:-4px}
 .slice46 button.s46-smooth{margin-top:-4px;min-height:32px;height:auto;white-space:normal;padding:6px 7px;color:#125b99;background:#eff6fe;border:1px solid #bad5ef;border-radius:5px;font-size:12px;font-weight:600;line-height:1.4}
 .slice46 button.s46-smooth[aria-pressed=true]{opacity:1;color:#17624e;background:#edf9f5;border-color:#bee4d8;cursor:default}
+.s46-speed{gap:9px}
+.s46-speed>label{color:#143657;font-weight:650;font-size:14px}
+.s46-targets{font-size:12px;color:#52697d}
+.s46-targets:empty,.s46-source:empty{display:none}
+.s46-targets dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 0;background:#f1f6fb;border-radius:5px;padding:6px 0;text-align:center}
+.s46-targets dl>div+div{border-left:1px solid #d5e2ee}
+.s46-targets dd{font-size:13px;font-weight:650;color:#153e63;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.s46-advanced summary{display:list-item;cursor:pointer;color:#175e9e;font-size:12.5px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.s46-advanced summary:focus-visible{outline:2px solid #377bc0;outline-offset:2px}
+.s46-advanced[open] summary{margin-bottom:9px}
+.s46-source,.s46-times{display:grid;gap:4px;color:#4f667c;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.s46-source{margin-top:8px}
+.s46-source span:first-child{font-weight:600;color:#254a68}
+.s46-times .kv{display:flex;justify-content:space-between;gap:5px;margin:0;padding:0;font-size:12.5px}
+.s46-times .kv strong{color:#153651;font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
 .s46-tools{padding-block:10px;border-bottom:0}
 .s46-tools button{padding:0;justify-content:flex-start;color:#2a6395;font-size:12px}
 .s46-engine{margin-top:auto;padding:13px var(--inset46);gap:9px;border-top:1px solid var(--line46);font-weight:600;color:#9c540c;font-size:12.5px}
@@ -62,6 +77,16 @@ dialog.slice46[open]{display:grid;grid-template-rows:48px minmax(0,1fr);inset:0;
 .slice46 .s46-legend button{min-height:25px;padding:3px 9px;font-size:12px}
 .slice46 .s46-legend button[aria-pressed=true]{color:white;border-color:#a93656;background:#aa3454}
 .s46-locate button{padding:0 4px;gap:5px}
+.s46-axes,.s46-comparison,.s46-direction{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.s46-axes button,.s46-busy button{padding:5px;min-height:31px;gap:6px;white-space:normal}
+.s46-axes button:not(.primary),.s46-busy button{border-color:#b4cee8;background:#eff6fd;color:#155b9b;font-weight:600}
+.s46-comparison{color:#49647c;font-size:12px;line-height:1.45;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.s46-comparison:empty{display:none}
+.s46-comparison strong{font-weight:600;color:#146d58}
+.s46-direction{gap:1px;border-left:3px solid #8babc9;padding-left:8px}
+.s46-direction+.s46-direction{border-color:#209578}
+.s46-direction b{font-weight:600;color:#173f61}
+.s46-caution{color:#98520a}
 .s46-size{font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums}
 .s46-size b{gap:6px;margin-bottom:5px;font-weight:600}
 .s46-size .ok{color:#17745b}
@@ -91,6 +116,9 @@ dialog.slice46[open]{display:grid;grid-template-rows:48px minmax(0,1fr);inset:0;
  .slice46 select,.s46-field{height:31px}
  .s46-top{gap:6px;padding:0 9px}
  .s46-top [data-s46]{padding:0 6px}
+ .s46-config .s46-group{padding-block:10px;gap:8px}
+ .s46-config label{gap:3px}
+ .s46-config .s46-tools,.s46-config .s46-engine{padding-block:7px}
 }
 @media(max-width:1150px){
  body>header .workspaceTabs26 button,.ed-header .workspaceTabs26 button{padding:0 6px}

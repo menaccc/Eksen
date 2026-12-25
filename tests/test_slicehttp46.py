@@ -28,7 +28,7 @@ class Slice46(unittest.TestCase):
         threading.Thread(target=host.serve_forever, daemon=True).start()
         cls.addClassCleanup(host.shutdown)
 
-    def request(self, data=None, expect=200, trusted=True, mime='application/octet-stream'):
+    def request(self, data=None, expect=200, trusted=True, mime='application/octet-stream',summary=False):
         client = http.client.HTTPConnection(self.http.host, timeout=60)
         try:
             if data is None:
@@ -36,7 +36,7 @@ class Slice46(unittest.TestCase):
             else:
                 origin = 'http://'+self.http.host if trusted else 'https://other.invalid'
                 client.request('POST', self.http.prefix+'slice46', body=data,
-                               headers={'Origin': origin, 'Content-Type': mime})
+                               headers={'Origin': origin, 'Content-Type': mime,'X-Eksen-Summary':str(int(summary))})
             res = client.getresponse()
             payload = res.read()
             self.assertEqual(res.status, expect, payload[:120])
@@ -81,6 +81,8 @@ class Slice46(unittest.TestCase):
         n, m = struct.unpack_from('<II', out)
         meta = json.loads(out[8:8+n])
         self.assertEqual(meta['layers'], 10)
+        with patch('pack47.archive', side_effect=AssertionError('Unexpected archive')):
+            self.assertEqual(meta,json.loads(self.request(struct.pack('<I',len(opts))+opts+stl,summary=True)))
         with zipfile.ZipFile(io.BytesIO(out[8+n+m:])) as archive:
             self.assertEqual(out[8+n:8+n+m], archive.read('Metadata/plate_1.gcode'))
 

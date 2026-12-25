@@ -1,4 +1,4 @@
-/* XY extrusion paths from Eksen 0.47.1, millimetres. */
+/* XY extrusion paths from Eksen 0.48.1, millimetres. */
 ;(() => {
  'use strict'
  const legend = [

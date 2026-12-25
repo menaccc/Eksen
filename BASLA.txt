@@ -1,17 +1,17 @@
-EKSEN 0.47.1 BETA  |  3B BASKI VE DİLİMLEME
+EKSEN 0.48.1 BETA  |  3B BASKI VE DİLİMLEME
 
 Başlarken
 Windows’ta arşivi tümüyle çıkar. Eksen.cmd dosyasını aç.
 İsteğe bağlı Eksen.exe başlatıcısını build-launcher.cmd ile derleyebilirsin.
 FreeCAD kurulu olmalı. Bu sürümdeki testlerde FreeCAD 26.3.0 kullanıldı.
 Açık bir sürüm varsa önce projeni kaydet, ardından yeni oturum aç.
-Pencere başlığında Eksen 0.47.1 Beta yazısını kontrol et.
+Pencere başlığında Eksen 0.48.1 Beta yazısını kontrol et.
 Eski FCStd veya NC çıktılarını otomatik olarak güncellemez. Önceki CAM
 işini kaynak modelden yeniden hesapla. NC çıktıları taslaktır.
 
 Dilimleme
 
-Eksen 0.47.1’in yerleşik dilimleyicisi FreeCAD’in Python ortamındaki NumPy ve
+Eksen 0.48.1’in yerleşik dilimleyicisi FreeCAD’in Python ortamındaki NumPy ve
 Shapely 2 paketlerini kullanır. Ayrı bir dilimleyici kurman gerekmez.
 Bu paketler eksikse “Yerleşimi STL kaydet” ile modeli dışa aktarabilirsin.
 
@@ -19,6 +19,35 @@ Eksen_Dilimle.cmd örnek bağlantı flanşını açar. Başlangıç ayarları EL
 Centauri Carbon, 0,6 mm nozul, 0,30 mm katman ve PLA’dır. Her iki yazıcı
 profili de dokulu PEI tabla kullanır. Takılı nozulu (0,4 veya 0,6 mm) ve
 filamenti (PLA, PETG veya ABS) seç. Her işte tek tabla ve tek filament kullanılır.
+
+Hız profili
+
+Sol panelde “Dengeli · Orca” varsayılandır. Yeni bir makarada ilk denemeye
+buradan başla. “Orca · Standart” daha yüksek hız ve ivme hedeflerini kullanır.
+“Verimli · Kısa yollar” iç duvarları, dolguyu ve boş geçiş sırasını düzenler.
+“Eksen 0.47 · Yavaş” eski hızları ve yol sırasını kullanır. Süreyi dört modda da
+yeni hareket hesabı tahmin eder.
+
+“En hızlı yönü bul” düğmesi altı yönü seçili ayarlarla dener. Tabla teması
+ve baskı yönündeki dayanım uygunsa “Yönü uygula” ile seçimi kabul et.
+Ardından “Tablayı dilimle” düğmesine bas. Centauri Carbon’da Verimli modun
+üretebildiği G2 ve G3 yaylarının yazıcı tarafından desteklendiğini kontrol et.
+Yay desteği yoksa Dengeli ya da Orca Standart ile dilimle.
+
+“Debi sınırı” satırını aç. 0 otomatik sınırı kullanır. Ölçtüğün makara sınırını
+mm³/sn olarak girebilirsin. Girilen değer profilin sınırını yükseltmez.
+Kullandığın makara ile profilin malzemesini, sıcaklıklarını ve debisini
+karşılaştır. Hız profili makineyi veya malzemeyi otomatik olarak tanımaz.
+
+0,6 mm nozul ve 0,20 mm katman için hız hedefleri en yakın 0,18 mm profilinden
+gelir. Gerçek katman yüksekliği 0,20 mm kalır. Destek üzerinde ilk katman
+ve PLA destek çatısında 22 mm/sn sınırı korunur.
+
+“Tablayı dilimle” işleminden sonra “Süre ve hareketler” bölümünü aç.
+Baskı süresinin içinde küçük katmanların soğuması için yapılan yavaşlatma da
+vardır. Hazırlık süresi normal koşullarda 140 saniye varsayılır. Gerçek
+ısınma ve kalibrasyon süresi yazıcıdan okunmaz. Profili değiştirdiğinde
+yeniden dilimle. Ayrıntılar ve süre karşılaştırmaları HIZ_PROFILLERI.md içinde.
 
 Bambu Lab P1S profili deneyseldir. Fiziksel yazıcıda doğrulanmadı.
 Nozul temiz olmalı ve filament harici makaradan nozula kadar yüklenmiş

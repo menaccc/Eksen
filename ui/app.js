@@ -66,7 +66,7 @@ function labelView(name){
   $('viewName').innerHTML=I('cube')+esc(views[viewName])+I('down')
 }
 function face(name){view.setView(name);labelView(name)}
-function nameBar(){$('projectName').textContent=project.name+(project.variant?' · '+project.variant:'')+(dirty?' •':'');document.title=project.name+' · Eksen 0.47.1 Beta';window.Documents?.changed()}
+function nameBar(){$('projectName').textContent=project.name+(project.variant?' · '+project.variant:'')+(dirty?' •':'');document.title=project.name+' · Eksen 0.48.1 Beta';window.Documents?.changed()}
 function busy(on){waiting=on;$('busy').hidden=!on;for(const id of ['left','right','tools']) $(id).inert=on}
 function resetTool(){
  window.Move26?.cancel()
@@ -795,7 +795,7 @@ async function init(){
   if(showBlank&&canCam()){goCam(null,false);Blank44.open()}
   if(showCnc&&canCam()){
    goCam(null,false);Audit.openCnc(showEding?'edingcnc':'')
-   document.title=(showEding?'EdingCNC':'Tezgâh kütüphanesi')+' · .cnc · Eksen 0.47.1 Beta'
+   document.title=(showEding?'EdingCNC':'Tezgâh kütüphanesi')+' · .cnc · Eksen 0.48.1 Beta'
    $('modal').addEventListener('close',nameBar,{once:true})
   }
   if(!configured)msg('Ayarlar okunamadı. Varsayılanlar kullanılıyor.',true)

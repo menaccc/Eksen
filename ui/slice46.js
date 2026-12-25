@@ -1,7 +1,9 @@
 /* Local single-filament preparation and Eksen output. */
 ;window.Slice46=(()=>{
  'use strict'
- const presets={printer:'cc',nozzle:.6,material:'PLA',layer:.30,walls:3,infill:15,pattern:'gyroid',support:'none',brim:0}
+ const presets={printer:'cc',nozzle:.6,material:'PLA',layer:.30,walls:3,infill:15,pattern:'gyroid',support:'none',brim:0,speedMode:'balanced',maxFlow:0}
+ const speedModes={balanced:'Dengeli · Orca',efficient:'Verimli · Kısa yollar',orca:'Orca · Standart',classic:'Eksen 0.47 · Yavaş'}
+ const axes={top:'Üst (+Z)',bottom:'Alt (−Z)',front:'Ön (−Y)',back:'Arka (+Y)',right:'Sağ (+X)',left:'Sol (−X)'}
  const origin={axis:'top',angle:0,scale:100,x:128,y:128,copies:1,gap:6}
  const heights={4:[.12,.16,.20,.24,.28],6:[.18,.20,.24,.30,.36,.42]}
  const mm=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:2})
@@ -15,6 +17,28 @@
  const group=(label,icon,body)=>`<div class="s46-group"><div class="s46-title">${I(icon)}${label}</div>${body}</div>`
  const pair=(...fields)=>`<div class="s46-pair">${fields.join('')}</div>`
  const command=(name,icon,title)=>btn46(name,'',icon,'',title)
+ // A rounded-up flow value would imply permission to exceed the material limit.
+ const flowLabel=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:20})+' mm³/sn'
+ function speedPreview(profiles,p){
+  const key=[p.printer,p.nozzle.toFixed(1),p.layer.toFixed(2),p.material].join(':')
+  const m=profiles?.[key]?.[p.speedMode]
+  if(!m||![m.outer,m.inner,m.infill,m.travel,m.flow].every(v=>Number.isFinite(v)&&v>0)){
+   return {targets:'',limit:'Debi sınırı',source:profiles?'Bu seçim için hız bilgisi bulunamadı.':''}
+  }
+  const manual=p.maxFlow>0&&p.maxFlow<=40,cap=manual?Math.min(m.flow,p.maxFlow):m.flow
+  const targets=[['Dış',m.outer],['İç',m.inner],['Dolgu',m.infill],['Boş',m.travel]]
+  const notes=[p.speedMode==='classic'?'Eksen 0.47': 'OrcaSlicer 2.4.2',m.process,m.filament]
+  if(p.speedMode!=='classic'&&m.sourceLayer>0&&Math.abs(p.layer-m.sourceLayer)>1e-6){
+   notes.push('Hızlar '+layerMM(m.sourceLayer)+' profilinden alınır. Katman yüksekliği '+layerMM(p.layer)+' kalır.')
+  }
+  const cooling=m.minLayer>0?'Soğutma için '+mm(m.minLayer)+' sn altındaki katmanlarda hız düşebilir.':''
+  const flow=manual&&p.maxFlow>m.flow?'Girdiğin değerden daha düşük olan profil sınırı geçerli.':''
+  return {
+   targets:'<div>Hedef hızlar · mm/sn</div><dl>'+targets.map(([k,v])=>`<div><dt>${k}</dt><dd>${mm(v)}</dd></div>`).join('')+'</dl>',
+   limit:'Debi sınırı · '+flowLabel(cap),
+   source:[flow,'Gerçek hızları debi ve ivme sınırlar.',m.accel>0?'İvme '+mm(m.accel)+' mm/sn².':'',cooling,...notes].filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join('')
+  }
+ }
  function layout(){
   return `<div class="s46-top">
    <div class="brand"><img src="mark35.png" alt=""><strong>eksen</strong></div>
@@ -35,6 +59,15 @@
       select('support','Destek',[['none','Kapalı'],['normal','Normal · Otomatik'],['tree','Ağaç · Otomatik']])+
       btn46('smooth',smoothLabel,'','s46-smooth')+
       number('brim','Dış kenar genişliği','mm',0,20,1))}
+    <div class="s46-group s46-speed">
+     ${select('speedMode','Hız profili',Object.entries(speedModes))}
+     <div class="s46-targets"></div>
+     <details class="s46-advanced">
+      <summary class="s46-flow" aria-live="polite">Debi sınırı</summary>
+      ${number('maxFlow','Üst sınır · 0 otomatik','mm³/sn',0,40,.1)}
+      <div class="s46-source"></div>
+     </details>
+    </div>
     <div class="s46-tools">${btn46('defaults','Varsayılan ayarlar','undo')}</div>
     <div class="s46-engine" role="status">Dilimleme modülü yükleniyor…</div>
    </div>
@@ -47,7 +80,7 @@
      <canvas class="s46-model" aria-label="Tabla ve model"></canvas>
      <canvas class="s46-path" aria-label="Katman yolları" hidden></canvas>
      <div class="s46-empty" hidden><strong>Tablaya model ekle</strong><span>Bir STL dosyası bırak veya örnek parçayla başla.</span><div>${btn46('import','STL aç','open','primary')}${btn46('sample','Örnek flanş','disc')}</div></div>
-     <div class="s46-busy" hidden><span></span><b></b></div>
+     <div class="s46-busy" hidden><span></span><b role="status"></b>${btn46('cancel-axes','Karşılaştırmayı durdur')}</div>
     </div>
     <div class="s46-hint">Shift + tık · Yerleştir &nbsp; / &nbsp; Sürükle · Döndür &nbsp; / &nbsp; Tekerlek · Yakınlaştır</div>
     <div class="s46-layers" hidden>
@@ -59,11 +92,16 @@
     <div class="s46-details">
      <div class="s46-prepare">
       ${group('Yerleşim','move',
-        select('axis','Yukarı bakan yön',[['top','Üst (+Z)'],['bottom','Alt (−Z)'],['front','Ön (−Y)'],['back','Arka (+Y)'],['right','Sağ (+X)'],['left','Sol (−X)']])+
+        select('axis','Yukarı bakan yön',Object.entries(axes))+
         pair(number('angle','Z dönüşü','°',-360,360,'any'),number('scale','Ölçek','%',.1,10000,'any'))+
         pair(number('x','Merkez X','mm',0,256,'any'),number('y','Merkez Y','mm',0,256,'any'))+
         pair(number('copies','Adet','',1,16),number('gap','Aralık','mm',1,100,'any'))+
-        `<div class="s46-locate">${btn46('center','Ortala','point')}${btn46('origin','Sıfırla','undo')}</div>`)}
+        `<div class="s46-locate">${btn46('center','Ortala','point')}${btn46('origin','Sıfırla','undo')}</div>
+         <div class="s46-axes">
+          ${btn46('axes','En hızlı yönü bul','cube','','Altı yönü aynı ayarlarla dilimle ve karşılaştır')}
+          <div class="s46-comparison" role="status"></div>
+          ${btn46('apply-axis','Yönü uygula','check','primary')}
+         </div>`)}
       ${group('Tabla kontrolü','measure','<div class="s46-size"></div><label class="s46-check"><input type="checkbox" name="risks">Çıkıntıları göster · 45°</label><div class="s46-risk"></div>')}
      </div>
      <div class="s46-results" hidden></div>
@@ -113,33 +151,127 @@
   }
   ctx.restore()
  }
- async function run(stl,settings){
+ async function run(stl,settings,summaryOnly=false,signal){
   const bytes=new TextEncoder().encode(JSON.stringify(settings)), length=new DataView(new ArrayBuffer(4))
   length.setUint32(0,bytes.length,true)
-  const r=await fetch('slice46',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:new Blob([length,bytes,stl])})
+  const headers={'Content-Type':'application/octet-stream'}
+  if(summaryOnly)headers['X-Eksen-Summary']='1'
+  const r=await fetch('slice46',{method:'POST',headers,body:new Blob([length,bytes,stl]),signal})
   if(!r.ok){
    let detail
    try{detail=await r.json()}catch{}
    throw Error(detail?.error||'Tabla dilimlenemedi.')
   }
+  if(summaryOnly&&r.headers?.get('content-type')?.includes('application/json'))return r.json()
+  if(summaryOnly&&r.body?.getReader)return readSummary(r.body.getReader())
   const buffer=await r.arrayBuffer(),dv=new DataView(buffer)
   const a=8+dv.getUint32(0,true),b=a+dv.getUint32(4,true)
   if(b>buffer.byteLength||b<=a)throw Error('Dilimleme çıktısı eksik.')
   const stats=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,8,a-8)))
+  if(summaryOnly)return stats
   const gcode=new Uint8Array(buffer,a,b-a),archive=new Uint8Array(buffer,b)
   const layers=Paths46.parse(gcode)
   if(!layers.length||layers.length!==stats.layers)throw Error('G-code ile önizleme katmanları uyuşmuyor. Profili ve modeli kontrol et.')
   return {stats,layers,gcode,archive}
  }
  const names={cc:'Centauri Carbon',p1s:'P1S'}
+ function duration(seconds){
+  const n=Math.round(seconds)
+  return [Math.floor(n/3600)+' sa',Math.floor(n/60)%60+' dk',n%60+' sn'].filter(t=>!t.startsWith('0 ')).join(' ')||'0 sn'
+ }
+ // Drain the response so the server releases its slicer slot. Store only
+ // the summary, never the candidate G-code, preview paths or 3MF archive.
+ async function readSummary(reader){
+  const header=new Uint8Array(65536),dv=new DataView(header.buffer)
+  let size=0
+  while(true){
+   const {done,value}=await reader.read()
+   if(done)break
+   if(size<header.length)header.set(value.subarray(0,header.length-size),size)
+   size+=value.length
+  }
+  const end=8+dv.getUint32(0,true),code=dv.getUint32(4,true)
+  if(end>header.length||!code||size<end+code)throw Error('Dilimleme özeti eksik.')
+  return JSON.parse(new TextDecoder().decode(header.subarray(8,end)))
+ }
+ // Equal bounding boxes do not imply equal toolpaths. For modest meshes,
+ // reuse a result only when all placed triangles match at STL precision.
+ async function plateKey(p){
+  if(p.faces.length>5000||!globalThis.crypto?.subtle)return null
+  const pts=p.vertices.map(v=>v.map(Math.fround).join(','))
+  const signature=p.faces.map(f=>f.map(i=>pts[i]).sort().join(';')).sort().join('|')
+  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(signature))
+  return new Uint8Array(hash).join(',')
+ }
+ async function compareAxes(src,pose,settings,job,progress,cached){
+  const order=[pose.axis,...Object.keys(axes).filter(a=>a!==pose.axis)]
+  const rows=[],seen=new Map(),start=performance.now()
+  for(const axis of order){
+   if(job.stop||job.signal.aborted)break
+   progress(axis,rows.length+1)
+   const row={axis}
+   rows.push(row)
+   try{
+    const p=Plate46.place(src,{...pose,axis,scale:pose.scale/100,printer:settings.printer,brim:settings.brim})
+    if(!p.fits){row.reason='Tablaya sığmıyor';continue}
+    row.touch=p.touch
+    if(p.touch<settings.nozzle**2*p.copies){row.reason='Tabla teması yetersiz';continue}
+    const id=await plateKey(p)
+    if(job.stop||job.signal.aborted){rows.pop();break}
+    const s=(axis===pose.axis&&cached)||seen.get(id)||await run(Plate46.stl(p),settings,true,job.signal)
+    if(!Number.isFinite(s.seconds)||!Number.isFinite(s.grams)||s.seconds<=0||s.grams<=0)throw Error('Geçersiz süre veya gramaj.')
+    if(id)seen.set(id,s)
+    row.seconds=s.seconds;row.grams=s.grams;row.warnings=s.warnings||[]
+    if(settings.support==='none'&&row.warnings.some(w=>w.includes('Destek kapalı.')))row.reason='Desteksiz çıkıntı'
+   }catch(e){
+    if(job.signal.aborted){rows.pop();break}
+    row.reason='Dilimlenemedi'
+    row.error=String(e.message||'').slice(0,160)
+   }
+  }
+  // Prefer the existing placement on equal times. Do not apply any choice here.
+  const best=rows.filter(r=>!r.reason).sort((a,b)=>a.seconds-b.seconds)[0]
+  return {rows,best,elapsed:(performance.now()-start)/1000,stopped:job.stop,timeout:job.signal.aborted}
+ }
+ function comparisonReport({rows,best,elapsed,stopped,timeout},applied=false){
+  const current=rows[0],alternative=best&&best!==current
+  const line=(r,tag)=>`<div class="s46-direction"><b>${tag} · ${axes[r.axis]}</b>`+
+   (r.seconds?`<span>${duration(r.seconds)} · ${mm(r.grams)} g</span>`:'')+
+   (r.reason?'<span class="s46-caution">'+esc(r.reason)+'</span>':'')+'</div>'
+  const title=timeout?'Süre sınırına ulaşıldı':stopped?'Karşılaştırma durduruldu':'Tahmini baskı süreleri'
+  let html=`<span>${title} · ${rows.length}/6 · ${mm(elapsed)} sn</span>`
+  if(current)html+=line(current,applied?'Önceki':'Seçili')
+  if(alternative)html+=line(best,applied?'Uygulandı':'En kısa')
+  if(!best)return html+'<span>Uygun yön bulunamadı. Tabla temasını, yerleşimi ve desteği kontrol et.</span>'+
+   (current?.error?'<span>'+esc(current.error)+'</span>':'')
+  if(!alternative)html+='<strong>Uygun yönlerde daha kısa süre bulunamadı.</strong>'
+  else if(!current.reason)html+='<strong>'+duration(current.seconds-best.seconds)+' daha kısa</strong>'
+  if(alternative)html+='<span>Tabla teması '+mm(best.touch)+' mm². Dayanımı ve çıkıntıları kontrol et.</span>'
+  if(best.warnings.length)html+='<details class="s46-advanced"><summary>Yön uyarıları ('+best.warnings.length+')</summary>'+best.warnings.map(w=>'<div>'+esc(w)+'</div>').join('')+'</details>'
+  const rejected=rows.filter(r=>r.reason)
+  if(rejected.length)html+='<details class="s46-advanced"><summary>Elenen yönler ('+rejected.length+')</summary>'+rejected.map(r=>'<div>'+axes[r.axis]+' · '+esc(r.error||r.reason)+'</div>').join('')+'</details>'
+  return html
+ }
+ function motionReport(m){
+  if(!m)return ''
+  const times=[['Hazırlık',m.setupSeconds],['Baskı',m.printSeconds],['Boş hareket',m.travelSeconds]]
+  const rows=times.filter(([,s])=>Number.isFinite(s)).map(([k,s])=>kv(k,duration(s)))
+  if(m.coolingSeconds>0)rows.push('<span>Soğutma için eklenen '+duration(m.coolingSeconds)+' baskı süresine dahildir.</span>')
+  if(Number.isFinite(m.travelMm))rows.push(kv('Boş yol',mm(m.travelMm/1000)+' m'))
+  if(Number.isFinite(m.retracts))rows.push(kv('Geri çekme',mm(m.retracts)))
+  if(!rows.length)return ''
+  return '<details class="s46-advanced"><summary>Süre ve hareketler</summary><div class="s46-times">'+rows.join('')+'</div></details>'
+ }
  function report(s,settings){
   const rows=[['Tahmini süre',s.time],['Filament',mm(s.grams)+' g · '+mm(s.meters)+' m'],['Katman',s.layers],['İlk katman nozulu',s.nozzleTemp+' °C'],['İlk katman tablası',s.bedTemp+' °C']]
   if(s.supportInterface){
    const {gap,layers,density}=s.supportInterface
    rows.push(['Destek Z boşluğu',layerMM(gap)],['Destek çatısı',mm(layers)+' katman · %'+mm(density)])
   }
-  return group('Baskı özeti','layer',`<div class="s46-summary">${rows.map(([k,v])=>kv(k,esc(v))).join('')}</div>`)+
-   group('Kullanılan profiller','sliders',`<div class="s46-profiles"><b>${names[settings.printer]} · ${mm(settings.nozzle)} mm</b><span>${esc(s.filament)}</span><span>${esc(s.process)}</span><span>Dokulu PEI · Eksen ${esc(s.version)}</span></div>`)+
+  const m=s.motion,mode=speedModes[m?.mode]||speedModes[settings.speedMode]
+  if(m?.flow>0)rows.push(['Debi sınırı',flowLabel(m.flow)])
+  return group('Baskı özeti','layer',`<div class="s46-summary">${rows.map(([k,v])=>kv(k,esc(v))).join('')}</div>`+motionReport(m))+
+   group('Kullanılan profiller','sliders',`<div class="s46-profiles"><b>${names[settings.printer]} · ${mm(settings.nozzle)} mm</b><span>${esc(m?.filament||s.filament)}</span><span>${esc(s.process)}</span>${mode?'<span>'+esc(mode)+'</span>':''}<span>Dokulu PEI · Eksen ${esc(s.version)}</span></div>`)+
    (s.warnings||[]).map(w=>`<div class="s46-warn">${esc(w)}</div>`).join('')+
    '<div class="s46-note">Dosyayı yazıcıda çalıştırmadan önce nozul, filament ve tabla seçimini kontrol et.</div>'
  }
@@ -157,7 +289,7 @@
   const canvas=find('.s46-model'),path=find('.s46-path'),viewer=new CadView(canvas)
   let src=null,placed=null,result=null,showing=false,pending=false,available=false,label='',assembled=false
   let zoom=1,panX=0,panY=0,drag=null,frame=0,key='',timer=0
-  let supportOnly=false
+  let supportOnly=false,profiles=null,scan=null,comparison=null
   const show=(s,on)=>{find('.s46-'+s).hidden=!on}
   const text=(s,t)=>{find('.s46-'+s).textContent=t}
   const read=template=>Object.fromEntries(Object.keys(template).map(k=>[k,typeof template[k]==='number'?Number(el(k).value):el(k).value]))
@@ -170,6 +302,12 @@
   function configure(p){
    layers(p.nozzle,p.layer);write(p)
    el('pattern').disabled=p.infill===100||p.infill===0
+  }
+  function updateSpeed(settings){
+   const {targets,limit,source}=speedPreview(profiles,settings)
+   find('.s46-targets').innerHTML=targets
+   if(find('.s46-flow').textContent!==limit)text('flow',limit)
+   find('.s46-source').innerHTML=source
   }
   viewer.grid=false;viewer.shadows=false
   viewer.background=(ctx,v)=>bed(ctx,v,el('printer').value,placed?.fits??true)
@@ -184,6 +322,9 @@
    smooth.title=smooth.textContent=selected?'Alt yüzey için 0,20 mm seçili':smoothLabel
    smooth.setAttribute('aria-label',smooth.title)
    button('slice').disabled=!available||pending||!usable
+   button('axes').disabled=!available||pending||!src||!!timer||!form.checkValidity()
+   button('apply-axis').hidden=!comparison?.best||comparison.best.axis===el('axis').value
+   button('cancel-axes').hidden=!scan
    button('stl').disabled=pending||!usable
    button('preview').disabled=!result||pending
    button('cad').disabled=!active||pending
@@ -207,6 +348,7 @@
   function position(){
    clearTimeout(timer);timer=0
    const settings=read(presets),pose=read(origin)
+   updateSpeed(settings)
    text('bed',`256 × 256 × ${settings.printer==='cc'?256:250} mm · Dokulu PEI`)
    text('error','')
    el('gap').disabled=pose.copies===1
@@ -272,10 +414,47 @@
   }
   function changed(delay=0){
    result=null;last=null;supportOnly=false
+   comparison=null;text('comparison','')
    if(showing)preview(false)
    clearTimeout(timer)
    if(delay){timer=setTimeout(position,delay);controls()}
    else position()
+  }
+  async function findOrientation(){
+   if(!available||pending||!src||timer||!form.reportValidity())return
+   const pose=read(origin),settings=read(presets)
+   if(src.faces.length*pose.copies>Plate46.MAX_FACES){
+    text('comparison','Tabla üçgen sınırını aşıyor. Kopya sayısını azalt veya ağı sadeleştir.')
+    return
+   }
+   comparison=null;text('comparison','')
+   const job=scan=new AbortController()
+   const stop=button('cancel-axes')
+   stop.disabled=false
+   busy46('Yönler karşılaştırılıyor…')
+   const deadline=setTimeout(()=>job.abort(),90000)
+   try{
+    const summary=await compareAxes(src,pose,settings,job,(axis,index)=>{
+     find('.s46-busy b').textContent=`Yön ${index} / 6 · ${axes[axis]} dilimleniyor…`
+    },result?.stats)
+    if(!d.open||scan!==job)return
+    comparison=summary
+    find('.s46-comparison').innerHTML=comparisonReport(summary)
+   }catch(e){if(d.open)text('comparison',errorText(e))}
+   finally{
+    clearTimeout(deadline)
+    if(d.open&&scan===job){
+     scan=null;busy46()
+     find('.s46-axes').scrollIntoView({block:'nearest'})
+    }
+   }
+  }
+  function useOrientation(){
+   if(!comparison?.best||pending)return
+   const summary=comparison
+   write({axis:summary.best.axis})
+   changed()
+   find('.s46-comparison').innerHTML=comparisonReport(summary,true)
   }
   async function load46(item){
    if(pending)return
@@ -323,6 +502,7 @@
   }
   function leave(to){
    if(!d.open)return
+   scan?.abort();scan=null
    if(timer)position()
    if(src&&form.checkValidity()){
     // Retain a single plate only while its CAD mesh stays unchanged.
@@ -372,12 +552,19 @@
    const target=b.dataset.space26,k=b.dataset.s46
    if(target){if(target!=='slice')leave(target);return}
    if(k==='exit')return leave()
+   if(k==='cancel-axes'&&scan){
+    scan.stop=true;b.disabled=true
+    find('.s46-busy b').textContent='Bu yön tamamlanınca duracak…'
+    return
+   }
    if(pending)return
    if(k==='cad'&&active)return load46(active)
    if(k==='sample')return load46(examples[1])
    if(k==='import')return input.click()
    if(k==='prep'||k==='preview')return preview(k==='preview')
    if(k==='slice')return slice()
+   if(k==='axes')return findOrientation()
+   if(k==='apply-axis')return useOrientation()
    if(k==='smooth'){write({layer:.20});return changed()}
    if(k==='support-only'&&showing&&result){
     supportOnly=!supportOnly
@@ -410,6 +597,8 @@
   position();preview(false)
   api('slicer46').then(info=>{
    available=info.available
+   profiles=info.profiles||{}
+   updateSpeed(read(presets))
    find('.s46-engine').classList.toggle('ready',available)
    text('engine',info.message);controls()
   }).catch(e=>text('engine',errorText(e)))

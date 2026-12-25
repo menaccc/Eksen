@@ -1,4 +1,4 @@
-# Eksen 0.47.1 Beta | CNC çıktı kapsamı
+# Eksen 0.48.1 Beta | CNC çıktı kapsamı
 
 Bu sürümün çıktıları **taslaktır**. Eksen, seçtiğin klasöre program dosyası
 yazar. Kontrolcüye başlatma komutu göndermez. Dosya eşleşmesi yalnızca

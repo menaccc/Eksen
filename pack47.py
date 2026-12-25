@@ -177,6 +177,27 @@ def _settings(o, stats, model, height):
                 brim_type='outer_only' if o['brim'] else 'no_brim', brim_width=f"{o['brim']:g}",
                 enable_support='0' if o['support']=='none' else '1',
                 support_type='tree(auto)' if o['support']=='tree' else 'normal(auto)')
+    if 'motion' in stats:
+        m = stats['motion']
+        # Preserve the numeric targets with the project. The embedded G-code
+        # also contains any reductions for first layers, bridges and cooling.
+        config.update(eksen_speed_mode=m['mode'], eksen_source_process=m['process'],
+                      eksen_source_filament=m['filament'],
+                      filament_max_volumetric_speed=[str(m['flow'])],
+                      slow_down_layer_time=[str(m['minLayer'])],
+                      slow_down_min_speed=[str(m['minSpeed'])],
+                      slow_down_for_layer_cooling=['1' if m['minLayer'] else '0'],
+                      retraction_length=[str(m['retract'])], z_hop=[str(m['hop'])],
+                      retraction_speed=[str(m['retractSpeed'])], deretraction_speed=[str(m['recoverSpeed'])])
+        for key, source in (
+            ('outer_wall_speed','outer'), ('inner_wall_speed','inner'), ('support_speed','support'),
+            ('internal_solid_infill_speed','solid'), ('top_surface_speed','top'),
+            ('initial_layer_speed','first'), ('initial_layer_infill_speed','firstFill'),
+            ('sparse_infill_speed','infill'), ('travel_speed','travel'),
+            ('default_acceleration','accel'), ('outer_wall_acceleration','outerAccel'),
+            ('initial_layer_acceleration','firstAccel'), ('travel_acceleration','travelAccel'),
+            ('top_surface_acceleration','topAccel')):
+            config[key] = str(m[source])
     if 'supportInterface' in stats:
         roof = stats['supportInterface']
         config.update(support_top_z_distance=str(roof['gap']),
