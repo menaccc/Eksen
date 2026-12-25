@@ -9,7 +9,7 @@ _PRINTERS = {
 }
 _LAYERS = {
     0.4: {0.12: 'Fine', 0.16: 'Optimal', 0.20: 'Standard', 0.24: 'Draft', 0.28: 'Extra Draft'},
-    0.6: {0.18: 'Fine', 0.24: 'Optimal', 0.30: 'Standard', 0.36: 'Draft', 0.42: 'Extra Draft'},
+    0.6: {0.18: 'Fine', 0.20: 'Detail', 0.24: 'Optimal', 0.30: 'Standard', 0.36: 'Draft', 0.42: 'Extra Draft'},
 }
 _DEFAULTS = dict(printer='cc', nozzle=0.4, material='PLA', layer=0.20, walls=3, infill=15,
                  pattern='gyroid', support='none', brim=0)
@@ -27,7 +27,7 @@ def status():
             raise ImportError
     except (ImportError, OSError):
         return {'available': False, 'message': 'Dilimleme için FreeCAD Python ortamında NumPy ve Shapely 2 gerekli. STL kaydı kullanılabilir.'}
-    return {'available': True, 'message': 'Eksen 0.47 · Yerel dilimleme hazır'}
+    return {'available': True, 'message': 'Eksen 0.47.1 · Yerel dilimleme hazır'}
 
 
 def _settings(options):

@@ -1,17 +1,17 @@
-EKSEN 0.47 BETA  |  3B BASKI VE DİLİMLEME
+EKSEN 0.47.1 BETA  |  3B BASKI VE DİLİMLEME
 
 Başlarken
 Windows’ta arşivi tümüyle çıkar. Eksen.cmd dosyasını aç.
 İsteğe bağlı Eksen.exe başlatıcısını build-launcher.cmd ile derleyebilirsin.
 FreeCAD kurulu olmalı. Bu sürümdeki testlerde FreeCAD 26.3.0 kullanıldı.
 Açık bir sürüm varsa önce projeni kaydet, ardından yeni oturum aç.
-Pencere başlığında Eksen 0.47 Beta yazısını kontrol et.
+Pencere başlığında Eksen 0.47.1 Beta yazısını kontrol et.
 Eski FCStd veya NC çıktılarını otomatik olarak güncellemez. Önceki CAM
 işini kaynak modelden yeniden hesapla. NC çıktıları taslaktır.
 
 Dilimleme
 
-Eksen 0.47’nin yerleşik dilimleyicisi FreeCAD’in Python ortamındaki NumPy ve
+Eksen 0.47.1’in yerleşik dilimleyicisi FreeCAD’in Python ortamındaki NumPy ve
 Shapely 2 paketlerini kullanır. Ayrı bir dilimleyici kurman gerekmez.
 Bu paketler eksikse “Yerleşimi STL kaydet” ile modeli dışa aktarabilirsin.
 
@@ -42,6 +42,15 @@ Normal destekler tabladan sütunlar hâlinde yükselir. Ağaç desteği dallanı
 geniş bölgelerde sütunlara geçer. İki modda da destekler yalnızca tabladan
 başlar. Parçanın üstünde destek gerektiren bir bölge varsa baskı yönünü
 değiştirip yeniden dilimle.
+
+PLA ile Normal veya Ağaç desteği seçtiğinde Eksen yeterli yükseklik varsa
+en az üç katmanlı, %100 dolu bir destek çatısı oluşturur. Son çatı katmanının
+çizgileri, çatı üzerindeki ilk parça katmanının dolgusuna diktir. Eksen bu
+ilk katmanda çıkıntı bölgesindeki hızı 22 mm/s ile sınırlar. “Nozul” alanında
+0,6 mm seçtikten sonra “Katman” menüsünü aç. Desteğin üstünde 0,20 mm
+düşey boşluk bırakmak için 0,20 mm’yi elle seç. Varsayılan 0,30 mm katmanda
+boşluk da 0,30 mm’dir. Daha dar boşlukta desteği sökmek zorlaşabilir.
+Önce küçük bir numunede dene.
 
 “Tablayı dilimle” ile G-code oluştur. Önizle ekranında sürgüyle katmanı
 değiştir, tekerlekle yakınlaştır ve sürükleyerek kaydır. Önizleme malzeme

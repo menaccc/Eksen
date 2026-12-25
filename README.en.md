@@ -1,6 +1,6 @@
 # Eksen CAD/CAM
 
-**0.47 Beta** · [Türkçe](README.md) · [Contributing](CONTRIBUTING.md)
+**0.47.1 Beta** · [Türkçe](README.md) · [Contributing](CONTRIBUTING.md)
 
 Eksen is a Turkish-language desktop CAD/CAM application built on FreeCAD. Sketch on a face, add or cut material, inspect assemblies and plan machining operations against a defined stock. The web interface connects to a local Python server bound to `127.0.0.1`.
 
@@ -27,7 +27,7 @@ The optional Windows launcher can be compiled with `build-launcher.cmd`. Keep th
 
 ## 3D printing
 
-Eksen 0.47 includes a local slicer. It uses **NumPy and Shapely 2** in FreeCAD’s Python environment. No separate slicer installation is required. You can still arrange and export an STL if these packages are missing.
+Eksen 0.47.1 includes a local slicer. It uses **NumPy and Shapely 2** in FreeCAD’s Python environment. No separate slicer installation is required. You can still arrange and export an STL if these packages are missing.
 
 1. On Windows, run `Eksen_Dilimle.cmd` to try a sample flange. Open **Dilimleme** for the active model or use **STL aç** to import an STL. Placement leaves the CAD model unchanged.
 2. Select your printer, installed nozzle (0.4 or 0.6 mm) and material (PLA, PETG or ABS). The example defaults to an ELEGOO Centauri Carbon with a 0.6 mm nozzle and PLA. Both profiles assume a textured PEI plate.
@@ -38,6 +38,8 @@ Eksen 0.47 includes a local slicer. It uses **NumPy and Shapely 2** in FreeCAD�
 **The Bambu Lab P1S profile is experimental** and has not been validated on hardware. It requires a clean nozzle and filament already loaded to the nozzle from an external spool. AMS is unsupported.
 
 **Supports start on the build plate only.** Normal mode generates columns. Tree mode creates branches and switches to columns for large regions. Features narrower than the nozzle can disappear. Review warnings and verify the physical setup before printing.
+
+**PLA supports.** In both modes, Eksen automatically builds a 100% solid support roof at least three layers thick wherever height permits. The top roof lines run perpendicular to the infill of the first part layer above them. Eksen limits that layer to 22 mm/s in the overhang region. After selecting a 0.6 mm nozzle, choose **0,20 mm** in **Katman** for a 0.20 mm vertical gap. The default 0.30 mm layer leaves a 0.30 mm gap. Try a small sample first, as a smaller gap can make supports harder to remove.
 
 Each job supports one plate, one material and up to 16 copies of one model. Limits are 64 MiB per input STL, 200,000 triangles including copies, and 120 MiB of G-code.
 

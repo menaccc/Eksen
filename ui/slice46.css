@@ -28,6 +28,8 @@ dialog.slice46[open]{display:grid;grid-template-rows:48px minmax(0,1fr);inset:0;
 .s46-field:has(:invalid){background:#fff7f6;border-color:#dc685e}
 .s46-bed,.s46-note,.s46-risk,.s46-hint{color:#597187;font-size:12px;line-height:1.55}
 .s46-bed{margin-top:-4px}
+.slice46 button.s46-smooth{margin-top:-4px;min-height:32px;height:auto;white-space:normal;padding:6px 7px;color:#125b99;background:#eff6fe;border:1px solid #bad5ef;border-radius:5px;font-size:12px;font-weight:600;line-height:1.4}
+.slice46 button.s46-smooth[aria-pressed=true]{opacity:1;color:#17624e;background:#edf9f5;border-color:#bee4d8;cursor:default}
 .s46-tools{padding-block:10px;border-bottom:0}
 .s46-tools button{padding:0;justify-content:flex-start;color:#2a6395;font-size:12px}
 .s46-engine{margin-top:auto;padding:13px var(--inset46);gap:9px;border-top:1px solid var(--line46);font-weight:600;color:#9c540c;font-size:12.5px}

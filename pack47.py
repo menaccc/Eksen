@@ -166,7 +166,7 @@ def _slice(o, stats, machine_id):
 
 
 def _settings(o, stats, model, height):
-    return dict(printer_model=model, printable_height=str(height),
+    config = dict(printer_model=model, printable_height=str(height),
                 printer_settings_id=stats['printer'], print_settings_id=stats['process'],
                 filament_settings_id=[stats['filament']], filament_type=[o['material']],
                 filament_diameter=['1.75'], nozzle_diameter=[str(o['nozzle'])],
@@ -177,6 +177,13 @@ def _settings(o, stats, model, height):
                 brim_type='outer_only' if o['brim'] else 'no_brim', brim_width=f"{o['brim']:g}",
                 enable_support='0' if o['support']=='none' else '1',
                 support_type='tree(auto)' if o['support']=='tree' else 'normal(auto)')
+    if 'supportInterface' in stats:
+        roof = stats['supportInterface']
+        config.update(support_top_z_distance=str(roof['gap']),
+                      support_interface_top_layers=str(roof['layers']),
+                      support_interface_speed=str(roof['speed']),
+                      eksen_support_interface_density=f"{roof['density']}%")
+    return config
 
 
 def archive(stl, gcode, settings, stats):

@@ -52,9 +52,9 @@ class NativeEngine(unittest.TestCase):
                 for i, layer in enumerate(layers):
                     settings = dict(printer=printer, nozzle=nozzle, layer=layer,
                                     material=('PLA', 'PETG', 'ABS')[i % 3],
-                                    walls=i+1, infill=i*25, brim=2*i,
+                                    walls=i+1, infill=(i%5)*25, brim=2*i,
                                     support=('none', 'normal', 'tree')[i % 3],
-                                    pattern=('gyroid', 'grid', 'rectilinear', 'cubic', 'gyroid')[i])
+                                    pattern=('gyroid', 'grid', 'rectilinear', 'cubic')[i%4])
                     with self.subTest(settings=settings):
                         data = slicer.slice_stl(box(), settings)
                         stats = data['stats']
@@ -66,7 +66,7 @@ class NativeEngine(unittest.TestCase):
                             self.assertEqual(cfg['filament_type'], [settings['material']])
                             self.assertEqual(float(cfg['layer_height']), layer)
                             self.assertEqual(int(cfg['wall_loops']), i+1)
-                            self.assertEqual(cfg['sparse_infill_density'], f'{25*i}%')
+                            self.assertEqual(cfg['sparse_infill_density'], f'{settings["infill"]}%')
                             self.assertEqual(cfg['sparse_infill_pattern'], settings['pattern'])
                             self.assertEqual(float(cfg['brim_width']), 2*i)
                             self.assertEqual(cfg['curr_bed_type'], 'Textured PEI Plate')

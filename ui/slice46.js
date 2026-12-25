@@ -3,8 +3,10 @@
  'use strict'
  const presets={printer:'cc',nozzle:.6,material:'PLA',layer:.30,walls:3,infill:15,pattern:'gyroid',support:'none',brim:0}
  const origin={axis:'top',angle:0,scale:100,x:128,y:128,copies:1,gap:6}
- const heights={4:[.12,.16,.20,.24,.28],6:[.18,.24,.30,.36,.42]}
+ const heights={4:[.12,.16,.20,.24,.28],6:[.18,.20,.24,.30,.36,.42]}
  const mm=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:2})
+ const layerMM=n=>Number(n).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:3})+' mm'
+ const smoothLabel='Daha düzgün alt yüzey · 0,20 mm'
  const dims=values=>values.map(mm).join(' × ')+' mm'
  const btn46=(id,label,icon='',css='',title=label)=>`<button type="button" data-s46="${id}" class="${css}" title="${esc(title)}" aria-label="${esc(title)}">${icon?I(icon):''}${label}</button>`
  const options=items=>items.map(([k,v])=>`<option value="${k}">${v}</option>`).join('')
@@ -31,6 +33,7 @@
       pair(select('layer','Katman',[]),number('walls','Duvar','hat',1,10))+
       pair(number('infill','Dolgu','%',0,100),select('pattern','Desen',[['gyroid','Gyroid'],['grid','Izgara'],['cubic','Kübik'],['rectilinear','Doğrusal']]))+
       select('support','Destek',[['none','Kapalı'],['normal','Normal · Otomatik'],['tree','Ağaç · Otomatik']])+
+      btn46('smooth',smoothLabel,'','s46-smooth')+
       number('brim','Dış kenar genişliği','mm',0,20,1))}
     <div class="s46-tools">${btn46('defaults','Varsayılan ayarlar','undo')}</div>
     <div class="s46-engine" role="status">Dilimleme modülü yükleniyor…</div>
@@ -131,6 +134,10 @@
  const names={cc:'Centauri Carbon',p1s:'P1S'}
  function report(s,settings){
   const rows=[['Tahmini süre',s.time],['Filament',mm(s.grams)+' g · '+mm(s.meters)+' m'],['Katman',s.layers],['İlk katman nozulu',s.nozzleTemp+' °C'],['İlk katman tablası',s.bedTemp+' °C']]
+  if(s.supportInterface){
+   const {gap,layers,density}=s.supportInterface
+   rows.push(['Destek Z boşluğu',layerMM(gap)],['Destek çatısı',mm(layers)+' katman · %'+mm(density)])
+  }
   return group('Baskı özeti','layer',`<div class="s46-summary">${rows.map(([k,v])=>kv(k,esc(v))).join('')}</div>`)+
    group('Kullanılan profiller','sliders',`<div class="s46-profiles"><b>${names[settings.printer]} · ${mm(settings.nozzle)} mm</b><span>${esc(s.filament)}</span><span>${esc(s.process)}</span><span>Dokulu PEI · Eksen ${esc(s.version)}</span></div>`)+
    (s.warnings||[]).map(w=>`<div class="s46-warn">${esc(w)}</div>`).join('')+
@@ -156,8 +163,9 @@
   const read=template=>Object.fromEntries(Object.keys(template).map(k=>[k,typeof template[k]==='number'?Number(el(k).value):el(k).value]))
   const write=obj=>{for(const k in obj)el(k).value=obj[k]}
   function layers(nozzle,layer=nozzle/2){
-   el('layer').innerHTML=options(heights[nozzle*10].map(n=>[n,n.toFixed(2).replace('.',',')+' mm']))
-   el('layer').value=layer
+   const choices=heights[nozzle*10]
+   el('layer').innerHTML=options(choices.map(n=>[n,layerMM(n)]))
+   el('layer').value=choices.includes(layer)?layer:nozzle/2
   }
   function configure(p){
    layers(p.nozzle,p.layer);write(p)
@@ -169,6 +177,12 @@
   viewer.setView('trimetric')
   function controls(){
    const usable=!!placed?.fits&&form.checkValidity()&&!timer
+   const smooth=button('smooth'),selected=+el('layer').value===.20
+   smooth.hidden=el('material').value!=='PLA'||el('support').value==='none'
+   smooth.disabled=smooth.hidden||pending||selected
+   smooth.setAttribute('aria-pressed',String(selected))
+   smooth.title=smooth.textContent=selected?'Alt yüzey için 0,20 mm seçili':smoothLabel
+   smooth.setAttribute('aria-label',smooth.title)
    button('slice').disabled=!available||pending||!usable
    button('stl').disabled=pending||!usable
    button('preview').disabled=!result||pending
@@ -340,7 +354,7 @@
    const k=e.target.name
    if(e.target===range)return redraw()
    if(k==='risks')return colors()
-   if(k==='nozzle')layers(+el(k).value)
+   if(k==='nozzle')layers(+el(k).value,+el('layer').value)
    changed(e.target.type==='number'?130:0)
   }
   form.onchange=e=>{if(timer&&e.target.type==='number')position()}
@@ -364,6 +378,7 @@
    if(k==='import')return input.click()
    if(k==='prep'||k==='preview')return preview(k==='preview')
    if(k==='slice')return slice()
+   if(k==='smooth'){write({layer:.20});return changed()}
    if(k==='support-only'&&showing&&result){
     supportOnly=!supportOnly
     button(k).setAttribute('aria-pressed',String(supportOnly))

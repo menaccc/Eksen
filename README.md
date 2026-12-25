@@ -1,6 +1,6 @@
 # Eksen CAD/CAM
 
-**0.47 Beta** · [English](README.en.md) · [Kullanım kılavuzu](BASLA.txt) · [Katkıda bulun](CONTRIBUTING.md)
+**0.47.1 Beta** · [English](README.en.md) · [Kullanım kılavuzu](BASLA.txt) · [Katkıda bulun](CONTRIBUTING.md)
 
 Eksen, FreeCAD'in geometri ve CAM modülleriyle çalışan Türkçe bir CAD/CAM uygulaması. Bir yüzeye eskiz çizebilir, parçaya katı unsurlar ekleyebilir, montajı inceleyebilir ve tanımladığın kütükten takım yolu taslağı oluşturabilirsin.
 
@@ -31,7 +31,7 @@ Windows 11 x64 üzerinde FreeCAD 26.3.0 ile test edildi.
 
 ## 3B baskı ve dilimleme
 
-Eksen 0.47 modeli kendi içinde dilimler. Ayrı bir dilimleyici kurman gerekmez. **NumPy ve Shapely 2**, Eksen’in kullandığı FreeCAD Python ortamında bulunmalı. Bu paketler eksikse yerleşimi yine de STL olarak kaydedebilirsin.
+Eksen 0.47.1 modeli kendi içinde dilimler. Ayrı bir dilimleyici kurman gerekmez. **NumPy ve Shapely 2**, Eksen’in kullandığı FreeCAD Python ortamında bulunmalı. Bu paketler eksikse yerleşimi yine de STL olarak kaydedebilirsin.
 
 1. Windows’ta örnek flanşı `Eksen_Dilimle.cmd` ile aç. Kendi parçan için **Dilimleme** sekmesine geç veya **STL aç** düğmesini kullan. Yerleşim CAD modelini değiştirmez.
 2. Yazıcıyı, takılı nozulu (0,4 ya da 0,6 mm) ve filamenti (PLA, PETG veya ABS) seç. Örnek, ELEGOO Centauri Carbon, 0,6 mm nozul ve PLA ile açılır. İki yazıcı profili de dokulu PEI tabla kullanır.
@@ -42,6 +42,8 @@ Eksen 0.47 modeli kendi içinde dilimler. Ayrı bir dilimleyici kurman gerekmez.
 **Bambu Lab P1S profili deneyseldir.** Fiziksel yazıcıda doğrulanmadı. Temiz bir nozul ve harici makaradan nozula kadar yüklenmiş filament gerektirir. AMS desteklenmez.
 
 **Destekler yalnızca tabladan başlar.** Normal mod sütunlar, ağaç modu dallar oluşturur. Ağaç modunda geniş bölgeler için sütunlar kullanılır. Nozuldan dar ayrıntılar kaybolabilir. Baskıdan önce profil uyarılarını ve gerçek makinenin ayarlarını kontrol et.
+
+**PLA ile destekli baskı.** Normal ve ağaç modlarında Eksen, yeterli yükseklik varsa en az üç katmanlı, %100 dolu bir destek çatısı oluşturur. Çatı üzerindeki ilk parça katmanının dolgu çizgileri son çatı katmanının çizgilerine diktir. Eksen bu ilk katmanda çıkıntı bölgesindeki hızı 22 mm/s ile sınırlar. 0,6 mm nozulu seçtikten sonra **Katman** menüsünden **0,20 mm** seçersen düşey boşluk da 0,20 mm olur. Varsayılan 0,30 mm ayarında boşluk 0,30 mm kalır. Daha küçük boşluk desteği sökmeyi zorlaştırabilir. Önce küçük bir numune bas.
 
 Tek tablaya tek filamentle aynı modelden en fazla 16 adet yerleştirebilirsin. STL giriş sınırı 64 MiB, kopyalar dahil üçgen sınırı 200.000 ve G-code sınırı 120 MiB’dir. Ayrıntılar için [kılavuza](BASLA.txt) bak.
 

@@ -10,7 +10,7 @@ _MAX_BRANCHES = 640
 _MAX_SUPPORT_VERTICES = 5_000_000
 
 
-def _parallel(bounds, step, angle, phase=0., solid=False):
+def _parallel(bounds, step, angle, phase=0., solid=False, edge_rows=False):
     """Parallel lines in plate coordinates. A partial solid band gets a centered line."""
     x0, y0, x1, y1 = bounds
     u = np.array([math.cos(angle), math.sin(angle)])
@@ -20,7 +20,13 @@ def _parallel(bounds, step, angle, phase=0., solid=False):
     half = np.array([x1-x0, y1-y0]) * .5
     reach = np.abs(u) @ half + 1.
     radius = np.abs(v) @ half
-    if solid:
+    if solid and edge_rows and 2*radius >= .8*step:
+        # A roof has no perimeter. Its region is already inset half a bead.
+        # Place the first and last lines there, without another half-band.
+        # Allow for slight corner protrusions and rounding at the clipping edge.
+        edge = radius - .05*step
+        offsets = np.linspace(-edge, edge, round(2*edge/step)+1)
+    elif solid:
         # The planner places this region just inside the innermost wall.
         # Allocate a half-band on each side instead of doubling those edges.
         n = max(1, round(2*radius / step))
@@ -103,7 +109,7 @@ def _clip(region, rows, min_length):
     return [list(map(tuple, line.tolist())) for line in np.split(xy, cuts)]
 
 
-def fill(region, pitch, density, pattern, index, z):
+def fill(region, pitch, density, pattern, index, z, *, edge_rows=False):
     """Clip infill to an already inset centerline region. Never connect across voids."""
     if (not (.05 <= pitch <= 20 and 0 <= density <= 100 and math.isfinite(z))
             or pattern not in ('rectilinear', 'gyroid', 'grid', 'cubic')):
@@ -115,7 +121,8 @@ def fill(region, pitch, density, pattern, index, z):
         raise ValueError('Dolgu bölgesi tabla sınırını aşıyor.')
     spacing = pitch * 100 / max(density, .001)
     if density == 100 or pattern == 'rectilinear':
-        groups = [_parallel(bounds, spacing, (index % 2)*math.pi/2, solid=density == 100)]
+        groups = [_parallel(bounds, spacing, (index % 2)*math.pi/2,
+                            solid=density == 100, edge_rows=edge_rows)]
     elif pattern == 'grid':
         groups = [_parallel(bounds, 2*spacing, a) for a in (0., math.pi/2)]
     elif pattern == 'cubic':
@@ -172,14 +179,18 @@ def _branches(active, keepout, height, width, k):
     return active, trunk
 
 
-def supports(layers, height, width, mode, check=None):
+def interface_layers(height, smooth):
+    """Whole empty layers, then dense layers, using the same Z grid as the part."""
+    return max(1, round(.20/height)), max(3 if smooth else 2, math.ceil(.45/height))
+
+
+def supports(layers, height, width, mode, check=None, *, smooth=False):
     """Return disjoint (bulk, dense roof) physical regions, growing from the bed."""
     if mode not in ('none', 'normal', 'tree') or not (.05 <= height <= 1 and .1 <= width <= 2):
         raise ValueError('Geçersiz destek ayarı.')
     n = len(layers)
     out = [(_EMPTY, _EMPTY)] * n
-    gap = max(1, round(.20/height))
-    depth = max(2, math.ceil(.45/height))
+    gap, depth = interface_layers(height, smooth)
     if mode == 'none' or n <= gap+1:
         return out
     vertices = 0

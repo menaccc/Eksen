@@ -7,11 +7,63 @@ import shapely as geo
 from shapely.geometry import box, Polygon
 
 from section47 import sections
-from fill47 import fill, supports
+from fill47 import fill, supports, interface_layers
 import printprofiles47 as profiles
 
 AREA = pi*(1.75/2)**2
 LIMIT = 120*1024*1024
+VERSION = '0.47.1'
+BRIDGE_SPEED = 22
+
+
+def support_phase(scaffold):
+    """Alternate from the plate up. Run the largest roof along its long axis.
+
+    A tie goes to the top layer, so the first skin above a flat roof can
+    span its short axis. A single phase keeps successive support layers
+    perpendicular even where roofs merge or change shape.
+    """
+    _, k = max((top.area, i) for i, (_, top) in enumerate(scaffold))
+    roof = scaffold[k][1]
+    if roof.is_empty:
+        return 0
+    x0, y0, x1, y1 = roof.bounds
+    return (k + int(y1-y0 >= x1-x0)) % 2
+
+
+def anchored_ring(points, previous):
+    """Move a closed loop's seam onto existing material when possible."""
+    if geo.intersects_xy(previous, *points[0]):
+        return points
+    line = geo.LineString(points)
+    anchor = line.intersection(previous)
+    if anchor.is_empty:
+        return points
+    from shapely.ops import substring
+    offset = line.project(anchor.representative_point())
+    return (list(substring(line, offset, line.length).coords) +
+            list(substring(line, 0, offset).coords)[1:])
+
+
+def bridge_skin(core, cap, contact, width):
+    """Extend the bottom skin into the supported side for a firm start.
+
+    Limit the extension to 6 mm and to the same island. In particular, do
+    not turn an unrelated part on a multi-model plate into solid infill.
+    """
+    anchor = contact.buffer(6)
+    bridges, ordinary = [], []
+    for island in polygons(core):
+        skin_here = island.intersection(cap)
+        if not island.intersects(contact):
+            ordinary.append(skin_here)
+            continue
+        sparse = island.difference(skin_here.union(anchor))
+        # Remove slivers between the anchor and the innermost wall.
+        keep = [p for p in polygons(sparse) if not inset(p, width/2).is_empty]
+        for patch in polygons(island.difference(geo.union_all(keep))):
+            (bridges if patch.intersects(contact) else ordinary).append(patch)
+    return geo.union_all(bridges), geo.union_all(ordinary)
 
 
 def polygons(s):
@@ -135,6 +187,11 @@ def plan(raw, o, machine, bed):
     pitch = width-h*(1-pi/4)
     regions = sections(raw, h, machine[2], check)
     count = len(regions)
+    smooth = o['support'] != 'none' and o['material'] == 'PLA'
+    gap, roof_depth = interface_layers(h, smooth)
+    density = 100 if smooth else 85
+    roof_speed = BRIDGE_SPEED if smooth else 32
+    roof_layers = consecutive = 0
     warnings = []
     if o['printer']=='p1s':
         warnings.append('P1S profili deneyseldir. AMS desteklenmez. Harici makara, temiz nozul ve hazır tabla gerektirir. Makinede doğrulanmadı.')
@@ -146,8 +203,9 @@ def plan(raw, o, machine, bed):
                 warnings.append('Destek kapalı. Çıkıntıları ve köprüleri katman önizlemesinde inceleyin.')
                 break
     else:
-        scaffold = supports(regions, h, width, o['support'], check=check)
+        scaffold = supports(regions, h, width, o['support'], check=check, smooth=smooth)
         warnings.append('Destekler yalnızca tabladan başlar. Başka yüzeylerin üstündeki çıkıntıları kontrol edin.')
+    phase = support_phase(scaffold) if smooth else 0
     check()
     depth = max(3,ceil(.75/h))
     writer = Writer(o,count,width,pitch,check)
@@ -171,16 +229,33 @@ def plan(raw, o, machine, bed):
                 for points in contours(ribbon):
                     writer.path(points,'Brim',20)
         bulk,contact = scaffold[i]
-        for shape,density,tag in [(bulk,22,'Support'),(contact,85,'Support interface')]:
+        has_roof = False
+        for shape,rate,tag in [(bulk,22,'Support'),(contact,density,'Support interface')]:
             if shape.is_empty:
                 continue
             centre = inset(shape,width/2)
-            if density<50:
+            if rate<50:
                 for points in contours(centre):
                     writer.path(points,tag,30)
                 centre = inset(centre,pitch*.75)
-            for path in fill(centre,pitch,density,'rectilinear',i,writer.z):
-                writer.path(path,tag,32)
+            rows = fill(centre,pitch,rate,'rectilinear',i+phase,writer.z,edge_rows=rate==100)
+            if tag == 'Support interface' and rows:
+                has_roof = True
+            for path in rows:
+                writer.path(path,tag,roof_speed if tag == 'Support interface' else 32)
+        consecutive = consecutive+1 if has_roof else 0
+        roof_layers = max(roof_layers, min(roof_depth, consecutive))
+        # Look back past the empty Z layers, not merely one layer down.
+        # A roof may also belong to another part or a higher overhang.
+        roof_index = i-gap-1
+        overhang = Polygon()
+        if smooth and roof_index >= 0:
+            roof = scaffold[roof_index][1]
+            if not roof.is_empty and not regions[i-1].covers(region):
+                overhang = region.difference(regions[i-1]).intersection(roof)
+        bridge = overhang.area > .1*width**2
+        direction = roof_index+phase+1
+        deferred = []
         wall = inset(region,width/2)
         if not region.is_empty:
             if wall.is_empty:
@@ -195,13 +270,25 @@ def plan(raw, o, machine, bed):
                 wall=inset(region,width/2+k*pitch)
             if wall.is_empty:
                 break
-            for points in contours(wall):
-                writer.path(points,'Inner wall' if k else 'Outer wall',42 if k else 32)
+            tag = 'Inner wall' if k else 'Outer wall'
+            speed = 42 if k else 32
+            for p in polygons(wall):
+                if not bridge or not p.intersects(overhang):
+                    for ring in (*p.interiors, p.exterior):
+                        writer.path(ring.coords, tag, speed)
+                    continue
+                writer.path(anchored_ring(list(p.exterior.coords), regions[i-1]), tag, BRIDGE_SPEED)
+                for hole in p.interiors:
+                    if hole.intersects(overhang):
+                        # Lay down the adjacent skin before freestanding hole loops.
+                        deferred.append((list(hole.coords), tag))
+                    else:
+                        writer.path(hole.coords, tag, speed)
         core = inset(region,width/2+(o['walls']-1+.85)*pitch)
         if not core.is_empty:
             # Fill a narrow rectangular web with a centered strand in its long
             # direction. Short transverse strokes do not anchor well here.
-            if core.geom_type=='Polygon' and core.equals(core.envelope):
+            if not bridge and core.geom_type=='Polygon' and core.equals(core.envelope):
                 x0,y0,x1,y1=core.bounds
                 short=min(x1-x0,y1-y0)
                 if short < .65*pitch:
@@ -210,12 +297,23 @@ def plan(raw, o, machine, bed):
                     continue
             cap = core if o['infill']==100 else skin(core, regions, i, depth, pitch)
             solid = 'Bottom surface' if i < depth else 'Top surface' if i>=count-depth else 'Internal solid infill'
-            for points in fill(cap,pitch,100,'rectilinear',i,writer.z):
+            ordinary = cap
+            if bridge:
+                bottom,ordinary = bridge_skin(core, cap, overhang, width)
+                cap = bottom.union(ordinary)
+                for points in fill(bottom,pitch,100,'rectilinear',direction,writer.z):
+                    if (not geo.intersects_xy(regions[i-1], *points[0]) and
+                            geo.intersects_xy(regions[i-1], *points[-1])):
+                        points.reverse()
+                    writer.path(points,'Bridge',BRIDGE_SPEED)
+            for points in fill(ordinary,pitch,100,'rectilinear',i,writer.z):
                 writer.path(points,solid,37)
             if o['infill'] and o['infill']<100 and not core.equals(cap):
                 sparse = core.difference(cap)
                 for points in fill(sparse,pitch,o['infill'],o['pattern'],i,writer.z):
                     writer.path(points,'Sparse infill',52)
+        for points,tag in reversed(deferred):
+            writer.path(points,tag,BRIDGE_SPEED)
         if not writer.has_path:
             raise ValueError(f'{i+1}. katmanda basılabilir yol yok. Yerleşimi ve desteği kontrol edin.')
     writer.put(';TYPE:Custom')
@@ -228,8 +326,11 @@ def plan(raw, o, machine, bed):
     stats = dict(time=dur, seconds=seconds, grams=round(grams,5), meters=round(writer.used/1000,6),
                  layers=count, printer=f"{machine[1]} {o['nozzle']} mm", filament=o['material'],
                  process=f"{h:g} mm · {int(o['walls'])} duvar · %{o['infill']:g} dolgu",
-                 warnings=warnings, bed=bed, bedTemp=plate, nozzleTemp=hot, version='0.47')
-    prefix = (f"; HEADER_BLOCK_START\n; generated by Eksen 0.47\n; total layer number: {count}\n"
+                 warnings=warnings, bed=bed, bedTemp=plate, nozzleTemp=hot, version=VERSION)
+    if roof_layers:
+        stats['supportInterface'] = dict(gap=round(gap*h, 5), layers=roof_layers,
+                                         density=density, speed=roof_speed)
+    prefix = (f"; HEADER_BLOCK_START\n; generated by Eksen {VERSION}\n; total layer number: {count}\n"
               f"; max_z_height: {writer.z:g}\n; filament_diameter: 1.75\n; filament: 1\n; filament used [mm] = {writer.used:.3f}\n"
               f"; filament used [g] = {grams:.4f}\n; estimated printing time (normal mode) = {seconds//60}m {seconds%60}s\n"
               f"; nozzle_diameter = {o['nozzle']}\n; filament_type = {o['material']}\n"
