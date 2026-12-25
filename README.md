@@ -1,6 +1,6 @@
 # Eksen CAD/CAM
 
-**0.45 Beta** · [English](README.en.md) · [Kullanım kılavuzu](BASLA.txt) · [Katkıda bulun](CONTRIBUTING.md)
+**0.46 Beta** · [English](README.en.md) · [Kullanım kılavuzu](BASLA.txt) · [Katkıda bulun](CONTRIBUTING.md)
 
 Eksen, FreeCAD'in geometri ve CAM modülleriyle çalışan Türkçe bir CAD/CAM uygulaması. Bir yüzeye eskiz çizebilir, parçaya katı unsurlar ekleyebilir, montajı inceleyebilir ve tanımladığın kütükten takım yolu taslağı oluşturabilirsin.
 
@@ -29,6 +29,17 @@ Windows 11 x64 üzerinde FreeCAD 26.3.0 ile test edildi.
 
 İsteğe bağlı Windows başlatıcısını `build-launcher.cmd` ile derleyebilirsin. Oluşan `Eksen.exe` dosyası uygulama klasöründe kalmalı. Linux için FreeCAD modüllerini yükleyebilen Python ortamında `sh Eksen.sh` komutu bulunuyor. Bu sürümün Linux kurulumu ayrıca doğrulanmadı.
 
+## 3B baskı ve dilimleme
+
+Windows’ta FreeCAD ve OrcaSlicer kuruluysa `Eksen_Dilimle.cmd` ile örnek flanşı aç. Kendi parçan için üstteki **Dilimleme** sekmesine geç veya **STL aç** düğmesini kullan. Yerleşim CAD modelini değiştirmez.
+
+1. Centauri Carbon veya P1S profilini, takılı nozulu (0,4 ya da 0,6 mm) ve filamenti seç. Tabla profili dokulu PEI’dir.
+2. Yönü, ölçeği, adedi ve aralığı ayarla. **Shift + tık** ile grubun merkezini taşı. Çizgili köşe yazıcının ayırdığı alandır.
+3. **Tablayı dilimle** ile yerel OrcaSlicer’ı çalıştır. Önizlemede katman sürgüsüyle duvar, dolgu ve destek yollarını incele. Sağdaki özette tahmini süreyi, tüketimi ve varsa profil uyarılarını kontrol et.
+4. G-code veya dilimlenmiş `.gcode.3mf` dosyasını kaydet. Eksen yazıcıya bağlanmaz. Dosyayı kullanmadan önce ayarları, baskı yüzeyini ve uyarıları doğrula.
+
+OrcaSlicer ayrı kurulur. Windows’taki standart kurulum klasörleri taranır. 2.4.2 sürümünün fabrika profilleriyle denendi. OrcaSlicer yoksa yerleşimi STL olarak kaydedebilirsin. Bu sürüm bir tabla, tek filament ve bir modelin en fazla 16 kopyasını destekler. Kopyalar dahil üst sınır 200.000 üçgen, STL giriş sınırı 64 MiB’dir. Ayrıntılar için [kılavuza](BASLA.txt) bak.
+
 ## Neler yapılabilir?
 
 | Alan | Örnek işlem |
@@ -36,6 +47,7 @@ Windows 11 x64 üzerinde FreeCAD 26.3.0 ile test edildi.
 | Parça | Yüzeye dik eskiz aç, ölçülendir, katı ekle veya kes. |
 | Montaj | Bileşenleri yerleştir, yüzey ilişkilerini düzenle ve patlatılmış görünümü incele. |
 | Teknik resim | Etkin parçadan görünüş oluştur ve ölçülendir. |
+| Dilimleme | Modeli tablaya yerleştir, katmanları incele ve baskı dosyanı kaydet. |
 | STEP | Büyük montajı tara, bir katıyı ayır ve dünya koordinatlarını koruyarak yeni sekmede aç. |
 | CAM | Kütük türünü, malzemesini ve paylarını belirle. Takım yolunu ve kalan malzeme tahminini incele. |
 | CNC | Denetleyici profili seç ve taslak çıktıyı yerel klasöre, USB'ye veya bağlı bir ağ klasörüne aktar. |

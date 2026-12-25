@@ -44,6 +44,8 @@ function meshPanel(meta,file,add){
    (meta.triangles>500000?'<p>Katıya dönüştürmek için ağı 500.000 üçgene kadar sadeleştir veya STEP kullan.</p>':
     '<p>Katı düzenleme ve montaj için kapalı bir katı model gerekir.</p>'))+
   '<div class="sr-progress" role="status"></div><div class="sr-message" role="alert"></div>'+
+  (!add&&file&&meta.triangles<=window.Plate46?.MAX_FACES&&file.size<=Plate46.MAX_BYTES?
+    btn('slice46','layer','Dilimlemeye geç','STL dosyasını baskı tablasında aç','secondary'):'')+
   (file?btn('original','out','Özgün STL’yi indir','Özgün STL dosyasının kopyasını kaydet'):'')+
   '</section>'
 }
@@ -296,6 +298,9 @@ function open({name,meta,vertices,file=null,add=false}){
   if(cmd==='measure'&&stl)return toggleMeasure()
   if((cmd==='solid'&&stl)||(cmd==='part42'&&editable))return convert()
   if(conversion&&editable)return
+  if(cmd==='slice46'&&stl&&file&&!committing&&!conversion){
+   exit();return Slice46.open(file)
+  }
   if(cmd==='original'&&file){
    const a=document.createElement('a'),url=URL.createObjectURL(file)
    a.href=url;a.download=file.name

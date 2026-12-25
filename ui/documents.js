@@ -235,12 +235,12 @@ function home9(){
  view.setMesh(null);view.setModel(null);view.tris=[];view.edges=[];view.components?.clear()
  view.history=[];view.paints.clear();view.section=null;view.stock=null
  for(const id of ['left','right','tools','projectName'])$(id).replaceChildren()
- document.title='Eksen 0.45 Beta';document.body.dataset.empty='yes';document.querySelector('header').inert=true
+ document.title='Eksen 0.46 Beta';document.body.dataset.empty='yes';document.querySelector('header').inert=true
  $('hint').textContent='Ctrl + O · Aç'
  const home=document.createElement('section');home.id='empty9'
  home.innerHTML='<div class="welcome9"><div class="hero9"><img src="mark35.png" alt=""><strong>eksen</strong><small>CAD / CAM</small></div>'+
   '<h2>Yeni parça</h2><div class="homeRows9">'+btn('blank-sketch','sketch','Eskizden başla')+btn('blank-rect','box','Plaka')+btn('blank-disc','disc','Disk')+btn('samples','samples','Örnekler')+'</div>'+
-  '<h2>Çalışma alanları</h2><div class="homeRows9">'+btn('space-assembly','assembly','Yeni montaj')+btn('space-drawing','rect','Teknik resim')+'</div>'+
+  '<h2>Çalışma alanları</h2><div class="homeRows9">'+btn('space-assembly','assembly','Yeni montaj')+btn('space-drawing','rect','Teknik resim')+btn('space-slice','layer','Dilimleme')+'</div>'+
   '<h2>Belge aç</h2><div class="homeRows9">'+btn('doc-disk','open','Diskten aç','primary')+btn('open','open','Dosya seç')+btn('doc-recent','reset','Son belgeler')+btn('readonly9','lock','Salt okunur aç')+btn('doc-recovery','layer','Kurtarma')+btn('catalog','info','İşlev listesi')+btn('doc-system','sliders','Sistem seçenekleri')+'</div></div>'
  $('stage').append(home)
  q('button',home).focus()

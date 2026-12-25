@@ -1778,7 +1778,7 @@ function open(){
   if(tab){
    e.stopPropagation()
    const target=tab.dataset.space26
-   if(['part','assembly'].includes(target)&&leave())window.Workspace26?.go(target)
+   if(['part','assembly','slice'].includes(target)&&leave())window.Workspace26?.go(target)
    return
   }
   const b=e.target.closest('button[data-d]')

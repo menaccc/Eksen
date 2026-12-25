@@ -66,7 +66,7 @@ function labelView(name){
   $('viewName').innerHTML=I('cube')+esc(views[viewName])+I('down')
 }
 function face(name){view.setView(name);labelView(name)}
-function nameBar(){$('projectName').textContent=project.name+(project.variant?' · '+project.variant:'')+(dirty?' •':'');document.title=project.name+' · Eksen 0.45 Beta';window.Documents?.changed()}
+function nameBar(){$('projectName').textContent=project.name+(project.variant?' · '+project.variant:'')+(dirty?' •':'');document.title=project.name+' · Eksen 0.46 Beta';window.Documents?.changed()}
 function busy(on){waiting=on;$('busy').hidden=!on;for(const id of ['left','right','tools']) $(id).inert=on}
 function resetTool(){
  window.Move26?.cancel()
@@ -461,7 +461,7 @@ function outputMenu(){
   ['exp-dxf','grid','DXF','Üst görünüş · 2B konturlar']
  ]
  if(!mesh.camModel)list.pop()
- list.push(['print-3d','box','3B baskı','Yön, ölçek ve tabla kontrolü'],
+ list.push(['space-slice','layer','Dilimleme','Tabla, baskı ayarları ve G-code'],['print-3d','box','3B baskı','Yön, ölçek ve tabla kontrolü'],
  ['exp-3mf','cube','3MF','3B baskı için ağ · mm'],['exp-iges','out','IGES','CAD yüzeyleri'],['exp-brep','layer','BREP','Open CASCADE geometrisi'],['exp-obj','wire','OBJ','Üçgen yüzler · mm'])
  if(model().exchange)list[0][3]='İçe aktarılan katı ve Eksen işlemleri'
  if(mode==='assembly')list[0][3]='Ayrı konumlandırılmış montaj parçaları'
@@ -783,17 +783,19 @@ async function init(){
   await InputTools.load()
   const data=await api('init')
   examples=data.samples;$('engine').textContent='FreeCAD '+data.version
+  const showSlice=location.hash==='#dilimle'
   const showBlank=location.hash==='#kutuk'
   const showEding=location.hash==='#edingcnc'
   const showCnc=showEding||location.hash==='#cnc-catalog'
-  const start=showBlank?'sample':showCnc?'plate':System9.value.start
-  await apply(start==='sketch'?{name:'Parça 1',model:{sketchOnly:true}}:start==='sample'?clone(examples[showBlank?examples.length-1:0]):System9.blank(start==='disc'),'stock',true,'reset')
+  const start=showBlank||showSlice?'sample':showCnc?'plate':System9.value.start
+  await apply(start==='sketch'?{name:'Parça 1',model:{sketchOnly:true}}:start==='sample'?clone(examples[showBlank?examples.length-1:showSlice?1:0]):System9.blank(start==='disc'),'stock',true,'reset')
   window.Documents?.init()
   if(start==='empty'&&project)Documents.home9()
+  if(showSlice)await Workspace26.go('slice')
   if(showBlank&&canCam()){goCam(null,false);Blank44.open()}
   if(showCnc&&canCam()){
    goCam(null,false);Audit.openCnc(showEding?'edingcnc':'')
-   document.title=(showEding?'EdingCNC':'Tezgâh kütüphanesi')+' · .cnc · Eksen 0.45 Beta'
+   document.title=(showEding?'EdingCNC':'Tezgâh kütüphanesi')+' · .cnc · Eksen 0.46 Beta'
    $('modal').addEventListener('close',nameBar,{once:true})
   }
   if(!configured)msg('Ayarlar okunamadı. Varsayılanlar kullanılıyor.',true)

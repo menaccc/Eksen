@@ -14,7 +14,7 @@ def main():
     modules = [
         'test_steptransport45', 'test_stepio45', 'test_step42', 'test_stepio',
         'test_exchange', 'test_stl26', 'test_formats5', 'test_localfiles9',
-        'test_blank44', 'test_blank_solid44', 'test_eding432',
+        'test_blank44', 'test_blank_solid44', 'test_eding432', 'test_slicehttp46', 'test_slicer46',
     ]
     suite = unittest.defaultTestLoader.loadTestsFromNames(modules)
     results = unittest.TextTestRunner(verbosity=2).run(suite)

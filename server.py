@@ -454,6 +454,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         url=self.endpoint()
         if url=='init':return self.send(200,dump({'version':VERSION,'samples':samples()}))
+        if url=='slicer46':
+            import slicer46
+            return self.send(200,dump(slicer46.status()))
         if url=='ping':return self.send(200,b'{}')
         if url=='':url='index.html'
         if url in self.server.combined:return self.send(200,*self.server.combined[url])
@@ -463,9 +466,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send(200,path.read_bytes(),mime)
     def do_POST(self):
         ep=self.endpoint()
-        binary=ep in ('step','step-view','step-part42','iges','brep','stl','stl-solid')
+        binary=ep in ('slice46','step','step-view','step-part42','iges','brep','stl','stl-solid')
         required='application/octet-stream' if binary else 'application/json'
-        if (ep not in ('select10','trial10','loops9','deps9','mesh','export','cam','autocam','jobs','step','step-view','step-part42','iges','brep','stl','stl-solid','drawing','properties','inspect','tangent','documents','surfacing','curves','dxf-profile','spline-knot','spline-check','plan25','chat26','recognize','orient','dfm','threads8','fea8','electrical8','pmi8','vault8','settings9','prefs9','files9','sheet-flat','motion','constraints','framebuilder','studies','routing','costs','bodies','mold','audit','machines38','cnc43') or
+        if (ep not in ('slice46','select10','trial10','loops9','deps9','mesh','export','cam','autocam','jobs','step','step-view','step-part42','iges','brep','stl','stl-solid','drawing','properties','inspect','tangent','documents','surfacing','curves','dxf-profile','spline-knot','spline-check','plan25','chat26','recognize','orient','dfm','threads8','fea8','electrical8','pmi8','vault8','settings9','prefs9','files9','sheet-flat','motion','constraints','framebuilder','studies','routing','costs','bodies','mold','audit','machines38','cnc43') or
                 self.headers.get('Origin')!='http://'+self.server.host or
                 self.headers.get_content_type()!=required):
             return self.send(403,b'{}')
@@ -475,6 +478,9 @@ class Handler(BaseHTTPRequestHandler):
             n=int(self.headers['Content-Length'])
             step=ep in steptransport45.STEP_ROUTES
             limit=exchange.MAX_BINARY if binary else exchange.MAX_PROJECT
+            if ep=='slice46':
+                import slicehttp46
+                limit=slicehttp46.MAX_BODY
             if n<1 or (not step and n>limit):
                 return self.send(413,dump({'error':'Dosya boş veya boyut sınırını aşıyor.'}))
             self.connection.settimeout(60)
@@ -484,6 +490,8 @@ class Handler(BaseHTTPRequestHandler):
             if len(raw)!=n:raise ValueError()
             data=raw if binary else json.loads(raw.decode('utf8'))
         except Exception:return self.send(400,dump({'error':'Geçersiz proje verisi.'}))
+        if ep=='slice46':
+            return slicehttp46.serve(self,raw,dump)
         if ep=='cnc43':
             try:
                 return self.send(200,dump(self.server.transfers.handle(data)))
@@ -522,6 +530,7 @@ def main():
     opts.add_argument('--cnc-catalog',action='store_true')
     opts.add_argument('--edingcnc',action='store_true')
     opts.add_argument('--kutuk',action='store_true')
+    opts.add_argument('--dilimle',action='store_true')
     args=opts.parse_args()
     server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
     server.host='127.0.0.1:'+str(server.server_port)
@@ -534,9 +543,9 @@ def main():
     server.last=time.monotonic()
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url='http://'+server.host+server.prefix
-    print('Eksen 0.45 Beta | FreeCAD '+VERSION+' | Ctrl+C: kapat',flush=True)
+    print('Eksen 0.46 Beta | FreeCAD '+VERSION+' | Ctrl+C: kapat',flush=True)
     print(url,flush=True)
-    if not args.no_browser: launch(url+('#kutuk' if args.kutuk else '#edingcnc' if args.edingcnc else '#cnc-catalog' if args.cnc_catalog else ''))
+    if not args.no_browser: launch(url+('#dilimle' if args.dilimle else '#kutuk' if args.kutuk else '#edingcnc' if args.edingcnc else '#cnc-catalog' if args.cnc_catalog else ''))
     try:
         while args.no_browser or time.monotonic()-server.last<600:
             try: ep,data,response=server.work.get(timeout=.2)

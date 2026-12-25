@@ -4,7 +4,8 @@
  const areas=[
   ['part','cube','Parça','Parça ve eskizlere dön'],
   ['assembly','assembly','Montaj','Montaja geç veya açık parçayla montaj oluştur'],
-  ['drawing','drawing35','Teknik Resim','Modelin paftalarını aç']
+  ['drawing','drawing35','Teknik Resim','Modelin paftalarını aç'],
+  ['slice','layer','Dilimleme','3B baskı için hazırla, dilimle ve katmanları incele']
  ]
  let starter=null,navigating=false
  const role=()=>project?.model.components?'assembly':'part'
@@ -83,6 +84,7 @@
   if(!ready())return false
   navigating=true
   try{
+   if(where==='slice')return Slice46.open()
    if(componentSession&&where==='assembly')return await returnAssembly(true)
    if(where==='drawing'){
     if(!project||model().sketchOnly)return start(where)

@@ -1,6 +1,6 @@
 # Eksen CAD/CAM
 
-**0.45 Beta** · [Türkçe](README.md) · [Contributing](CONTRIBUTING.md)
+**0.46 Beta** · [Türkçe](README.md) · [Contributing](CONTRIBUTING.md)
 
 Eksen is a Turkish-language desktop CAD/CAM application built on FreeCAD. Sketch on a face, add or cut material, inspect assemblies and plan machining operations against a defined stock. The web interface connects to a local Python server bound to `127.0.0.1`.
 
@@ -24,6 +24,12 @@ Eksen is a Turkish-language desktop CAD/CAM application built on FreeCAD. Sketch
 4. Close the window and press **Ctrl+C** in the server terminal to end the session.
 
 The optional Windows launcher can be compiled with `build-launcher.cmd`. Keep the resulting executable next to the source files. The Linux launcher, `sh Eksen.sh`, requires a Python interpreter compatible with FreeCAD. Linux was not verified for this build.
+
+## 3D printing
+
+With FreeCAD and OrcaSlicer installed on Windows, run `Eksen_Dilimle.cmd` for a sample flange. Use **Dilimleme** for the active model or **STL aç** to import an STL. Set the printer, nozzle, filament and placement. Use Shift + click to reposition the center. **Tablayı dilimle** runs the separately installed OrcaSlicer locally. Review extrusion paths, time, filament use and warnings in **Önizle** before saving G-code or a sliced `.gcode.3mf`. No job is sent to a printer.
+
+Tested with the stock profiles in OrcaSlicer 2.4.2 for the Elegoo Centauri Carbon and Bambu Lab P1S on textured PEI, with a 0.4 or 0.6 mm nozzle. Supports one plate and one material (PLA, PETG or ABS), up to 16 copies of one model, 64 MiB per STL and 200,000 triangles including copies. Verify the physical setup before using any output. Without OrcaSlicer you can still prepare and export an STL.
 
 ## Scope
 
