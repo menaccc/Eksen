@@ -1,4 +1,4 @@
-"""Offline Orca tests. Run with python tests/test_slicer46.py at the project root."""
+"""Offline native slicing tests. Run with python tests/test_slicer46.py at the project root."""
 import io
 import json
 from pathlib import Path
@@ -24,7 +24,7 @@ def box(x=32, y=40, z=0, width=16, depth=12, height=8):
 
 class Validation(unittest.TestCase):
     def test_input(self):
-        with patch.object(slicer.subprocess, 'run') as run:
+        with patch('subprocess.run') as run:
             for options in [{'material': '../PLA'}, {'printer': 'other'}, {'nozzle': 1},
                             {'post_process': 'arbitrary-path'}, {'layer': 0.42}, {'support': 'custom'},
                             {'pattern': '--help'}, {'brim': float('nan')}, {'walls': True}, {'infill': 101}]:
@@ -44,8 +44,8 @@ class Validation(unittest.TestCase):
             slicer.slice_stl(box(), {})
 
 
-@unittest.skipUnless(slicer.status()['available'], 'OrcaSlicer kurulumu gerekli.')
-class InstalledOrca(unittest.TestCase):
+@unittest.skipUnless(slicer.status()['available'], 'NumPy ve Shapely 2 gerekli.')
+class NativeEngine(unittest.TestCase):
     def test_all_stock_layers(self):
         for printer in ('cc', 'p1s'):
             for nozzle, layers in slicer._LAYERS.items():
@@ -71,7 +71,7 @@ class InstalledOrca(unittest.TestCase):
                             self.assertEqual(float(cfg['brim_width']), 2*i)
                             self.assertEqual(cfg['curr_bed_type'], 'Textured PEI Plate')
                             plate = json.loads(zipdata.read('Metadata/plate_1.json'))
-                            # Orca includes the brim in the first-layer bounding box.
+                            # The layout includes the brim in the first-layer bounding box.
                             x0, y0, x1, y1 = plate['bbox_objects'][0]['bbox']
                             self.assertAlmostEqual((x0+x1)/2, 40, places=4)
                             self.assertAlmostEqual((y0+y1)/2, 46, places=4)

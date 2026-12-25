@@ -1,4 +1,4 @@
-/* Local single-filament preparation and OrcaSlicer output. */
+/* Local single-filament preparation and Eksen output. */
 ;window.Slice46=(()=>{
  'use strict'
  const presets={printer:'cc',nozzle:.6,material:'PLA',layer:.30,walls:3,infill:15,pattern:'gyroid',support:'none',brim:0}
@@ -33,7 +33,7 @@
       select('support','Destek',[['none','Kapalı'],['normal','Normal · Otomatik'],['tree','Ağaç · Otomatik']])+
       number('brim','Dış kenar genişliği','mm',0,20,1))}
     <div class="s46-tools">${btn46('defaults','Varsayılan ayarlar','undo')}</div>
-    <div class="s46-engine" role="status">OrcaSlicer aranıyor…</div>
+    <div class="s46-engine" role="status">Dilimleme modülü yükleniyor…</div>
    </div>
    <div class="s46-center">
     <div class="s46-switch"><div>${btn46('prep','Hazırla','cube')}${btn46('preview','Önizle','layer')}</div>
@@ -48,7 +48,7 @@
     </div>
     <div class="s46-hint">Shift + tık · Yerleştir &nbsp; / &nbsp; Sürükle · Döndür &nbsp; / &nbsp; Tekerlek · Yakınlaştır</div>
     <div class="s46-layers" hidden>
-     <div class="s46-legend">${Paths46.legend.map(({label,color})=>`<span style="--swatch:${color}">${label}</span>`).join('')}</div>
+     <div class="s46-legend">${Paths46.legend.map(({label,color})=>`<span style="--swatch:${color}">${label}</span>`).join('')}${btn46('support-only','Yalnız destek')}</div>
      <div class="s46-slider">${command('prev','minus','Önceki katman')}<input type="range" aria-label="Katman numarası" min="1" max="1" value="1">${command('next','plus','Sonraki katman')}<output></output></div>
     </div>
    </div>
@@ -132,7 +132,7 @@
  function report(s,settings){
   const rows=[['Tahmini süre',s.time],['Filament',mm(s.grams)+' g · '+mm(s.meters)+' m'],['Katman',s.layers],['İlk katman nozulu',s.nozzleTemp+' °C'],['İlk katman tablası',s.bedTemp+' °C']]
   return group('Baskı özeti','layer',`<div class="s46-summary">${rows.map(([k,v])=>kv(k,esc(v))).join('')}</div>`)+
-   group('Kullanılan profiller','sliders',`<div class="s46-profiles"><b>${names[settings.printer]} · ${mm(settings.nozzle)} mm</b><span>${esc(s.filament)}</span><span>${esc(s.process)}</span><span>Dokulu PEI · OrcaSlicer ${esc(s.version)}</span></div>`)+
+   group('Kullanılan profiller','sliders',`<div class="s46-profiles"><b>${names[settings.printer]} · ${mm(settings.nozzle)} mm</b><span>${esc(s.filament)}</span><span>${esc(s.process)}</span><span>Dokulu PEI · Eksen ${esc(s.version)}</span></div>`)+
    (s.warnings||[]).map(w=>`<div class="s46-warn">${esc(w)}</div>`).join('')+
    '<div class="s46-note">Dosyayı yazıcıda çalıştırmadan önce nozul, filament ve tabla seçimini kontrol et.</div>'
  }
@@ -150,6 +150,7 @@
   const canvas=find('.s46-model'),path=find('.s46-path'),viewer=new CadView(canvas)
   let src=null,placed=null,result=null,showing=false,pending=false,available=false,label='',assembled=false
   let zoom=1,panX=0,panY=0,drag=null,frame=0,key='',timer=0
+  let supportOnly=false
   const show=(s,on)=>{find('.s46-'+s).hidden=!on}
   const text=(s,t)=>{find('.s46-'+s).textContent=t}
   const read=template=>Object.fromEntries(Object.keys(template).map(k=>[k,typeof template[k]==='number'?Number(el(k).value):el(k).value]))
@@ -237,7 +238,7 @@
    button('prev').disabled=index<=0;button('next').disabled=index>=result.layers.length-1
    find('output').textContent=`${index+1} / ${result.layers.length}  ·  Z ${mm(result.layers[index].z)} mm`
    cancelAnimationFrame(frame)
-   frame=requestAnimationFrame(()=>{if(showing&&result)Paths46.draw(path,result.layers,index,{zoom,panX,panY})})
+   frame=requestAnimationFrame(()=>{if(showing&&result)Paths46.draw(path,result.layers,index,{zoom,panX,panY,supportOnly})})
   }
   const observer=new ResizeObserver(redraw)
   observer.observe(path)
@@ -247,12 +248,16 @@
    for(const k of ['path','layers','zoombtn','results','postact'])show(k,showing)
    button('prep').setAttribute('aria-pressed',String(!showing))
    button('preview').setAttribute('aria-pressed',String(showing))
-   if(showing)redraw()
+   if(showing){
+    button('support-only').hidden=!result.layers.some(l=>l.support)
+    button('support-only').setAttribute('aria-pressed',String(supportOnly))
+    redraw()
+   }
    else {viewer.resize();viewer.invalidate()}
    controls()
   }
   function changed(delay=0){
-   result=null;last=null
+   result=null;last=null;supportOnly=false
    if(showing)preview(false)
    clearTimeout(timer)
    if(delay){timer=setTimeout(position,delay);controls()}
@@ -280,7 +285,7 @@
    text('error','')
    if(result){preview(true);return}
    const settings=read(presets)
-   busy46('OrcaSlicer dilimliyor…')
+   busy46('Eksen katmanları hazırlıyor…')
    try{
     const output=await run(Plate46.stl(placed),settings)
     if(!d.open)return
@@ -359,6 +364,15 @@
    if(k==='import')return input.click()
    if(k==='prep'||k==='preview')return preview(k==='preview')
    if(k==='slice')return slice()
+   if(k==='support-only'&&showing&&result){
+    supportOnly=!supportOnly
+    button(k).setAttribute('aria-pressed',String(supportOnly))
+    if(supportOnly&&!result.layers[range.valueAsNumber-1].support){
+     const first=result.layers.findIndex(l=>l.support)
+     if(first>=0)range.valueAsNumber=first+1
+    }
+    return redraw()
+   }
    if(['stl','gcode','project'].includes(k))return save(k)
    if(k==='defaults'){configure(presets);return changed()}
    if(k==='origin'||k==='center'){write(k==='origin'?origin:{x:128,y:128});return changed()}

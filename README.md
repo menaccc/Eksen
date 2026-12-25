@@ -1,6 +1,6 @@
 # Eksen CAD/CAM
 
-**0.46 Beta** · [English](README.en.md) · [Kullanım kılavuzu](BASLA.txt) · [Katkıda bulun](CONTRIBUTING.md)
+**0.47 Beta** · [English](README.en.md) · [Kullanım kılavuzu](BASLA.txt) · [Katkıda bulun](CONTRIBUTING.md)
 
 Eksen, FreeCAD'in geometri ve CAM modülleriyle çalışan Türkçe bir CAD/CAM uygulaması. Bir yüzeye eskiz çizebilir, parçaya katı unsurlar ekleyebilir, montajı inceleyebilir ve tanımladığın kütükten takım yolu taslağı oluşturabilirsin.
 
@@ -31,14 +31,19 @@ Windows 11 x64 üzerinde FreeCAD 26.3.0 ile test edildi.
 
 ## 3B baskı ve dilimleme
 
-Windows’ta FreeCAD ve OrcaSlicer kuruluysa `Eksen_Dilimle.cmd` ile örnek flanşı aç. Kendi parçan için üstteki **Dilimleme** sekmesine geç veya **STL aç** düğmesini kullan. Yerleşim CAD modelini değiştirmez.
+Eksen 0.47 modeli kendi içinde dilimler. Ayrı bir dilimleyici kurman gerekmez. **NumPy ve Shapely 2**, Eksen’in kullandığı FreeCAD Python ortamında bulunmalı. Bu paketler eksikse yerleşimi yine de STL olarak kaydedebilirsin.
 
-1. Centauri Carbon veya P1S profilini, takılı nozulu (0,4 ya da 0,6 mm) ve filamenti seç. Tabla profili dokulu PEI’dir.
-2. Yönü, ölçeği, adedi ve aralığı ayarla. **Shift + tık** ile grubun merkezini taşı. Çizgili köşe yazıcının ayırdığı alandır.
-3. **Tablayı dilimle** ile yerel OrcaSlicer’ı çalıştır. Önizlemede katman sürgüsüyle duvar, dolgu ve destek yollarını incele. Sağdaki özette tahmini süreyi, tüketimi ve varsa profil uyarılarını kontrol et.
-4. G-code veya dilimlenmiş `.gcode.3mf` dosyasını kaydet. Eksen yazıcıya bağlanmaz. Dosyayı kullanmadan önce ayarları, baskı yüzeyini ve uyarıları doğrula.
+1. Windows’ta örnek flanşı `Eksen_Dilimle.cmd` ile aç. Kendi parçan için **Dilimleme** sekmesine geç veya **STL aç** düğmesini kullan. Yerleşim CAD modelini değiştirmez.
+2. Yazıcıyı, takılı nozulu (0,4 ya da 0,6 mm) ve filamenti (PLA, PETG veya ABS) seç. Örnek, ELEGOO Centauri Carbon, 0,6 mm nozul ve PLA ile açılır. İki yazıcı profili de dokulu PEI tabla kullanır.
+3. Yönü, ölçeği, adedi ve aralığı ayarla. **Shift + tık** ile grubun merkezini taşı. Çizgili köşe yazıcının ayırdığı alandır.
+4. **Tablayı dilimle** düğmesine bas. **Önizle** ekranında ilk katmanı, ince duvarları, köprüleri ve destekleri katman katman incele. **Yalnız destek** ile sadece destek yollarını göster. Bu düğme, destek üretilen işlerde görünür. Sağdaki süre ve filament tüketimi tahminidir.
+5. G-code veya dilimlenmiş `.gcode.3mf` dosyasını kaydet. Eksen yazıcıya iş göndermez. 3MF paketi modeli ve G-code’u içerir. Üreticiye özgü işlevler için uyumluluk garantisi yoktur.
 
-OrcaSlicer ayrı kurulur. Windows’taki standart kurulum klasörleri taranır. 2.4.2 sürümünün fabrika profilleriyle denendi. OrcaSlicer yoksa yerleşimi STL olarak kaydedebilirsin. Bu sürüm bir tabla, tek filament ve bir modelin en fazla 16 kopyasını destekler. Kopyalar dahil üst sınır 200.000 üçgen, STL giriş sınırı 64 MiB’dir. Ayrıntılar için [kılavuza](BASLA.txt) bak.
+**Bambu Lab P1S profili deneyseldir.** Fiziksel yazıcıda doğrulanmadı. Temiz bir nozul ve harici makaradan nozula kadar yüklenmiş filament gerektirir. AMS desteklenmez.
+
+**Destekler yalnızca tabladan başlar.** Normal mod sütunlar, ağaç modu dallar oluşturur. Ağaç modunda geniş bölgeler için sütunlar kullanılır. Nozuldan dar ayrıntılar kaybolabilir. Baskıdan önce profil uyarılarını ve gerçek makinenin ayarlarını kontrol et.
+
+Tek tablaya tek filamentle aynı modelden en fazla 16 adet yerleştirebilirsin. STL giriş sınırı 64 MiB, kopyalar dahil üçgen sınırı 200.000 ve G-code sınırı 120 MiB’dir. Ayrıntılar için [kılavuza](BASLA.txt) bak.
 
 ## Neler yapılabilir?
 

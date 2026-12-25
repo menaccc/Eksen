@@ -83,7 +83,7 @@
    const rows=Math.ceil(copies/cols),width=w+(cols-1)*(w+gap),height=h+(rows-1)*(h+gap)
    const l=x-width/2-brim,r=x+width/2+brim,b=y-height/2-brim,t=y+height/2+brim
    const spill=Math.max(0,-l,r-256,-b,t-256)
-   // Use the same conservative XY envelope as the Orca backend, including the brim.
+   // Use the same conservative XY envelope as the local slicer, including the brim.
    const corner=cc?r>246+EPS&&b<20-EPS:l<18-EPS&&b<28-EPS
    const score=(spill>EPS?1e8+spill:0)+(corner?1e6:0)+Math.max(width,height)+Math.min(width,height)*.01
    if(best&&best.score<score)continue
@@ -146,7 +146,7 @@
  function stl(plate){
   if(!plate?.fits||!plate.faces?.length)throw Error(plate?.message||'Geçerli bir tabla hazırla.')
   const {faces,vertices}=plate,buffer=new ArrayBuffer(84+50*faces.length),dv=new DataView(buffer)
-  new Uint8Array(buffer).set(new TextEncoder().encode('Eksen 0.46 mm'))
+  new Uint8Array(buffer).set(new TextEncoder().encode('Eksen 0.47 mm'))
   dv.setUint32(80,faces.length,true)
   let offset=84
   function write(p,factor=1){

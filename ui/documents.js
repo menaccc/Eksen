@@ -235,7 +235,7 @@ function home9(){
  view.setMesh(null);view.setModel(null);view.tris=[];view.edges=[];view.components?.clear()
  view.history=[];view.paints.clear();view.section=null;view.stock=null
  for(const id of ['left','right','tools','projectName'])$(id).replaceChildren()
- document.title='Eksen 0.46 Beta';document.body.dataset.empty='yes';document.querySelector('header').inert=true
+ document.title='Eksen 0.47 Beta';document.body.dataset.empty='yes';document.querySelector('header').inert=true
  $('hint').textContent='Ctrl + O · Aç'
  const home=document.createElement('section');home.id='empty9'
  home.innerHTML='<div class="welcome9"><div class="hero9"><img src="mark35.png" alt=""><strong>eksen</strong><small>CAD / CAM</small></div>'+

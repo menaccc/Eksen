@@ -25,7 +25,7 @@ def _unpack(body):
 
 
 def serve(handler, body, dump):
-    # Orca runs separately from the single-threaded FreeCAD worker.
+    # Slicing runs separately from the single-threaded FreeCAD worker.
     if not _slot.acquire(blocking=False):
         return handler.send(409, dump({'error': 'Bir tabla zaten dilimleniyor. Bitince tekrar dene.'}))
     try:

@@ -1,21 +1,28 @@
-EKSEN 0.46 BETA  |  3B BASKI VE DİLİMLEME
+EKSEN 0.47 BETA  |  3B BASKI VE DİLİMLEME
 
 Başlarken
 Windows’ta arşivi tümüyle çıkar. Eksen.cmd dosyasını aç.
 İsteğe bağlı Eksen.exe başlatıcısını build-launcher.cmd ile derleyebilirsin.
 FreeCAD kurulu olmalı. Bu sürümdeki testlerde FreeCAD 26.3.0 kullanıldı.
 Açık bir sürüm varsa önce projeni kaydet, ardından yeni oturum aç.
-Pencere başlığında Eksen 0.46 Beta yazısını kontrol et.
+Pencere başlığında Eksen 0.47 Beta yazısını kontrol et.
 Eski FCStd veya NC çıktılarını otomatik olarak güncellemez. Önceki CAM
 işini kaynak modelden yeniden hesapla. NC çıktıları taslaktır.
 
 Dilimleme
 
-Eksen_Dilimle.cmd örnek bağlantı flanşını açar. İlk profil Centauri Carbon,
-0,6 mm nozul, PLA ve dokulu PEI tabladır. Kendi makinenin ayarlarını doğrula.
-P1S ve Centauri Carbon için 0,4 ile 0,6 mm nozul seçenekleri bulunur.
-Eksen, Windows’a ayrı kurulan OrcaSlicer’ın fabrika profillerini okur.
-Profil değişikliklerini OrcaSlicer'a yazmaz. Dilimleme 2.4.2 ile denendi.
+Eksen 0.47’nin yerleşik dilimleyicisi FreeCAD’in Python ortamındaki NumPy ve
+Shapely 2 paketlerini kullanır. Ayrı bir dilimleyici kurman gerekmez.
+Bu paketler eksikse “Yerleşimi STL kaydet” ile modeli dışa aktarabilirsin.
+
+Eksen_Dilimle.cmd örnek bağlantı flanşını açar. Başlangıç ayarları ELEGOO
+Centauri Carbon, 0,6 mm nozul, 0,30 mm katman ve PLA’dır. Her iki yazıcı
+profili de dokulu PEI tabla kullanır. Takılı nozulu (0,4 veya 0,6 mm) ve
+filamenti (PLA, PETG veya ABS) seç. Her işte tek tabla ve tek filament kullanılır.
+
+Bambu Lab P1S profili deneyseldir. Fiziksel yazıcıda doğrulanmadı.
+Nozul temiz olmalı ve filament harici makaradan nozula kadar yüklenmiş
+olmalı. AMS desteklenmez.
 
 Parça veya montaj açıkken Dilimleme sekmesine geç. STL aç ile bilgisayardan
 tek model alabilir veya STL dosyasını tablaya bırakabilirsin. Etkin model
@@ -31,21 +38,35 @@ Adet 1–16 arasındadır. Kopyalar dikdörtgen düzende sıralanır. Dış kena
 artırılır. Ayrılmış köşe kontrolünde grubun çevreleyen dikdörtgeni kullanılır.
 Çıkıntı rengi üçgen eğimine göre hesaplanır. Destek kararını önizlemede denetle.
 
-Tablayı dilimle yerel OrcaSlicer işlemini çalıştırır. Önizleme gerçek G-code
-içindeki malzeme bırakılan yolları katman katman gösterir. Isınma, temizleme
-ve boşta hareketler görüntülenmez. Sürgü ile katmanı değiştir, tekerlekle
-yakınlaştır ve sürükleyerek kaydır. Sağ paneldeki süre ve tüketim tahmindir.
-Profil uyarılarını ve gerçek yazıcının ayarlarını kontrol et.
+Normal destekler tabladan sütunlar hâlinde yükselir. Ağaç desteği dallanır,
+geniş bölgelerde sütunlara geçer. İki modda da destekler yalnızca tabladan
+başlar. Parçanın üstünde destek gerektiren bir bölge varsa baskı yönünü
+değiştirip yeniden dilimle.
 
-G-code veya dilimlenmiş .gcode.3mf dosyasını kaydet. 3MF paketinde makine
-ekranı için küçük resim bulunmayabilir. Yazıcıya iş gönderilmez. Baskı
-ayarları ve yerleşim .eksen dosyasına yazılmaz. CAD modeli değiştiğinde
-veya oturum kapandığında tablayı yeniden hazırla. Tek filament kullanılır.
+“Tablayı dilimle” ile G-code oluştur. Önizle ekranında sürgüyle katmanı
+değiştir, tekerlekle yakınlaştır ve sürükleyerek kaydır. Önizleme malzeme
+bırakılan yolları gösterir. Isınma, temizleme ve boşta hareketler görünmez.
+İlk katmanın tablaya temasını, ince duvarları, köprüleri ve çıkıntıların
+altındaki destekleri incele. Nozuldan dar ayrıntılar kaybolabilir.
+Sağ paneldeki süre ve filament tüketimi tahminidir. Profil uyarılarını,
+nozul ve tabla sıcaklıklarını gerçek makine ve filamentle karşılaştır.
 
-STL girişi en fazla 64 MiB, tüm tabla en fazla 200.000 üçgendir. Dilimleme
-süresi sınırı 180 saniyedir. OrcaSlicer bulunamazsa Yerleşimi STL kaydet
-ile dışa aktar. Uygulama standart Windows OrcaSlicer klasörlerinde
-orca-slicer.exe ve resources/profiles dizinini arar.
+“G-code kaydet” ile baskı komutlarını, “G-code 3MF kaydet” ile modeli,
+ayarları ve komutları içeren .gcode.3mf paketini dışa aktar. Üreticiye özgü
+3MF işlevlerinin çalışacağı garanti edilmez. Büyük modellerde küçük resim
+bulunmayabilir. Eksen yazıcıya iş göndermez ve baskıyı başlatmaz.
+Baskı ayarları ve yerleşim .eksen dosyasına yazılmaz. CAD modeli
+değiştiğinde veya oturum kapandığında tablayı yeniden hazırla.
+
+STL giriş sınırı 64 MiB’dir. Kopyalarla birlikte tüm tablaya en fazla
+200.000 üçgen yerleştirebilirsin. Dilimleme süresi 180 saniye, G-code
+boyutu 120 MiB ile sınırlıdır. G-code ve 3MF paketinin toplam boyutu
+256 MiB’yi aşamaz. Sınıra ulaşırsan kopya sayısını azalt veya modeli
+sadeleştir.
+
+Destek üretilen işlerde Yalnız destek düğmesi parça yollarını gizler.
+Seçilen katmanda destek yoksa ilk destek katmanına geçer. Tüm yolları
+yeniden görmek için düğmeye bir kez daha bas.
 
 Büyük STEP montajları
 

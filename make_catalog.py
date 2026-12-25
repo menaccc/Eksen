@@ -28,7 +28,7 @@ def build(status,changes=()):
     script=(u/'catalog.js').read_text(encoding='utf-8')
     styles=(u/'catalog.css').read_text(encoding='utf-8')
     html='''<!doctype html><html lang="tr"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Eksen 0.46 Beta · Deneme listesi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Eksen 0.47 Beta · Deneme listesi</title>
 <style>body{margin:0;background:#f2f5f9;color:#193149}'''+styles+'''</style></head>
 <body><main class="catalog" id="standalone"></main><script>'''+data+'\n'+script+'''</script></body></html>'''
     (ROOT/'Eksen_0.45_Deneme_Listesi.html').write_text(html,encoding='utf8')

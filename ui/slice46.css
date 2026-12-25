@@ -57,6 +57,8 @@ dialog.slice46[open]{display:grid;grid-template-rows:48px minmax(0,1fr);inset:0;
 .s46-legend{flex-wrap:wrap;justify-content:center;gap:5px 16px;font-size:12px}
 .s46-legend span,.s46-risk span{display:flex;gap:6px;align-items:center}
 .s46-legend span:before{background:var(--swatch);border-radius:2px;width:10px;height:10px}
+.slice46 .s46-legend button{min-height:25px;padding:3px 9px;font-size:12px}
+.slice46 .s46-legend button[aria-pressed=true]{color:white;border-color:#a93656;background:#aa3454}
 .s46-locate button{padding:0 4px;gap:5px}
 .s46-size{font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums}
 .s46-size b{gap:6px;margin-bottom:5px;font-weight:600}

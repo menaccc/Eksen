@@ -1,4 +1,4 @@
-/* XY extrusion paths from OrcaSlicer. Eksen 0.46, millimetres. */
+/* XY extrusion paths from Eksen 0.47, millimetres. */
 ;(() => {
  'use strict'
  const legend = [
@@ -39,13 +39,14 @@
   const layers = [], buf = []
   let xmin = Infinity, ymin = Infinity, xmax = -Infinity, ymax = -Infinity
   let x=0, y=0, z=0, e=0, relative=false, relativeE=null
-  let active=false, kind=2, layerZ=null, width=.42, count=0
+  let active=false, kind=2, layerZ=null, width=.42, count=0, support=false
   function include(a,b) {
    xmin=Math.min(xmin,a); ymin=Math.min(ymin,b)
    xmax=Math.max(xmax,a); ymax=Math.max(ymax,b)
   }
   function flush() {
-   if (buf.length) layers.push({z:layerZ, paths:new Float32Array(buf), count})
+   if (buf.length) layers.push({z:layerZ, paths:new Float32Array(buf), count, support})
+   support=false
    count=0; buf.length=0; layerZ=null
   }
   function comment(line) {
@@ -72,7 +73,7 @@
   function arc(code,ax,ay,i,j,r) {
    const cw=code===2, dx=x-ax, dy=y-ay
    if (r) {
-    // R<0 selects the longer arc. Orca normally emits relative I/J offsets.
+    // R<0 selects the longer arc. I/J offsets are relative.
     const d2=dx*dx+dy*dy
     if (!d2 || d2>4*r*r+.001) return false
     const k=Math.sqrt(Math.max(0,r*r/d2-.25)) * (cw?-1:1) * (r<0?-1:1)
@@ -127,6 +128,7 @@
     buf.push(kind,width,ax,ay,x,y)
    }
    include(ax,ay); include(x,y); count++
+   if(kind===4)support=true
    if (layerZ==null) layerZ=z
   })
   flush()
@@ -171,6 +173,10 @@
   for(let i=0;i<p.length;) {
    const type=p[i++], kind=type%N, line=p[i++]
    const ax=p[i++],ay=p[i++],bx=p[i++],by=p[i++]
+   if(opts.supportOnly && kind!==4) {
+    if(type>=N)i+=2
+    continue
+   }
    if (kind!==last || Math.abs(line-width)>.012 || batch>=512) {
     if(batch) ctx.stroke()
     last=kind; width=line; batch=0
@@ -190,6 +196,10 @@
   }
   if (batch) ctx.stroke()
   ctx.restore()
+  if(opts.supportOnly && !layer.support){
+   ctx.fillStyle='#455c73';ctx.font='500 14px "Segoe UI",sans-serif';ctx.textAlign='center'
+   ctx.fillText('Bu katmanda destek yok.',w/2,h/2)
+  }
   if(opts.scaleBar!==false && w>pitch+44 && h>90) {
    ctx.fillStyle='rgba(247,249,252,.94)';ctx.fillRect(11,h-47,pitch+20,39)
    ctx.fillStyle=ctx.strokeStyle='#455c73'

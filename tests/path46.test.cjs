@@ -1,4 +1,4 @@
-// node tests/test_path46.js [optional paths to actual OrcaSlicer output]
+// node tests/test_path46.js [optional paths to actual Eksen output]
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict')
 const Paths46=require(fs.existsSync(path.join(__dirname,'path46.js'))?'./path46.js':'../ui/path46.js')
 const {parse,draw,legend}=Paths46
@@ -63,6 +63,15 @@ assert.deepEqual(arcs[0].slice(0,3),[15,20,5])
 assert.equal(arcs[0][5],true)
 assert.equal(arcs[1][5],false)
 draw(canvas,[],0)
+assert.equal(depth,0)
+assert.deepEqual(cc.map(l=>l.support),[false,true])
+arcs=[];strokes=0
+draw(canvas,cc,1,{supportOnly:true,grid:false,scaleBar:false})
+assert.equal(arcs.length,1)
+assert.equal(strokes,1)
+assert.equal(arcs[0][5],true)
+draw(canvas,cc,0,{supportOnly:true,grid:false,scaleBar:false})
+assert.equal(strokes,1)
 assert.equal(depth,0)
 for(const file of process.argv.slice(2)){
  const data=fs.readFileSync(file)

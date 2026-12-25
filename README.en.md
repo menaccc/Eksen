@@ -1,6 +1,6 @@
 # Eksen CAD/CAM
 
-**0.46 Beta** · [Türkçe](README.md) · [Contributing](CONTRIBUTING.md)
+**0.47 Beta** · [Türkçe](README.md) · [Contributing](CONTRIBUTING.md)
 
 Eksen is a Turkish-language desktop CAD/CAM application built on FreeCAD. Sketch on a face, add or cut material, inspect assemblies and plan machining operations against a defined stock. The web interface connects to a local Python server bound to `127.0.0.1`.
 
@@ -27,9 +27,21 @@ The optional Windows launcher can be compiled with `build-launcher.cmd`. Keep th
 
 ## 3D printing
 
-With FreeCAD and OrcaSlicer installed on Windows, run `Eksen_Dilimle.cmd` for a sample flange. Use **Dilimleme** for the active model or **STL aç** to import an STL. Set the printer, nozzle, filament and placement. Use Shift + click to reposition the center. **Tablayı dilimle** runs the separately installed OrcaSlicer locally. Review extrusion paths, time, filament use and warnings in **Önizle** before saving G-code or a sliced `.gcode.3mf`. No job is sent to a printer.
+Eksen 0.47 includes a local slicer. It uses **NumPy and Shapely 2** in FreeCAD’s Python environment. No separate slicer installation is required. You can still arrange and export an STL if these packages are missing.
 
-Tested with the stock profiles in OrcaSlicer 2.4.2 for the Elegoo Centauri Carbon and Bambu Lab P1S on textured PEI, with a 0.4 or 0.6 mm nozzle. Supports one plate and one material (PLA, PETG or ABS), up to 16 copies of one model, 64 MiB per STL and 200,000 triangles including copies. Verify the physical setup before using any output. Without OrcaSlicer you can still prepare and export an STL.
+1. On Windows, run `Eksen_Dilimle.cmd` to try a sample flange. Open **Dilimleme** for the active model or use **STL aç** to import an STL. Placement leaves the CAD model unchanged.
+2. Select your printer, installed nozzle (0.4 or 0.6 mm) and material (PLA, PETG or ABS). The example defaults to an ELEGOO Centauri Carbon with a 0.6 mm nozzle and PLA. Both profiles assume a textured PEI plate.
+3. Set the orientation, scale, copy count and spacing. Shift-click to reposition the group. The striped corner marks a printer exclusion zone.
+4. Click **Tablayı dilimle**. In **Önizle**, inspect the first layer, thin walls, bridges and supports with the layer slider. Print time and filament use are estimates.
+5. Save G-code or a sliced `.gcode.3mf` file. Eksen sends no jobs to a printer. The 3MF package includes the mesh and G-code. Support for vendor-specific features is not guaranteed.
+
+**The Bambu Lab P1S profile is experimental** and has not been validated on hardware. It requires a clean nozzle and filament already loaded to the nozzle from an external spool. AMS is unsupported.
+
+**Supports start on the build plate only.** Normal mode generates columns. Tree mode creates branches and switches to columns for large regions. Features narrower than the nozzle can disappear. Review warnings and verify the physical setup before printing.
+
+Each job supports one plate, one material and up to 16 copies of one model. Limits are 64 MiB per input STL, 200,000 triangles including copies, and 120 MiB of G-code.
+
+Use **Yalnız destek** to isolate the support paths in a sliced preview. This control appears only if there are support paths.
 
 ## Scope
 

@@ -70,7 +70,7 @@ class Slice46(unittest.TestCase):
         self.assertEqual(out[8+n:8+n+m], fake['gcode'])
         self.assertEqual(out[8+n+m:], fake['project'])
 
-    @unittest.skipUnless(slicer46.status()['available'], 'Local OrcaSlicer required')
+    @unittest.skipUnless(slicer46.status()['available'], 'FreeCAD NumPy and Shapely 2 required')
     def test_freecad_to_sliced_archive(self):
         import formats5
         import Part
